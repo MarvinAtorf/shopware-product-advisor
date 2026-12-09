@@ -1,0 +1,95 @@
+---
+description: Milestone workflow and SPEC.md as the source of truth
+alwaysApply: true
+---
+
+# Working rules
+
+- Read SPEC.md before every task. It is the single source of truth.
+- Implement only the milestone the user names. Never start the next one.
+- Before writing code: list the plan and every file you will create or change, then wait for an explicit OK.
+- List any new dependency in that plan before adding it.
+- Secrets only via .env. Never commit them.
+- All code comments and docstrings in English.
+- Every milestone has its own branch, named `m<n>-<short-name>` (e.g. `m0-setup`, `m1-demo-data`), created from `main` before any work starts.
+- When a milestone is done, run `uv run ruff check .` and, if tests exist, `uv run pytest`. Fix all findings before committing.
+- Then propose the commit message and commit only after an explicit OK.
+- After the commit, push the branch and open a pull request into `main`. Merge only after an explicit OK.
+- Conventional Commits: `<type>(<scope>): <summary>`. Types: feat, fix, test, docs, refactor, chore, eval. Add a `Refs: M<n>` trailer.
+- Never commit without an explicit OK. Propose the message first.
+- If a milestone exceeds its timebox by more than 1 hour, propose a smaller scope instead of continuing.
+
+```markdown
+# ❌ BAD
+User: "Do M1."
+Agent writes seed script, then starts ProductSource because M2 is next.
+
+# ✅ GOOD
+User: "Do M1."
+Agent lists the M1 plan and files, waits for OK, and stops at the M1 done criteria.
+```
+
+# Commits
+Use Conventional Commits: `<type>(<scope>): <summary>`
+
+Types:
+- feat: new functionality
+- fix: bug fix
+- refactor: code change without new behaviour or bug fix
+- test: add or change tests
+- docs: documentation only (README, SPEC, docstrings)
+- chore: setup, dependencies, config, tooling (uv, ruff, .gitignore)
+- eval: golden set, eval runner, metrics, reports
+- style: formatting only, no code change
+
+Scopes: repo, data, source, index, llm, advisor, api, widget, evals, docker, docs
+
+Rules:
+- Summary in English, imperative mood, lowercase, no period, max. 72 characters
+- Body (optional) explains why, not what
+- Add `Refs: M<n>` in the footer for milestone work
+- One logical change per commit; never mix refactoring and features
+- Run `uv run ruff check .` (and `uv run pytest` if tests exist) before every commit
+- Never commit without an explicit OK; propose the message first
+
+Examples:
+- chore(repo): add uv project and ruff config
+- feat(data): add 100+ seed products for coffee categories
+- feat(api): add /chat endpoint with structured answer
+- fix(widget): show error message when backend is unreachable
+- eval(evals): add golden set with 40 questions
+- docs(docs): add model comparison to readme
+
+# Pull requests
+- After the milestone commit(s) and my OK: push the branch with
+  `git push -u origin <branch>` and create a pull request into main with
+  the GitHub CLI:
+  `gh pr create --base main --title "<title>" --body "<body>"`
+- Title: same format as a commit summary, e.g.
+  `feat(data): add seed products (M1)`
+- Body template:
+
+  ```markdown
+  ## What
+  Short summary of the milestone.
+
+  ## Changes
+  - Bullet list of the main changes and new files
+
+  ## How to verify
+  - Exact commands to run and what I should see
+
+  ## Checks
+  - `uv run ruff check .`: result
+  - `uv run pytest`: result (or "no tests yet")
+
+  ## Notes
+  Open points, known limitations, deviations from SPEC.md
+
+  Refs: M<n>
+  ```
+
+- Show me the PR link at the end.
+- Never merge the pull request yourself. I review and merge it.
+- After I have merged: switch to main, pull, and create the branch for the
+  next milestone only when I ask for it.
