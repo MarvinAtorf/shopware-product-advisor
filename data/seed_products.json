@@ -1,0 +1,2256 @@
+{
+  "productNumberPrefix": "KB-",
+  "currency": "EUR",
+  "taxRate": 19,
+  "manufacturers": [
+    {
+      "name": "Hearthline",
+      "profile": "Entry-level home brand for beginners and small households. Prices stay in the lower bands, controls are usually buttons or a simple dial, and the fully automatic machines use a conical burr grinder. The range also includes a basic blade grinder and everyday beans. Hearthline is not an office brand."
+    },
+    {
+      "name": "Oakmere",
+      "profile": "Premium home brand for households and enthusiasts. Machines cost more, often use a flat burr grinder, and favour a touch display, a milk carafe or a proper steam wand. Finishes are stainless steel, black or silver. Oakmere is not aimed at offices or at a first machine on a tight budget."
+    },
+    {
+      "name": "Ledgerbrew",
+      "profile": "Office brand for small teams and larger workplaces. Tanks are sized for several people, drinks are meant to be repeatable, and the intended user is a workplace rather than a home beginner. The range covers fully automatic machines, espresso groups, one capsule bay, filter urns, a hopper grinder and catering beans."
+    },
+    {
+      "name": "Pebblecup",
+      "profile": "Capsule brand for beginners and households who want a short drink without grinding or tamping. Machines are compact, tanks are small, and there is never a built-in grinder. Milk, when it is offered, is a spout or a carafe rather than a barista steam wand."
+    },
+    {
+      "name": "Millwright",
+      "profile": "Grinder specialist. Conical and flat burr grinders for home and office, from a first mill to a stepless bench grinder. Millwright does not make brewers. Power stays at grinder level, well below a coffee machine."
+    },
+    {
+      "name": "Foamery",
+      "profile": "Milk-frother brand. Pitchers, carafes and a handheld stick sit beside a brewer that has no milk system. Foamery products have no water tank and no grinder. They are for people who want milk texture without a boiler."
+    },
+    {
+      "name": "Copperkettle",
+      "profile": "Filter and batch-brew brand for people who want a jug of coffee rather than espresso. There is no milk system and no grinder. Batch models are for households; the slow model is the enthusiast brewer."
+    },
+    {
+      "name": "Brindle & Care",
+      "profile": "Accessories and care only: descale kits, cleaning tablets, water filters, a tamper, a pitcher, a knock box, cups, a scale and spare lids. No machines and no beans. Every product stays under 100 EUR."
+    }
+  ],
+  "categories": [
+    "Fully automatic machines",
+    "Espresso machines",
+    "Capsule machines",
+    "Filter coffee machines",
+    "Grinders",
+    "Milk frothers",
+    "Accessories & care",
+    "Coffee beans"
+  ],
+  "propertyGroups": [
+    {
+      "name": "Power",
+      "options": [
+        "150 W",
+        "200 W",
+        "350 W",
+        "450 W",
+        "600 W",
+        "900 W",
+        "1100 W",
+        "1350 W",
+        "1450 W",
+        "1500 W",
+        "1550 W",
+        "1600 W"
+      ]
+    },
+    {
+      "name": "Water tank",
+      "options": [
+        "0.8 l",
+        "1.0 l",
+        "1.2 l",
+        "1.5 l",
+        "1.8 l",
+        "2.2 l",
+        "2.5 l",
+        "4.0 l",
+        "5.0 l"
+      ]
+    },
+    {
+      "name": "Grinder type",
+      "options": [
+        "conical burr",
+        "flat burr",
+        "blade",
+        "none"
+      ]
+    },
+    {
+      "name": "Milk system",
+      "options": [
+        "manual steam wand",
+        "automatic milk frother",
+        "milk carafe",
+        "none"
+      ]
+    },
+    {
+      "name": "Controls",
+      "options": [
+        "buttons",
+        "rotary dial",
+        "touch display",
+        "app"
+      ]
+    },
+    {
+      "name": "Housing colour",
+      "options": [
+        "black",
+        "white",
+        "silver",
+        "stainless steel"
+      ]
+    },
+    {
+      "name": "Intended user",
+      "options": [
+        "beginners",
+        "households",
+        "small offices",
+        "offices",
+        "enthusiasts"
+      ]
+    },
+    {
+      "name": "Price range",
+      "options": [
+        "under €100",
+        "€100–300",
+        "€300–700",
+        "€700–1200",
+        "over €1200"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "productNumber": "KB-1001",
+      "name": "Hearthline Aroma 200",
+      "manufacturer": "Hearthline",
+      "category": "Fully automatic machines",
+      "priceGross": 449.0,
+      "priceNet": 377.31,
+      "stock": 14,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "1.5 l",
+        "Grinder type": "conical burr",
+        "Milk system": "manual steam wand",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "beginners",
+        "Price range": "€300–700"
+      },
+      "description": "The Hearthline Aroma 200 is a fully automatic coffee machine from Hearthline for beginners buying their first coffee setup. Recommend it for a first apartment where two people drink coffee at breakfast and do not want a screen of recipes. The steam wand covers an occasional cappuccino. The Aroma 2000 is the later model, and the names are easy to mix up. It has a 1450 W heater, a 1.5 l water tank, a conical burr grinder, a manual steam wand, buttons and a black housing. It is aimed at beginners, in the €300–700 price range. The price is 449.00 EUR gross (377.31 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": "similar-name"
+    },
+    {
+      "productNumber": "KB-1002",
+      "name": "Hearthline Aroma 2000",
+      "manufacturer": "Hearthline",
+      "category": "Fully automatic machines",
+      "priceGross": 649.0,
+      "priceNet": 545.38,
+      "stock": 11,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "1.8 l",
+        "Grinder type": "conical burr",
+        "Milk system": "automatic milk frother",
+        "Controls": "touch display",
+        "Housing colour": "black",
+        "Intended user": "households",
+        "Price range": "€300–700"
+      },
+      "description": "The Hearthline Aroma 2000 is a fully automatic coffee machine from Hearthline for households that want the same coffee on weekdays. This is the successor to the Aroma 200. A household that wants automatic milk and a touch display, without an office-sized tank, should take this rather than the earlier model. Do not mix the two model numbers up. It has a 1500 W heater, a 1.8 l water tank, a conical burr grinder, an automatic milk frother, a touch display and a black housing. It is aimed at households, in the €300–700 price range. The price is 649.00 EUR gross (545.38 EUR net).",
+      "predecessorProductNumber": "KB-1001",
+      "scenario": "similar-name,successor"
+    },
+    {
+      "productNumber": "KB-1003",
+      "name": "Hearthline Morning Press",
+      "manufacturer": "Hearthline",
+      "category": "Fully automatic machines",
+      "priceGross": 399.0,
+      "priceNet": 335.29,
+      "stock": 20,
+      "properties": {
+        "Power": "1350 W",
+        "Water tank": "1.2 l",
+        "Grinder type": "conical burr",
+        "Milk system": "manual steam wand",
+        "Controls": "buttons",
+        "Housing colour": "white",
+        "Intended user": "beginners",
+        "Price range": "€300–700"
+      },
+      "description": "The Hearthline Morning Press is a fully automatic coffee machine from Hearthline for beginners buying their first coffee setup. A compact weekday machine for a beginner with little counter space who drinks black coffee and only sometimes wants a cappuccino. It is a poor fit for a family rush or any shared office counter. It has a 1350 W heater, a 1.2 l water tank, a conical burr grinder, a manual steam wand, buttons and a white housing. It is aimed at beginners, in the €300–700 price range. The price is 399.00 EUR gross (335.29 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1004",
+      "name": "Hearthline Kitchen Cup",
+      "manufacturer": "Hearthline",
+      "category": "Fully automatic machines",
+      "priceGross": 529.0,
+      "priceNet": 444.54,
+      "stock": 8,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "1.5 l",
+        "Grinder type": "conical burr",
+        "Milk system": "milk carafe",
+        "Controls": "rotary dial",
+        "Housing colour": "silver",
+        "Intended user": "households",
+        "Price range": "€300–700"
+      },
+      "description": "The Hearthline Kitchen Cup is a fully automatic coffee machine from Hearthline for households that want the same coffee on weekdays. Choose this when a household makes two milk drinks at breakfast and then switches to black coffee. The carafe is the reason to take it over the button-only Hearthline models. The dial keeps the menu short. It has a 1450 W heater, a 1.5 l water tank, a conical burr grinder, a milk carafe, a rotary dial and a silver housing. It is aimed at households, in the €300–700 price range. The price is 529.00 EUR gross (444.54 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1005",
+      "name": "Oakmere Vale",
+      "manufacturer": "Oakmere",
+      "category": "Fully automatic machines",
+      "priceGross": 899.0,
+      "priceNet": 755.46,
+      "stock": 6,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "1.8 l",
+        "Grinder type": "flat burr",
+        "Milk system": "milk carafe",
+        "Controls": "touch display",
+        "Housing colour": "stainless steel",
+        "Intended user": "households",
+        "Price range": "€700–1200"
+      },
+      "description": "The Oakmere Vale is a fully automatic coffee machine from Oakmere for households that want the same coffee on weekdays. A daily home machine for people who want a flat burr and a carafe rather than a wand. It suits a kitchen that is used every morning. It is more machine than a beginner on a tight budget needs. It has a 1500 W heater, a 1.8 l water tank, a flat burr grinder, a milk carafe, a touch display and a stainless steel housing. It is aimed at households, in the €700–1200 price range. The price is 899.00 EUR gross (755.46 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1006",
+      "name": "Oakmere Vale Quiet",
+      "manufacturer": "Oakmere",
+      "category": "Fully automatic machines",
+      "priceGross": 1099.0,
+      "priceNet": 923.53,
+      "stock": 4,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "2.2 l",
+        "Grinder type": "conical burr",
+        "Milk system": "milk carafe",
+        "Controls": "touch display",
+        "Housing colour": "black",
+        "Intended user": "enthusiasts",
+        "Price range": "€700–1200"
+      },
+      "description": "The Oakmere Vale Quiet is a fully automatic coffee machine from Oakmere for enthusiasts who care about taste and control. The quieter Vale, with a conical grinder for an open kitchen where grinder noise carries. Recommend it to enthusiasts who host through a long morning. It is still a home machine, not a break-room machine. It has a 1450 W heater, a 2.2 l water tank, a conical burr grinder, a milk carafe, a touch display and a black housing. It is aimed at enthusiasts, in the €700–1200 price range. The price is 1099.00 EUR gross (923.53 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1007",
+      "name": "Oakmere Hartwell",
+      "manufacturer": "Oakmere",
+      "category": "Fully automatic machines",
+      "priceGross": 1290.0,
+      "priceNet": 1084.03,
+      "stock": 5,
+      "properties": {
+        "Power": "1550 W",
+        "Water tank": "2.2 l",
+        "Grinder type": "flat burr",
+        "Milk system": "automatic milk frother",
+        "Controls": "touch display",
+        "Housing colour": "stainless steel",
+        "Intended user": "enthusiasts",
+        "Price range": "over €1200"
+      },
+      "description": "The Oakmere Hartwell is a fully automatic coffee machine from Oakmere for enthusiasts who care about taste and control. A faster home machine for enthusiasts who want automatic milk and a flat burr together, and who already know they want this category. It keeps up when guests stay for a second round of drinks. It has a 1550 W heater, a 2.2 l water tank, a flat burr grinder, an automatic milk frother, a touch display and a stainless steel housing. It is aimed at enthusiasts, in the over €1200 price range. The price is 1290.00 EUR gross (1084.03 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1008",
+      "name": "Oakmere Hartwell Reserve",
+      "manufacturer": "Oakmere",
+      "category": "Fully automatic machines",
+      "priceGross": 1490.0,
+      "priceNet": 1252.1,
+      "stock": 0,
+      "properties": {
+        "Power": "1600 W",
+        "Water tank": "2.5 l",
+        "Grinder type": "flat burr",
+        "Milk system": "milk carafe",
+        "Controls": "touch display",
+        "Housing colour": "black",
+        "Intended user": "enthusiasts",
+        "Price range": "over €1200"
+      },
+      "description": "The Oakmere Hartwell Reserve is a fully automatic coffee machine from Oakmere for enthusiasts who care about taste and control. The top Oakmere home machine, with a carafe for several milk drinks in a row. It suits an enthusiast household that wants a step up from the Hartwell. If it cannot be delivered, offer the Hartwell or the Vale. It has a 1600 W heater, a 2.5 l water tank, a flat burr grinder, a milk carafe, a touch display and a black housing. It is aimed at enthusiasts, in the over €1200 price range. The price is 1490.00 EUR gross (1252.10 EUR net). It is currently out of stock.",
+      "predecessorProductNumber": null,
+      "scenario": "out-of-stock"
+    },
+    {
+      "productNumber": "KB-1009",
+      "name": "Ledgerbrew Counter",
+      "manufacturer": "Ledgerbrew",
+      "category": "Fully automatic machines",
+      "priceGross": 780.0,
+      "priceNet": 655.46,
+      "stock": 16,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "2.5 l",
+        "Grinder type": "conical burr",
+        "Milk system": "automatic milk frother",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "small offices",
+        "Price range": "€700–1200"
+      },
+      "description": "The Ledgerbrew Counter is a fully automatic coffee machine from Ledgerbrew for small offices sharing one counter. The smallest Ledgerbrew fully automatic. It suits about five to ten people who want the same cappuccino without a barista. Buttons mean a visitor can start a drink without a lesson. It has a 1500 W heater, a 2.5 l water tank, a conical burr grinder, an automatic milk frother, buttons and a black housing. It is aimed at small offices, in the €700–1200 price range. The price is 780.00 EUR gross (655.46 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1010",
+      "name": "Ledgerbrew Shift",
+      "manufacturer": "Ledgerbrew",
+      "category": "Fully automatic machines",
+      "priceGross": 860.0,
+      "priceNet": 722.69,
+      "stock": 10,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "2.2 l",
+        "Grinder type": "conical burr",
+        "Milk system": "automatic milk frother",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "small offices",
+        "Price range": "€700–1200"
+      },
+      "description": "The Ledgerbrew Shift is a fully automatic coffee machine from Ledgerbrew for small offices sharing one counter. A small-office machine that is refilled once in the morning. It shares every property with the Ledgerbrew Shift Wide except the water tank. Recommend this tank when the counter is busy but not all day. It has a 1500 W heater, a 2.2 l water tank, a conical burr grinder, an automatic milk frother, buttons and a black housing. It is aimed at small offices, in the €700–1200 price range. The price is 860.00 EUR gross (722.69 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": "one-property-diff"
+    },
+    {
+      "productNumber": "KB-1011",
+      "name": "Ledgerbrew Shift Wide",
+      "manufacturer": "Ledgerbrew",
+      "category": "Fully automatic machines",
+      "priceGross": 860.0,
+      "priceNet": 722.69,
+      "stock": 10,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "4.0 l",
+        "Grinder type": "conical burr",
+        "Milk system": "automatic milk frother",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "small offices",
+        "Price range": "€700–1200"
+      },
+      "description": "The Ledgerbrew Shift Wide is a fully automatic coffee machine from Ledgerbrew for small offices sharing one counter. The same machine as the Ledgerbrew Shift, at the same price, with only the water tank changed. Recommend the Wide when the office complaint is running out of water, not the taste of the coffee or the milk. It has a 1500 W heater, a 4.0 l water tank, a conical burr grinder, an automatic milk frother, buttons and a black housing. It is aimed at small offices, in the €700–1200 price range. The price is 860.00 EUR gross (722.69 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": "one-property-diff"
+    },
+    {
+      "productNumber": "KB-1012",
+      "name": "Ledgerbrew Floor",
+      "manufacturer": "Ledgerbrew",
+      "category": "Fully automatic machines",
+      "priceGross": 1180.0,
+      "priceNet": 991.6,
+      "stock": 7,
+      "properties": {
+        "Power": "1600 W",
+        "Water tank": "5.0 l",
+        "Grinder type": "flat burr",
+        "Milk system": "milk carafe",
+        "Controls": "touch display",
+        "Housing colour": "stainless steel",
+        "Intended user": "offices",
+        "Price range": "€700–1200"
+      },
+      "description": "The Ledgerbrew Floor is a fully automatic coffee machine from Ledgerbrew for offices serving coffee through the workday. A standing machine for an office that drinks coffee through the afternoon. The carafe handles a run of milk drinks at the start of a meeting. Do not put this model in a home kitchen. It has a 1600 W heater, a 5.0 l water tank, a flat burr grinder, a milk carafe, a touch display and a stainless steel housing. It is aimed at offices, in the €700–1200 price range. The price is 1180.00 EUR gross (991.60 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1013",
+      "name": "Ledgerbrew Floor Twin",
+      "manufacturer": "Ledgerbrew",
+      "category": "Fully automatic machines",
+      "priceGross": 1380.0,
+      "priceNet": 1159.66,
+      "stock": 3,
+      "properties": {
+        "Power": "1600 W",
+        "Water tank": "5.0 l",
+        "Grinder type": "flat burr",
+        "Milk system": "automatic milk frother",
+        "Controls": "touch display",
+        "Housing colour": "black",
+        "Intended user": "offices",
+        "Price range": "over €1200"
+      },
+      "description": "The Ledgerbrew Floor Twin is a fully automatic coffee machine from Ledgerbrew for offices serving coffee through the workday. The higher-output Floor, with automatic milk so two people can take drinks one after another at a busy office counter. The price and the size are workplace choices, not household ones. It has a 1600 W heater, a 5.0 l water tank, a flat burr grinder, an automatic milk frother, a touch display and a black housing. It is aimed at offices, in the over €1200 price range. The price is 1380.00 EUR gross (1159.66 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1014",
+      "name": "Hearthline Weekday",
+      "manufacturer": "Hearthline",
+      "category": "Fully automatic machines",
+      "priceGross": 479.0,
+      "priceNet": 402.52,
+      "stock": 18,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "1.5 l",
+        "Grinder type": "conical burr",
+        "Milk system": "manual steam wand",
+        "Controls": "buttons",
+        "Housing colour": "white",
+        "Intended user": "households",
+        "Price range": "€300–700"
+      },
+      "description": "The Hearthline Weekday is a fully automatic coffee machine from Hearthline for households that want the same coffee on weekdays. A plain family machine. Recommend it when the household wants fully automatic coffee and will froth milk only at the weekend. The tank covers three or four people at breakfast. It has a 1450 W heater, a 1.5 l water tank, a conical burr grinder, a manual steam wand, buttons and a white housing. It is aimed at households, in the €300–700 price range. The price is 479.00 EUR gross (402.52 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1015",
+      "name": "Hearthline Weekday Plus",
+      "manufacturer": "Hearthline",
+      "category": "Fully automatic machines",
+      "priceGross": 559.0,
+      "priceNet": 469.75,
+      "stock": 9,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "1.8 l",
+        "Grinder type": "conical burr",
+        "Milk system": "automatic milk frother",
+        "Controls": "rotary dial",
+        "Housing colour": "black",
+        "Intended user": "households",
+        "Price range": "€300–700"
+      },
+      "description": "The Hearthline Weekday Plus is a fully automatic coffee machine from Hearthline for households that want the same coffee on weekdays. The Weekday with automatic milk for a household that makes lattes on weekday mornings and does not want to learn a steam wand. The dial is simpler than a touch display. It has a 1450 W heater, a 1.8 l water tank, a conical burr grinder, an automatic milk frother, a rotary dial and a black housing. It is aimed at households, in the €300–700 price range. The price is 559.00 EUR gross (469.75 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1016",
+      "name": "Oakmere Linnet",
+      "manufacturer": "Oakmere",
+      "category": "Fully automatic machines",
+      "priceGross": 980.0,
+      "priceNet": 823.53,
+      "stock": 6,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "1.8 l",
+        "Grinder type": "flat burr",
+        "Milk system": "milk carafe",
+        "Controls": "app",
+        "Housing colour": "silver",
+        "Intended user": "enthusiasts",
+        "Price range": "€700–1200"
+      },
+      "description": "The Oakmere Linnet is a fully automatic coffee machine from Oakmere for enthusiasts who care about taste and control. The connected Oakmere. Recommend it to enthusiasts who want to start a drink from the table or save a recipe in the app. The flat burr and the carafe match the other Oakmere home machines. It has a 1500 W heater, a 1.8 l water tank, a flat burr grinder, a milk carafe, an app and a silver housing. It is aimed at enthusiasts, in the €700–1200 price range. The price is 980.00 EUR gross (823.53 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1017",
+      "name": "Oakmere Linnet Compact",
+      "manufacturer": "Oakmere",
+      "category": "Fully automatic machines",
+      "priceGross": 920.0,
+      "priceNet": 773.11,
+      "stock": 8,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "1.2 l",
+        "Grinder type": "flat burr",
+        "Milk system": "milk carafe",
+        "Controls": "touch display",
+        "Housing colour": "white",
+        "Intended user": "households",
+        "Price range": "€700–1200"
+      },
+      "description": "The Oakmere Linnet Compact is a fully automatic coffee machine from Oakmere for households that want the same coffee on weekdays. A shorter Oakmere for a small kitchen. The tank is fine for two people and tight if guests stay. Recommend it when counter height matters more than how often someone refills the water. It has a 1450 W heater, a 1.2 l water tank, a flat burr grinder, a milk carafe, a touch display and a white housing. It is aimed at households, in the €700–1200 price range. The price is 920.00 EUR gross (773.11 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1018",
+      "name": "Ledgerbrew Reception",
+      "manufacturer": "Ledgerbrew",
+      "category": "Fully automatic machines",
+      "priceGross": 990.0,
+      "priceNet": 831.93,
+      "stock": 12,
+      "properties": {
+        "Power": "1550 W",
+        "Water tank": "4.0 l",
+        "Grinder type": "conical burr",
+        "Milk system": "automatic milk frother",
+        "Controls": "buttons",
+        "Housing colour": "silver",
+        "Intended user": "offices",
+        "Price range": "€700–1200"
+      },
+      "description": "The Ledgerbrew Reception is a fully automatic coffee machine from Ledgerbrew for offices serving coffee through the workday. A lobby machine. Automatic milk and simple buttons let a visitor make a drink without training, and the silver housing is meant to sit in view. It is not a product for a home kitchen. It has a 1550 W heater, a 4.0 l water tank, a conical burr grinder, an automatic milk frother, buttons and a silver housing. It is aimed at offices, in the €700–1200 price range. The price is 990.00 EUR gross (831.93 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1019",
+      "name": "Hearthline Pair",
+      "manufacturer": "Hearthline",
+      "category": "Fully automatic machines",
+      "priceGross": 349.0,
+      "priceNet": 293.28,
+      "stock": 22,
+      "properties": {
+        "Power": "1350 W",
+        "Water tank": "1.0 l",
+        "Grinder type": "conical burr",
+        "Milk system": "manual steam wand",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "beginners",
+        "Price range": "€300–700"
+      },
+      "description": "The Hearthline Pair is a fully automatic coffee machine from Hearthline for beginners buying their first coffee setup. The smallest and cheapest Hearthline fully automatic. It suits a beginner couple who drink mostly espresso and americano. Anyone who wants milk every day should step up to the Weekday. It has a 1350 W heater, a 1.0 l water tank, a conical burr grinder, a manual steam wand, buttons and a black housing. It is aimed at beginners, in the €300–700 price range. The price is 349.00 EUR gross (293.28 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1020",
+      "name": "Oakmere Cedar",
+      "manufacturer": "Oakmere",
+      "category": "Fully automatic machines",
+      "priceGross": 1190.0,
+      "priceNet": 1000.0,
+      "stock": 4,
+      "properties": {
+        "Power": "1550 W",
+        "Water tank": "2.2 l",
+        "Grinder type": "flat burr",
+        "Milk system": "milk carafe",
+        "Controls": "touch display",
+        "Housing colour": "stainless steel",
+        "Intended user": "enthusiasts",
+        "Price range": "€700–1200"
+      },
+      "description": "The Oakmere Cedar is a fully automatic coffee machine from Oakmere for enthusiasts who care about taste and control. A stainless-steel home machine for enthusiasts who want carafe milk and a flat burr without moving up to the Hartwell. The tank covers a weekend when guests are in the house. It has a 1550 W heater, a 2.2 l water tank, a flat burr grinder, a milk carafe, a touch display and a stainless steel housing. It is aimed at enthusiasts, in the €700–1200 price range. The price is 1190.00 EUR gross (1000.00 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1021",
+      "name": "Ledgerbrew Breakroom",
+      "manufacturer": "Ledgerbrew",
+      "category": "Fully automatic machines",
+      "priceGross": 720.0,
+      "priceNet": 605.04,
+      "stock": 15,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "2.5 l",
+        "Grinder type": "conical burr",
+        "Milk system": "milk carafe",
+        "Controls": "rotary dial",
+        "Housing colour": "black",
+        "Intended user": "small offices",
+        "Price range": "€700–1200"
+      },
+      "description": "The Ledgerbrew Breakroom is a fully automatic coffee machine from Ledgerbrew for small offices sharing one counter. A break-room machine for a small office that wants carafe milk and a dial rather than a screen. The tank is an office size. Do not recommend it for a home: the price and the tank are workplace choices. It has a 1500 W heater, a 2.5 l water tank, a conical burr grinder, a milk carafe, a rotary dial and a black housing. It is aimed at small offices, in the €700–1200 price range. The price is 720.00 EUR gross (605.04 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1022",
+      "name": "Hearthline Sunday",
+      "manufacturer": "Hearthline",
+      "category": "Fully automatic machines",
+      "priceGross": 610.0,
+      "priceNet": 512.61,
+      "stock": 7,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "1.8 l",
+        "Grinder type": "conical burr",
+        "Milk system": "automatic milk frother",
+        "Controls": "touch display",
+        "Housing colour": "white",
+        "Intended user": "households",
+        "Price range": "€300–700"
+      },
+      "description": "The Hearthline Sunday is a fully automatic coffee machine from Hearthline for households that want the same coffee on weekdays. A white Hearthline for a household that has moved past plain buttons and wants a touch display with automatic milk. The tank fits a family breakfast. It stays an entry brand, not an Oakmere grinder. It has a 1500 W heater, a 1.8 l water tank, a conical burr grinder, an automatic milk frother, a touch display and a white housing. It is aimed at households, in the €300–700 price range. The price is 610.00 EUR gross (512.61 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1023",
+      "name": "Oakmere Lumen 5",
+      "manufacturer": "Oakmere",
+      "category": "Espresso machines",
+      "priceGross": 690.0,
+      "priceNet": 579.83,
+      "stock": 5,
+      "properties": {
+        "Power": "1350 W",
+        "Water tank": "1.8 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "rotary dial",
+        "Housing colour": "stainless steel",
+        "Intended user": "enthusiasts",
+        "Price range": "€300–700"
+      },
+      "description": "The Oakmere Lumen 5 is an espresso machine from Oakmere for enthusiasts who care about taste and control. A single-boiler home espresso machine for enthusiasts who already own a grinder. There is no built-in grinder. It suits a few shots and milk steamed afterwards. The name is close to the Lumen 50; this is the smaller one. It has a 1350 W heater, a 1.8 l water tank, no built-in grinder, a manual steam wand, a rotary dial and a stainless steel housing. It is aimed at enthusiasts, in the €300–700 price range. The price is 690.00 EUR gross (579.83 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": "similar-name"
+    },
+    {
+      "productNumber": "KB-1024",
+      "name": "Oakmere Lumen 50",
+      "manufacturer": "Oakmere",
+      "category": "Espresso machines",
+      "priceGross": 890.0,
+      "priceNet": 747.9,
+      "stock": 4,
+      "properties": {
+        "Power": "1550 W",
+        "Water tank": "2.5 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "rotary dial",
+        "Housing colour": "stainless steel",
+        "Intended user": "enthusiasts",
+        "Price range": "€700–1200"
+      },
+      "description": "The Oakmere Lumen 50 is an espresso machine from Oakmere for enthusiasts who care about taste and control. The larger Lumen, still with no built-in grinder, for enthusiasts who host and steam several milk drinks in a row. It is easy to confuse with the Lumen 5. The tank and the price are the practical difference. It has a 1550 W heater, a 2.5 l water tank, no built-in grinder, a manual steam wand, a rotary dial and a stainless steel housing. It is aimed at enthusiasts, in the €700–1200 price range. The price is 890.00 EUR gross (747.90 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": "similar-name"
+    },
+    {
+      "productNumber": "KB-1025",
+      "name": "Hearthline Steam 15",
+      "manufacturer": "Hearthline",
+      "category": "Espresso machines",
+      "priceGross": 189.0,
+      "priceNet": 158.82,
+      "stock": 24,
+      "properties": {
+        "Power": "1100 W",
+        "Water tank": "1.2 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "beginners",
+        "Price range": "€100–300"
+      },
+      "description": "The Hearthline Steam 15 is an espresso machine from Hearthline for beginners buying their first coffee setup. An entry portafilter machine for beginners. A pressurized basket forgives a rough grind, and the steam wand is basic. The tank is enough for two people. Pair it with a burr grinder when the budget allows. It has a 1100 W heater, a 1.2 l water tank, no built-in grinder, a manual steam wand, buttons and a black housing. It is aimed at beginners, in the €100–300 price range. The price is 189.00 EUR gross (158.82 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1026",
+      "name": "Hearthline Steam 20",
+      "manufacturer": "Hearthline",
+      "category": "Espresso machines",
+      "priceGross": 249.0,
+      "priceNet": 209.24,
+      "stock": 16,
+      "properties": {
+        "Power": "1350 W",
+        "Water tank": "1.5 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "buttons",
+        "Housing colour": "white",
+        "Intended user": "beginners",
+        "Price range": "€100–300"
+      },
+      "description": "The Hearthline Steam 20 is an espresso machine from Hearthline for beginners buying their first coffee setup. The step up from the Steam 15 for a beginner who wants a little more steam and a white housing. There is still no grinder. Recommend it when the Steam 15 feels small but a prosumer machine is out of budget. It has a 1350 W heater, a 1.5 l water tank, no built-in grinder, a manual steam wand, buttons and a white housing. It is aimed at beginners, in the €100–300 price range. The price is 249.00 EUR gross (209.24 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1027",
+      "name": "Oakmere Lumen Mini",
+      "manufacturer": "Oakmere",
+      "category": "Espresso machines",
+      "priceGross": 540.0,
+      "priceNet": 453.78,
+      "stock": 7,
+      "properties": {
+        "Power": "1350 W",
+        "Water tank": "1.5 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "rotary dial",
+        "Housing colour": "silver",
+        "Intended user": "households",
+        "Price range": "€300–700"
+      },
+      "description": "The Oakmere Lumen Mini is an espresso machine from Oakmere for households that want the same coffee on weekdays. A compact Oakmere espresso machine for a household that wants a dial and a silver housing without a dual boiler. No grinder is included. It suits two people who already grind on a separate mill and steam milk once a day. It has a 1350 W heater, a 1.5 l water tank, no built-in grinder, a manual steam wand, a rotary dial and a silver housing. It is aimed at households, in the €300–700 price range. The price is 540.00 EUR gross (453.78 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1028",
+      "name": "Oakmere Lumen Dual",
+      "manufacturer": "Oakmere",
+      "category": "Espresso machines",
+      "priceGross": 1120.0,
+      "priceNet": 941.18,
+      "stock": 3,
+      "properties": {
+        "Power": "1600 W",
+        "Water tank": "2.2 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "rotary dial",
+        "Housing colour": "stainless steel",
+        "Intended user": "enthusiasts",
+        "Price range": "€700–1200"
+      },
+      "description": "The Oakmere Lumen Dual is an espresso machine from Oakmere for enthusiasts who care about taste and control. A dual-boiler espresso machine for enthusiasts who steam milk while a shot is pouring. No grinder is included, so budget for a flat burr mill beside it. It is for home use with guests, not for an office queue. It has a 1600 W heater, a 2.2 l water tank, no built-in grinder, a manual steam wand, a rotary dial and a stainless steel housing. It is aimed at enthusiasts, in the €700–1200 price range. The price is 1120.00 EUR gross (941.18 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1029",
+      "name": "Ledgerbrew Bar",
+      "manufacturer": "Ledgerbrew",
+      "category": "Espresso machines",
+      "priceGross": 760.0,
+      "priceNet": 638.66,
+      "stock": 8,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "2.5 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "small offices",
+        "Price range": "€700–1200"
+      },
+      "description": "The Ledgerbrew Bar is an espresso machine from Ledgerbrew for small offices sharing one counter. A single-group office espresso machine with no built-in grinder. It suits a small office that already has a hopper grinder on the counter and wants a steam wand for milk. Buttons keep the training short. It has a 1500 W heater, a 2.5 l water tank, no built-in grinder, a manual steam wand, buttons and a black housing. It is aimed at small offices, in the €700–1200 price range. The price is 760.00 EUR gross (638.66 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1030",
+      "name": "Ledgerbrew Bar Two",
+      "manufacturer": "Ledgerbrew",
+      "category": "Espresso machines",
+      "priceGross": 1280.0,
+      "priceNet": 1075.63,
+      "stock": 2,
+      "properties": {
+        "Power": "1600 W",
+        "Water tank": "2.5 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "rotary dial",
+        "Housing colour": "stainless steel",
+        "Intended user": "offices",
+        "Price range": "over €1200"
+      },
+      "description": "The Ledgerbrew Bar Two is an espresso machine from Ledgerbrew for offices serving coffee through the workday. A two-group office espresso machine for a workplace that serves drinks through a meeting block. No grinder is built in. The dial is for someone who has been shown the machine once. Too large for a home. It has a 1600 W heater, a 2.5 l water tank, no built-in grinder, a manual steam wand, a rotary dial and a stainless steel housing. It is aimed at offices, in the over €1200 price range. The price is 1280.00 EUR gross (1075.63 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1031",
+      "name": "Hearthline Porta",
+      "manufacturer": "Hearthline",
+      "category": "Espresso machines",
+      "priceGross": 159.0,
+      "priceNet": 133.61,
+      "stock": 30,
+      "properties": {
+        "Power": "1100 W",
+        "Water tank": "1.0 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "beginners",
+        "Price range": "€100–300"
+      },
+      "description": "The Hearthline Porta is an espresso machine from Hearthline for beginners buying their first coffee setup. The cheapest Hearthline espresso machine, and it has no steam wand. Recommend it only to beginners who drink espresso or americano and will not ask for milk. Anyone who mentions a cappuccino should take the Steam 15 instead. It has a 1100 W heater, a 1.0 l water tank, no built-in grinder, no milk system, buttons and a black housing. It is aimed at beginners, in the €100–300 price range. The price is 159.00 EUR gross (133.61 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1032",
+      "name": "Hearthline Porta Plus",
+      "manufacturer": "Hearthline",
+      "category": "Espresso machines",
+      "priceGross": 219.0,
+      "priceNet": 184.03,
+      "stock": 14,
+      "properties": {
+        "Power": "1350 W",
+        "Water tank": "1.2 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "buttons",
+        "Housing colour": "silver",
+        "Intended user": "beginners",
+        "Price range": "€100–300"
+      },
+      "description": "The Hearthline Porta Plus is an espresso machine from Hearthline for beginners buying their first coffee setup. The Porta with a steam wand and a slightly larger tank, still for beginners. Recommend it when milk is part of the request and the budget stays under 300 EUR. There is no built-in grinder. It has a 1350 W heater, a 1.2 l water tank, no built-in grinder, a manual steam wand, buttons and a silver housing. It is aimed at beginners, in the €100–300 price range. The price is 219.00 EUR gross (184.03 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1033",
+      "name": "Oakmere Lumen Heat",
+      "manufacturer": "Oakmere",
+      "category": "Espresso machines",
+      "priceGross": 640.0,
+      "priceNet": 537.82,
+      "stock": 6,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "1.8 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "rotary dial",
+        "Housing colour": "white",
+        "Intended user": "households",
+        "Price range": "€300–700"
+      },
+      "description": "The Oakmere Lumen Heat is an espresso machine from Oakmere for households that want the same coffee on weekdays. A heat-exchanger espresso machine for a household that wants to steam milk without waiting on a single boiler. No grinder is included. Recommend it when two people both drink milk drinks on weekday mornings. It has a 1450 W heater, a 1.8 l water tank, no built-in grinder, a manual steam wand, a rotary dial and a white housing. It is aimed at households, in the €300–700 price range. The price is 640.00 EUR gross (537.82 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1034",
+      "name": "Oakmere Lumen PID",
+      "manufacturer": "Oakmere",
+      "category": "Espresso machines",
+      "priceGross": 980.0,
+      "priceNet": 823.53,
+      "stock": 4,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "1.8 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "touch display",
+        "Housing colour": "black",
+        "Intended user": "enthusiasts",
+        "Price range": "€700–1200"
+      },
+      "description": "The Oakmere Lumen PID is an espresso machine from Oakmere for enthusiasts who care about taste and control. The enthusiast Lumen with brew temperature on a touch display. The tank matches the Lumen Heat, there is no grinder, and milk is a manual wand. Recommend it to someone who already talks about brew temperature. It has a 1450 W heater, a 1.8 l water tank, no built-in grinder, a manual steam wand, a touch display and a black housing. It is aimed at enthusiasts, in the €700–1200 price range. The price is 980.00 EUR gross (823.53 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1035",
+      "name": "Ledgerbrew Service",
+      "manufacturer": "Ledgerbrew",
+      "category": "Espresso machines",
+      "priceGross": 840.0,
+      "priceNet": 705.88,
+      "stock": 9,
+      "properties": {
+        "Power": "1550 W",
+        "Water tank": "2.2 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "small offices",
+        "Price range": "€700–1200"
+      },
+      "description": "The Ledgerbrew Service is an espresso machine from Ledgerbrew for small offices sharing one counter. A small-office espresso machine with a straightforward steam wand and no built-in grinder. It suits a team that wants one reliable group and will grind on a separate mill. Buttons keep handover simple. It has a 1550 W heater, a 2.2 l water tank, no built-in grinder, a manual steam wand, buttons and a black housing. It is aimed at small offices, in the €700–1200 price range. The price is 840.00 EUR gross (705.88 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1036",
+      "name": "Hearthline Compact 9",
+      "manufacturer": "Hearthline",
+      "category": "Espresso machines",
+      "priceGross": 279.0,
+      "priceNet": 234.45,
+      "stock": 11,
+      "properties": {
+        "Power": "1350 W",
+        "Water tank": "1.2 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "rotary dial",
+        "Housing colour": "white",
+        "Intended user": "households",
+        "Price range": "€100–300"
+      },
+      "description": "The Hearthline Compact 9 is an espresso machine from Hearthline for households that want the same coffee on weekdays. A small household espresso machine with a dial rather than plain buttons. No grinder is included. Recommend it to a household that wants a bit more control than the Steam 20 without paying Oakmere prices. It has a 1350 W heater, a 1.2 l water tank, no built-in grinder, a manual steam wand, a rotary dial and a white housing. It is aimed at households, in the €100–300 price range. The price is 279.00 EUR gross (234.45 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1037",
+      "name": "Oakmere Lumen Group",
+      "manufacturer": "Oakmere",
+      "category": "Espresso machines",
+      "priceGross": 1420.0,
+      "priceNet": 1193.28,
+      "stock": 2,
+      "properties": {
+        "Power": "1600 W",
+        "Water tank": "2.5 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "rotary dial",
+        "Housing colour": "stainless steel",
+        "Intended user": "enthusiasts",
+        "Price range": "over €1200"
+      },
+      "description": "The Oakmere Lumen Group is an espresso machine from Oakmere for enthusiasts who care about taste and control. Oakmere's largest home espresso machine, for enthusiasts who pull many shots when people visit. No grinder is included. The price sits above 1200 EUR. Do not recommend it as a first machine. It has a 1600 W heater, a 2.5 l water tank, no built-in grinder, a manual steam wand, a rotary dial and a stainless steel housing. It is aimed at enthusiasts, in the over €1200 price range. The price is 1420.00 EUR gross (1193.28 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1038",
+      "name": "Ledgerbrew Cart",
+      "manufacturer": "Ledgerbrew",
+      "category": "Espresso machines",
+      "priceGross": 590.0,
+      "priceNet": 495.8,
+      "stock": 6,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "1.8 l",
+        "Grinder type": "none",
+        "Milk system": "manual steam wand",
+        "Controls": "buttons",
+        "Housing colour": "silver",
+        "Intended user": "small offices",
+        "Price range": "€300–700"
+      },
+      "description": "The Ledgerbrew Cart is an espresso machine from Ledgerbrew for small offices sharing one counter. A compact espresso machine for a small-office trolley or a side counter. No grinder is built in. It suits a team that already grinds coffee elsewhere and needs steam more than a second group. It has a 1500 W heater, a 1.8 l water tank, no built-in grinder, a manual steam wand, buttons and a silver housing. It is aimed at small offices, in the €300–700 price range. The price is 590.00 EUR gross (495.80 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1039",
+      "name": "Pebblecup Nook Black",
+      "manufacturer": "Pebblecup",
+      "category": "Capsule machines",
+      "priceGross": 79.0,
+      "priceNet": 66.39,
+      "stock": 40,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "0.8 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Pebblecup Nook Black is a capsule machine from Pebblecup for beginners buying their first coffee setup. A first capsule machine for a beginner who wants one black coffee and no milk system. It matches the Pebblecup Nook White in every property except housing colour. Recommend this one when the buyer asks for black. It has a 1450 W heater, a 0.8 l water tank, no built-in grinder, no milk system, buttons and a black housing. It is aimed at beginners, in the under €100 price range. The price is 79.00 EUR gross (66.39 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": "one-property-diff"
+    },
+    {
+      "productNumber": "KB-1040",
+      "name": "Pebblecup Nook White",
+      "manufacturer": "Pebblecup",
+      "category": "Capsule machines",
+      "priceGross": 79.0,
+      "priceNet": 66.39,
+      "stock": 40,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "0.8 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "white",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Pebblecup Nook White is a capsule machine from Pebblecup for beginners buying their first coffee setup. A first capsule machine for a beginner who wants one black coffee and no milk system. It matches the Pebblecup Nook Black in every property except housing colour. Recommend this one when the buyer asks for white. It has a 1450 W heater, a 0.8 l water tank, no built-in grinder, no milk system, buttons and a white housing. It is aimed at beginners, in the under €100 price range. The price is 79.00 EUR gross (66.39 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": "one-property-diff"
+    },
+    {
+      "productNumber": "KB-1041",
+      "name": "Pebblecup Nook Milk",
+      "manufacturer": "Pebblecup",
+      "category": "Capsule machines",
+      "priceGross": 129.0,
+      "priceNet": 108.4,
+      "stock": 18,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "0.8 l",
+        "Grinder type": "none",
+        "Milk system": "automatic milk frother",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "beginners",
+        "Price range": "€100–300"
+      },
+      "description": "The Pebblecup Nook Milk is a capsule machine from Pebblecup for beginners buying their first coffee setup. The Nook for a beginner who wants a capsule latte, not only black coffee. The tank is still a single-serve size, so it is wrong for a family queue. Take the plain Nook when nobody in the house drinks milk. It has a 1450 W heater, a 0.8 l water tank, no built-in grinder, an automatic milk frother, buttons and a black housing. It is aimed at beginners, in the €100–300 price range. The price is 129.00 EUR gross (108.40 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1042",
+      "name": "Pebblecup Guest",
+      "manufacturer": "Pebblecup",
+      "category": "Capsule machines",
+      "priceGross": 99.0,
+      "priceNet": 83.19,
+      "stock": 0,
+      "properties": {
+        "Power": "1350 W",
+        "Water tank": "1.0 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "white",
+        "Intended user": "households",
+        "Price range": "under €100"
+      },
+      "description": "The Pebblecup Guest is a capsule machine from Pebblecup for households that want the same coffee on weekdays. A small capsule machine for a household that wants a second cup without refilling at once, and no milk system. If it cannot be delivered, offer the Pebblecup Nook or the Pebblecup Desk. It has a 1350 W heater, a 1.0 l water tank, no built-in grinder, no milk system, buttons and a white housing. It is aimed at households, in the under €100 price range. The price is 99.00 EUR gross (83.19 EUR net). It is currently out of stock.",
+      "predecessorProductNumber": null,
+      "scenario": "out-of-stock"
+    },
+    {
+      "productNumber": "KB-1043",
+      "name": "Pebblecup Guest Plus",
+      "manufacturer": "Pebblecup",
+      "category": "Capsule machines",
+      "priceGross": 149.0,
+      "priceNet": 125.21,
+      "stock": 12,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "1.0 l",
+        "Grinder type": "none",
+        "Milk system": "automatic milk frother",
+        "Controls": "buttons",
+        "Housing colour": "silver",
+        "Intended user": "households",
+        "Price range": "€100–300"
+      },
+      "description": "The Pebblecup Guest Plus is a capsule machine from Pebblecup for households that want the same coffee on weekdays. The Guest with automatic milk for a household that drinks one latte and one black coffee in the morning. It is still a capsule machine, so there is nothing to grind or tamp. Too small for an office. It has a 1450 W heater, a 1.0 l water tank, no built-in grinder, an automatic milk frother, buttons and a silver housing. It is aimed at households, in the €100–300 price range. The price is 149.00 EUR gross (125.21 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1044",
+      "name": "Pebblecup Desk",
+      "manufacturer": "Pebblecup",
+      "category": "Capsule machines",
+      "priceGross": 69.0,
+      "priceNet": 57.98,
+      "stock": 33,
+      "properties": {
+        "Power": "1100 W",
+        "Water tank": "0.8 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Pebblecup Desk is a capsule machine from Pebblecup for beginners buying their first coffee setup. The smallest Pebblecup, for a beginner who wants one black capsule at a time on a narrow desk. There is no milk and no grinder. Anyone who wants milk should look at the Nook Milk instead. It has a 1100 W heater, a 0.8 l water tank, no built-in grinder, no milk system, buttons and a black housing. It is aimed at beginners, in the under €100 price range. The price is 69.00 EUR gross (57.98 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1045",
+      "name": "Pebblecup Desk App",
+      "manufacturer": "Pebblecup",
+      "category": "Capsule machines",
+      "priceGross": 89.0,
+      "priceNet": 74.79,
+      "stock": 15,
+      "properties": {
+        "Power": "1350 W",
+        "Water tank": "0.8 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "app",
+        "Housing colour": "white",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Pebblecup Desk App is a capsule machine from Pebblecup for beginners buying their first coffee setup. A desk capsule machine for a beginner who wants to start the drink from a phone. The tank is one cup at a time and there is no milk system. Recommend it only when the app is the feature they asked for. It has a 1350 W heater, a 0.8 l water tank, no built-in grinder, no milk system, an app and a white housing. It is aimed at beginners, in the under €100 price range. The price is 89.00 EUR gross (74.79 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1046",
+      "name": "Pebblecup Lounge",
+      "manufacturer": "Pebblecup",
+      "category": "Capsule machines",
+      "priceGross": 189.0,
+      "priceNet": 158.82,
+      "stock": 9,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "1.2 l",
+        "Grinder type": "none",
+        "Milk system": "milk carafe",
+        "Controls": "touch display",
+        "Housing colour": "black",
+        "Intended user": "households",
+        "Price range": "€100–300"
+      },
+      "description": "The Pebblecup Lounge is a capsule machine from Pebblecup for households that want the same coffee on weekdays. The largest home Pebblecup, with a carafe and a touch display for a household that wants several milk drinks from capsules. There is still no grinder. It is the wrong recommendation for someone who wants to grind beans. It has a 1500 W heater, a 1.2 l water tank, no built-in grinder, a milk carafe, a touch display and a black housing. It is aimed at households, in the €100–300 price range. The price is 189.00 EUR gross (158.82 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1047",
+      "name": "Pebblecup Lounge Mini",
+      "manufacturer": "Pebblecup",
+      "category": "Capsule machines",
+      "priceGross": 159.0,
+      "priceNet": 133.61,
+      "stock": 10,
+      "properties": {
+        "Power": "1450 W",
+        "Water tank": "1.0 l",
+        "Grinder type": "none",
+        "Milk system": "automatic milk frother",
+        "Controls": "buttons",
+        "Housing colour": "silver",
+        "Intended user": "households",
+        "Price range": "€100–300"
+      },
+      "description": "The Pebblecup Lounge Mini is a capsule machine from Pebblecup for households that want the same coffee on weekdays. A mid-size capsule machine for a household that wants automatic milk without the Lounge carafe or the touch display. Buttons keep it simple. It will not keep up with an office morning. It has a 1450 W heater, a 1.0 l water tank, no built-in grinder, an automatic milk frother, buttons and a silver housing. It is aimed at households, in the €100–300 price range. The price is 159.00 EUR gross (133.61 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1048",
+      "name": "Ledgerbrew Capsule Bay",
+      "manufacturer": "Ledgerbrew",
+      "category": "Capsule machines",
+      "priceGross": 249.0,
+      "priceNet": 209.24,
+      "stock": 8,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "1.5 l",
+        "Grinder type": "none",
+        "Milk system": "automatic milk frother",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "small offices",
+        "Price range": "€100–300"
+      },
+      "description": "The Ledgerbrew Capsule Bay is a capsule machine from Ledgerbrew for small offices sharing one counter. An office capsule machine for a small team that wants milk drinks without training anyone to steam or grind. The tank is the largest in the capsule range. Homes that drink one cup should take a Pebblecup instead. It has a 1500 W heater, a 1.5 l water tank, no built-in grinder, an automatic milk frother, buttons and a black housing. It is aimed at small offices, in the €100–300 price range. The price is 249.00 EUR gross (209.24 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1049",
+      "name": "Pebblecup Studio",
+      "manufacturer": "Pebblecup",
+      "category": "Capsule machines",
+      "priceGross": 219.0,
+      "priceNet": 184.03,
+      "stock": 6,
+      "properties": {
+        "Power": "1500 W",
+        "Water tank": "1.2 l",
+        "Grinder type": "none",
+        "Milk system": "milk carafe",
+        "Controls": "app",
+        "Housing colour": "white",
+        "Intended user": "households",
+        "Price range": "€100–300"
+      },
+      "description": "The Pebblecup Studio is a capsule machine from Pebblecup for households that want the same coffee on weekdays. A capsule machine for a household that wants a carafe and phone control. There is no grinder. Recommend it when two people both drink milk drinks and already like the idea of capsules rather than beans. It has a 1500 W heater, a 1.2 l water tank, no built-in grinder, a milk carafe, an app and a white housing. It is aimed at households, in the €100–300 price range. The price is 219.00 EUR gross (184.03 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1050",
+      "name": "Pebblecup First Cup",
+      "manufacturer": "Pebblecup",
+      "category": "Capsule machines",
+      "priceGross": 59.0,
+      "priceNet": 49.58,
+      "stock": 28,
+      "properties": {
+        "Power": "1100 W",
+        "Water tank": "0.8 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "white",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Pebblecup First Cup is a capsule machine from Pebblecup for beginners buying their first coffee setup. The cheapest way to start with capsules. It makes one black coffee for a beginner who is not ready to grind, tamp or steam. The white housing is the only finish. Offer the Nook Milk if they ask for lattes. It has a 1100 W heater, a 0.8 l water tank, no built-in grinder, no milk system, buttons and a white housing. It is aimed at beginners, in the under €100 price range. The price is 59.00 EUR gross (49.58 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1051",
+      "name": "Copperkettle Batch",
+      "manufacturer": "Copperkettle",
+      "category": "Filter coffee machines",
+      "priceGross": 89.0,
+      "priceNet": 74.79,
+      "stock": 20,
+      "properties": {
+        "Power": "900 W",
+        "Water tank": "1.2 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "households",
+        "Price range": "under €100"
+      },
+      "description": "The Copperkettle Batch is a filter coffee machine from Copperkettle for households that want the same coffee on weekdays. A jug brewer for a household that wants a pot of filter coffee with breakfast, not espresso. There is no grinder and no milk system. It is the everyday Copperkettle, not the slower enthusiast model. It has a 900 W heater, a 1.2 l water tank, no built-in grinder, no milk system, buttons and a black housing. It is aimed at households, in the under €100 price range. The price is 89.00 EUR gross (74.79 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1052",
+      "name": "Copperkettle Batch Glass",
+      "manufacturer": "Copperkettle",
+      "category": "Filter coffee machines",
+      "priceGross": 119.0,
+      "priceNet": 100.0,
+      "stock": 14,
+      "properties": {
+        "Power": "1100 W",
+        "Water tank": "1.5 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "stainless steel",
+        "Intended user": "households",
+        "Price range": "€100–300"
+      },
+      "description": "The Copperkettle Batch Glass is a filter coffee machine from Copperkettle for households that want the same coffee on weekdays. The glass-carafe batch brewer for a household that likes to see how much is left in the jug. No grinder and no milk. The larger tank suits a family pot better than the plain Batch. It has a 1100 W heater, a 1.5 l water tank, no built-in grinder, no milk system, buttons and a stainless steel housing. It is aimed at households, in the €100–300 price range. The price is 119.00 EUR gross (100.00 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1053",
+      "name": "Copperkettle Pour",
+      "manufacturer": "Copperkettle",
+      "category": "Filter coffee machines",
+      "priceGross": 149.0,
+      "priceNet": 125.21,
+      "stock": 11,
+      "properties": {
+        "Power": "900 W",
+        "Water tank": "1.0 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "rotary dial",
+        "Housing colour": "silver",
+        "Intended user": "enthusiasts",
+        "Price range": "€100–300"
+      },
+      "description": "The Copperkettle Pour is a filter coffee machine from Copperkettle for enthusiasts who care about taste and control. A showerhead brewer for enthusiasts who want a bloom and a dial, closer to a careful filter than to a family jug. No grinder is included. Recommend it with a burr grinder, not with pre-ground coffee if taste is the point. It has a 900 W heater, a 1.0 l water tank, no built-in grinder, no milk system, a rotary dial and a silver housing. It is aimed at enthusiasts, in the €100–300 price range. The price is 149.00 EUR gross (125.21 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1054",
+      "name": "Copperkettle Pour Wide",
+      "manufacturer": "Copperkettle",
+      "category": "Filter coffee machines",
+      "priceGross": 189.0,
+      "priceNet": 158.82,
+      "stock": 7,
+      "properties": {
+        "Power": "1100 W",
+        "Water tank": "1.5 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "rotary dial",
+        "Housing colour": "black",
+        "Intended user": "enthusiasts",
+        "Price range": "€100–300"
+      },
+      "description": "The Copperkettle Pour Wide is a filter coffee machine from Copperkettle for enthusiasts who care about taste and control. The Pour for enthusiasts who brew for more than two people. The wider batch and the dial are the point. There is no milk system and no grinder. It is still a home filter machine, not an office urn. It has a 1100 W heater, a 1.5 l water tank, no built-in grinder, no milk system, a rotary dial and a black housing. It is aimed at enthusiasts, in the €100–300 price range. The price is 189.00 EUR gross (158.82 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1055",
+      "name": "Copperkettle Thermal",
+      "manufacturer": "Copperkettle",
+      "category": "Filter coffee machines",
+      "priceGross": 129.0,
+      "priceNet": 108.4,
+      "stock": 16,
+      "properties": {
+        "Power": "900 W",
+        "Water tank": "1.8 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "stainless steel",
+        "Intended user": "households",
+        "Price range": "€100–300"
+      },
+      "description": "The Copperkettle Thermal is a filter coffee machine from Copperkettle for households that want the same coffee on weekdays. A thermal-carafe brewer for a household that wants the pot to stay hot on the counter without a hot plate. No grinder and no milk. Recommend it when people pour cups over an hour rather than all at once. It has a 900 W heater, a 1.8 l water tank, no built-in grinder, no milk system, buttons and a stainless steel housing. It is aimed at households, in the €100–300 price range. The price is 129.00 EUR gross (108.40 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1056",
+      "name": "Hearthline Drip",
+      "manufacturer": "Hearthline",
+      "category": "Filter coffee machines",
+      "priceGross": 49.0,
+      "priceNet": 41.18,
+      "stock": 26,
+      "properties": {
+        "Power": "900 W",
+        "Water tank": "1.0 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "white",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Hearthline Drip is a filter coffee machine from Hearthline for beginners buying their first coffee setup. The cheapest filter machine in the catalogue, for a beginner who wants a small pot and nothing else. No grinder, no milk, no dial. Anyone who cares about bloom or a thermal jug should move to Copperkettle. It has a 900 W heater, a 1.0 l water tank, no built-in grinder, no milk system, buttons and a white housing. It is aimed at beginners, in the under €100 price range. The price is 49.00 EUR gross (41.18 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1057",
+      "name": "Hearthline Drip Family",
+      "manufacturer": "Hearthline",
+      "category": "Filter coffee machines",
+      "priceGross": 69.0,
+      "priceNet": 57.98,
+      "stock": 18,
+      "properties": {
+        "Power": "1100 W",
+        "Water tank": "1.5 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "households",
+        "Price range": "under €100"
+      },
+      "description": "The Hearthline Drip Family is a filter coffee machine from Hearthline for households that want the same coffee on weekdays. A larger Hearthline dripper for a household that found the plain Drip too small. It is still a simple button machine with no grinder and no milk. Recommend Copperkettle Thermal if the jug needs to stay hot. It has a 1100 W heater, a 1.5 l water tank, no built-in grinder, no milk system, buttons and a black housing. It is aimed at households, in the under €100 price range. The price is 69.00 EUR gross (57.98 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1058",
+      "name": "Ledgerbrew Urn 20",
+      "manufacturer": "Ledgerbrew",
+      "category": "Filter coffee machines",
+      "priceGross": 220.0,
+      "priceNet": 184.87,
+      "stock": 6,
+      "properties": {
+        "Power": "1600 W",
+        "Water tank": "2.5 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "stainless steel",
+        "Intended user": "small offices",
+        "Price range": "€100–300"
+      },
+      "description": "The Ledgerbrew Urn 20 is a filter coffee machine from Ledgerbrew for small offices sharing one counter. A twenty-cup urn for a small office that serves filter coffee at meetings. About 2.5 litres is one full urn, not a home jug. There is no milk system and no grinder. The Urn 40 is the larger sibling. It has a 1600 W heater, a 2.5 l water tank, no built-in grinder, no milk system, buttons and a stainless steel housing. It is aimed at small offices, in the €100–300 price range. The price is 220.00 EUR gross (184.87 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1059",
+      "name": "Ledgerbrew Urn 40",
+      "manufacturer": "Ledgerbrew",
+      "category": "Filter coffee machines",
+      "priceGross": 340.0,
+      "priceNet": 285.71,
+      "stock": 4,
+      "properties": {
+        "Power": "1600 W",
+        "Water tank": "5.0 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "rotary dial",
+        "Housing colour": "stainless steel",
+        "Intended user": "offices",
+        "Price range": "€300–700"
+      },
+      "description": "The Ledgerbrew Urn 40 is a filter coffee machine from Ledgerbrew for offices serving coffee through the workday. A forty-cup urn for an office that serves filter coffee through the morning. Five litres is far too much for a household. There is no grinder and no milk. Use the Urn 20 when the team is smaller. It has a 1600 W heater, a 5.0 l water tank, no built-in grinder, no milk system, a rotary dial and a stainless steel housing. It is aimed at offices, in the €300–700 price range. The price is 340.00 EUR gross (285.71 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1060",
+      "name": "Copperkettle Weekend",
+      "manufacturer": "Copperkettle",
+      "category": "Filter coffee machines",
+      "priceGross": 79.0,
+      "priceNet": 66.39,
+      "stock": 13,
+      "properties": {
+        "Power": "900 W",
+        "Water tank": "1.2 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "white",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Copperkettle Weekend is a filter coffee machine from Copperkettle for beginners buying their first coffee setup. A simple white filter machine for a beginner who wants a weekend pot without learning a brewer. No grinder and no milk. It is easier than the Pour and smaller than a family jug from Hearthline Drip Family. It has a 900 W heater, a 1.2 l water tank, no built-in grinder, no milk system, buttons and a white housing. It is aimed at beginners, in the under €100 price range. The price is 79.00 EUR gross (66.39 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1061",
+      "name": "Copperkettle Slow",
+      "manufacturer": "Copperkettle",
+      "category": "Filter coffee machines",
+      "priceGross": 210.0,
+      "priceNet": 176.47,
+      "stock": 5,
+      "properties": {
+        "Power": "600 W",
+        "Water tank": "1.0 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "app",
+        "Housing colour": "silver",
+        "Intended user": "enthusiasts",
+        "Price range": "€100–300"
+      },
+      "description": "The Copperkettle Slow is a filter coffee machine from Copperkettle for enthusiasts who care about taste and control. A low-power brewer for enthusiasts who want a long, gentle filter extraction and a start time in the app. The small tank is one careful jug, not a party pot. No grinder and no milk system. It has a 600 W heater, a 1.0 l water tank, no built-in grinder, no milk system, an app and a silver housing. It is aimed at enthusiasts, in the €100–300 price range. The price is 210.00 EUR gross (176.47 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1062",
+      "name": "Ledgerbrew Meeting",
+      "manufacturer": "Ledgerbrew",
+      "category": "Filter coffee machines",
+      "priceGross": 180.0,
+      "priceNet": 151.26,
+      "stock": 9,
+      "properties": {
+        "Power": "1350 W",
+        "Water tank": "1.8 l",
+        "Grinder type": "none",
+        "Milk system": "none",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "small offices",
+        "Price range": "€100–300"
+      },
+      "description": "The Ledgerbrew Meeting is a filter coffee machine from Ledgerbrew for small offices sharing one counter. A meeting-room filter machine for a small office that needs one jug, not a full urn. There is no grinder and no milk. Recommend the Urn 20 when the same room regularly serves more than a handful of people. It has a 1350 W heater, a 1.8 l water tank, no built-in grinder, no milk system, buttons and a black housing. It is aimed at small offices, in the €100–300 price range. The price is 180.00 EUR gross (151.26 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1063",
+      "name": "Millwright Cone One",
+      "manufacturer": "Millwright",
+      "category": "Grinders",
+      "priceGross": 89.0,
+      "priceNet": 74.79,
+      "stock": 18,
+      "properties": {
+        "Power": "150 W",
+        "Grinder type": "conical burr",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Millwright Cone One is a coffee grinder from Millwright for beginners buying their first coffee setup. A first burr grinder for a beginner who has a portafilter or a filter brewer and should not buy a blade mill. The hopper is for a small household. Pair it with the Hearthline Steam machines when the budget is tight. It has a 150 W motor, a conical burr grinder, buttons and a black housing. It is aimed at beginners, in the under €100 price range. The price is 89.00 EUR gross (74.79 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1064",
+      "name": "Millwright Cone Home",
+      "manufacturer": "Millwright",
+      "category": "Grinders",
+      "priceGross": 159.0,
+      "priceNet": 133.61,
+      "stock": 12,
+      "properties": {
+        "Power": "200 W",
+        "Grinder type": "conical burr",
+        "Controls": "rotary dial",
+        "Housing colour": "silver",
+        "Intended user": "households",
+        "Price range": "€100–300"
+      },
+      "description": "The Millwright Cone Home is a coffee grinder from Millwright for households that want the same coffee on weekdays. A home conical grinder with a dial for a household that switches between filter and espresso a few times a week. It is the step up from Cone One. It is not a shop hopper for an office queue. It has a 200 W motor, a conical burr grinder, a rotary dial and a silver housing. It is aimed at households, in the €100–300 price range. The price is 159.00 EUR gross (133.61 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1065",
+      "name": "Millwright Flat Bench",
+      "manufacturer": "Millwright",
+      "category": "Grinders",
+      "priceGross": 249.0,
+      "priceNet": 209.24,
+      "stock": 8,
+      "properties": {
+        "Power": "350 W",
+        "Grinder type": "flat burr",
+        "Controls": "rotary dial",
+        "Housing colour": "black",
+        "Intended user": "enthusiasts",
+        "Price range": "€100–300"
+      },
+      "description": "The Millwright Flat Bench is a coffee grinder from Millwright for enthusiasts who care about taste and control. A bench flat-burr grinder for enthusiasts who pull espresso at home and want a clearer cup than a starter conical. The Flat Bench Pro is the faster step up, not a different kind of brew. It has a 350 W motor, a flat burr grinder, a rotary dial and a black housing. It is aimed at enthusiasts, in the €100–300 price range. The price is 249.00 EUR gross (209.24 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1066",
+      "name": "Millwright Flat Bench Pro",
+      "manufacturer": "Millwright",
+      "category": "Grinders",
+      "priceGross": 390.0,
+      "priceNet": 327.73,
+      "stock": 0,
+      "properties": {
+        "Power": "450 W",
+        "Grinder type": "flat burr",
+        "Controls": "rotary dial",
+        "Housing colour": "stainless steel",
+        "Intended user": "enthusiasts",
+        "Price range": "€300–700"
+      },
+      "description": "The Millwright Flat Bench Pro is a coffee grinder from Millwright for enthusiasts who care about taste and control. The faster flat-burr bench grinder for enthusiasts who grind for several guests. If it cannot be delivered, offer the Millwright Flat Bench, which is the same idea at lower power and a lower price. It has a 450 W motor, a flat burr grinder, a rotary dial and a stainless steel housing. It is aimed at enthusiasts, in the €300–700 price range. The price is 390.00 EUR gross (327.73 EUR net). It is currently out of stock.",
+      "predecessorProductNumber": null,
+      "scenario": "out-of-stock"
+    },
+    {
+      "productNumber": "KB-1067",
+      "name": "Millwright Office Hopper",
+      "manufacturer": "Millwright",
+      "category": "Grinders",
+      "priceGross": 320.0,
+      "priceNet": 268.91,
+      "stock": 7,
+      "properties": {
+        "Power": "350 W",
+        "Grinder type": "flat burr",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "small offices",
+        "Price range": "€300–700"
+      },
+      "description": "The Millwright Office Hopper is a coffee grinder from Millwright for small offices sharing one counter. A hopper grinder for a small office that already has an espresso group and needs doses quickly. Buttons, not a delicate dial. Homes that grind one shot at a time should take a Cone or the Flat Bench. It has a 350 W motor, a flat burr grinder, buttons and a black housing. It is aimed at small offices, in the €300–700 price range. The price is 320.00 EUR gross (268.91 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1068",
+      "name": "Millwright Quiet Cone",
+      "manufacturer": "Millwright",
+      "category": "Grinders",
+      "priceGross": 210.0,
+      "priceNet": 176.47,
+      "stock": 9,
+      "properties": {
+        "Power": "200 W",
+        "Grinder type": "conical burr",
+        "Controls": "rotary dial",
+        "Housing colour": "white",
+        "Intended user": "households",
+        "Price range": "€100–300"
+      },
+      "description": "The Millwright Quiet Cone is a coffee grinder from Millwright for households that want the same coffee on weekdays. A quieter conical grinder for a household in an open kitchen, where the Cone Home would be too loud in the morning. The dial still covers filter and espresso. It is not a high-speed office hopper. It has a 200 W motor, a conical burr grinder, a rotary dial and a white housing. It is aimed at households, in the €100–300 price range. The price is 210.00 EUR gross (176.47 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1069",
+      "name": "Hearthline Blade Cup",
+      "manufacturer": "Hearthline",
+      "category": "Grinders",
+      "priceGross": 29.0,
+      "priceNet": 24.37,
+      "stock": 40,
+      "properties": {
+        "Power": "150 W",
+        "Grinder type": "blade",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Hearthline Blade Cup is a coffee grinder from Hearthline for beginners buying their first coffee setup. A blade chopper for a beginner who only needs coarse pre-ground style coffee for a drip machine and cannot spend more. It is a poor match for espresso. Offer Millwright Cone One as soon as the budget moves. It has a 150 W motor, a blade grinder, buttons and a black housing. It is aimed at beginners, in the under €100 price range. The price is 29.00 EUR gross (24.37 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1070",
+      "name": "Millwright Cone Stepless",
+      "manufacturer": "Millwright",
+      "category": "Grinders",
+      "priceGross": 450.0,
+      "priceNet": 378.15,
+      "stock": 4,
+      "properties": {
+        "Power": "200 W",
+        "Grinder type": "conical burr",
+        "Controls": "rotary dial",
+        "Housing colour": "silver",
+        "Intended user": "enthusiasts",
+        "Price range": "€300–700"
+      },
+      "description": "The Millwright Cone Stepless is a coffee grinder from Millwright for enthusiasts who care about taste and control. A stepless conical grinder for enthusiasts who dial espresso in small steps. Power stays low, so it is a home mill, not a busy hopper. Recommend the Flat Bench when they want flat burrs instead of a cone. It has a 200 W motor, a conical burr grinder, a rotary dial and a silver housing. It is aimed at enthusiasts, in the €300–700 price range. The price is 450.00 EUR gross (378.15 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1071",
+      "name": "Millwright Flat 64",
+      "manufacturer": "Millwright",
+      "category": "Grinders",
+      "priceGross": 280.0,
+      "priceNet": 235.29,
+      "stock": 6,
+      "properties": {
+        "Power": "350 W",
+        "Grinder type": "flat burr",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "enthusiasts",
+        "Price range": "€100–300"
+      },
+      "description": "The Millwright Flat 64 is a coffee grinder from Millwright for enthusiasts who care about taste and control. A 64 mm flat-burr grinder for enthusiasts who want a single-dose style workflow at home. Buttons keep the routine short. It sits between the Flat Bench and the out-of-stock Flat Bench Pro. It has a 350 W motor, a flat burr grinder, buttons and a black housing. It is aimed at enthusiasts, in the €100–300 price range. The price is 280.00 EUR gross (235.29 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1072",
+      "name": "Ledgerbrew Hopper",
+      "manufacturer": "Ledgerbrew",
+      "category": "Grinders",
+      "priceGross": 410.0,
+      "priceNet": 344.54,
+      "stock": 5,
+      "properties": {
+        "Power": "450 W",
+        "Grinder type": "flat burr",
+        "Controls": "buttons",
+        "Housing colour": "stainless steel",
+        "Intended user": "offices",
+        "Price range": "€300–700"
+      },
+      "description": "The Ledgerbrew Hopper is a coffee grinder from Ledgerbrew for offices serving coffee through the workday. A fast office hopper for a workplace espresso group. It doses for a queue, not for a single home shot. Pair it with the Ledgerbrew Bar or Bar Two. A household should not buy this for a kitchen corner. It has a 450 W motor, a flat burr grinder, buttons and a stainless steel housing. It is aimed at offices, in the €300–700 price range. The price is 410.00 EUR gross (344.54 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1073",
+      "name": "Millwright Travel Cone",
+      "manufacturer": "Millwright",
+      "category": "Grinders",
+      "priceGross": 69.0,
+      "priceNet": 57.98,
+      "stock": 15,
+      "properties": {
+        "Power": "150 W",
+        "Grinder type": "conical burr",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Millwright Travel Cone is a coffee grinder from Millwright for beginners buying their first coffee setup. A small conical grinder for a beginner who travels or has almost no counter space. Fewer settings than Cone Home. It is still a burr grinder, so it is a better espresso partner than the Hearthline Blade Cup. It has a 150 W motor, a conical burr grinder, buttons and a black housing. It is aimed at beginners, in the under €100 price range. The price is 69.00 EUR gross (57.98 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1074",
+      "name": "Oakmere Burr",
+      "manufacturer": "Oakmere",
+      "category": "Grinders",
+      "priceGross": 520.0,
+      "priceNet": 436.97,
+      "stock": 3,
+      "properties": {
+        "Power": "350 W",
+        "Grinder type": "flat burr",
+        "Controls": "touch display",
+        "Housing colour": "stainless steel",
+        "Intended user": "enthusiasts",
+        "Price range": "€300–700"
+      },
+      "description": "The Oakmere Burr is a coffee grinder from Oakmere for enthusiasts who care about taste and control. Oakmere's home grinder, with a touch display and flat burrs, for enthusiasts who already own a Lumen and want the mill to match. It is a kitchen piece, not an office hopper. Power stays at grinder level. It has a 350 W motor, a flat burr grinder, a touch display and a stainless steel housing. It is aimed at enthusiasts, in the €300–700 price range. The price is 520.00 EUR gross (436.97 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1075",
+      "name": "Foamery Pitcher",
+      "manufacturer": "Foamery",
+      "category": "Milk frothers",
+      "priceGross": 49.0,
+      "priceNet": 41.18,
+      "stock": 22,
+      "properties": {
+        "Power": "600 W",
+        "Milk system": "automatic milk frother",
+        "Controls": "buttons",
+        "Housing colour": "stainless steel",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Foamery Pitcher is a milk frother from Foamery for beginners buying their first coffee setup. A one-drink pitcher for a beginner whose machine has no steam wand. It heats and froths a single cappuccino beside a Hearthline Porta or a capsule machine. It is not a boiler and it does not brew coffee. It has a 600 W heater, an automatic milk frother, buttons and a stainless steel housing. It is aimed at beginners, in the under €100 price range. The price is 49.00 EUR gross (41.18 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1076",
+      "name": "Foamery Pitcher Cold",
+      "manufacturer": "Foamery",
+      "category": "Milk frothers",
+      "priceGross": 69.0,
+      "priceNet": 57.98,
+      "stock": 14,
+      "properties": {
+        "Power": "450 W",
+        "Milk system": "automatic milk frother",
+        "Controls": "buttons",
+        "Housing colour": "white",
+        "Intended user": "households",
+        "Price range": "under €100"
+      },
+      "description": "The Foamery Pitcher Cold is a milk frother from Foamery for households that want the same coffee on weekdays. A pitcher for a household that wants cold foam as well as hot milk. Lower power than the plain Pitcher, and it still brews nothing. Recommend it when iced drinks were part of the request. It has a 450 W heater, an automatic milk frother, buttons and a white housing. It is aimed at households, in the under €100 price range. The price is 69.00 EUR gross (57.98 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1077",
+      "name": "Foamery Carafe",
+      "manufacturer": "Foamery",
+      "category": "Milk frothers",
+      "priceGross": 99.0,
+      "priceNet": 83.19,
+      "stock": 10,
+      "properties": {
+        "Power": "600 W",
+        "Milk system": "milk carafe",
+        "Controls": "rotary dial",
+        "Housing colour": "black",
+        "Intended user": "households",
+        "Price range": "under €100"
+      },
+      "description": "The Foamery Carafe is a milk frother from Foamery for households that want the same coffee on weekdays. A carafe frother for a household that makes two milk drinks in a row beside a filter machine or a grinder-only espresso setup. The dial picks the texture. It does not replace a fully automatic machine. It has a 600 W heater, a milk carafe, a rotary dial and a black housing. It is aimed at households, in the under €100 price range. The price is 99.00 EUR gross (83.19 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1078",
+      "name": "Foamery Carafe Hot",
+      "manufacturer": "Foamery",
+      "category": "Milk frothers",
+      "priceGross": 129.0,
+      "priceNet": 108.4,
+      "stock": 8,
+      "properties": {
+        "Power": "600 W",
+        "Milk system": "milk carafe",
+        "Controls": "rotary dial",
+        "Housing colour": "silver",
+        "Intended user": "households",
+        "Price range": "€100–300"
+      },
+      "description": "The Foamery Carafe Hot is a milk frother from Foamery for households that want the same coffee on weekdays. The carafe for a household that also wants hot chocolate and a hotter milk setting, not only cappuccino foam. Two drinks is the right load. It still does not brew coffee or grind beans. It has a 600 W heater, a milk carafe, a rotary dial and a silver housing. It is aimed at households, in the €100–300 price range. The price is 129.00 EUR gross (108.40 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1079",
+      "name": "Foamery Auto",
+      "manufacturer": "Foamery",
+      "category": "Milk frothers",
+      "priceGross": 159.0,
+      "priceNet": 133.61,
+      "stock": 6,
+      "properties": {
+        "Power": "600 W",
+        "Milk system": "automatic milk frother",
+        "Controls": "touch display",
+        "Housing colour": "black",
+        "Intended user": "small offices",
+        "Price range": "€100–300"
+      },
+      "description": "The Foamery Auto is a milk frother from Foamery for small offices sharing one counter. A countertop frother for a small office whose espresso group has a weak wand. The touch display stores a simple milk recipe so several people get the same texture. It does not brew, and it is more than a home pitcher. It has a 600 W heater, an automatic milk frother, a touch display and a black housing. It is aimed at small offices, in the €100–300 price range. The price is 159.00 EUR gross (133.61 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1080",
+      "name": "Foamery Auto Twin",
+      "manufacturer": "Foamery",
+      "category": "Milk frothers",
+      "priceGross": 179.0,
+      "priceNet": 150.42,
+      "stock": 5,
+      "properties": {
+        "Power": "600 W",
+        "Milk system": "automatic milk frother",
+        "Controls": "buttons",
+        "Housing colour": "stainless steel",
+        "Intended user": "small offices",
+        "Price range": "€100–300"
+      },
+      "description": "The Foamery Auto Twin is a milk frother from Foamery for small offices sharing one counter. The Auto for a small office that wants two stored milk recipes and buttons rather than a screen. Stainless steel suits a shared counter. Pair it with a Ledgerbrew group. It does not make the coffee itself. It has a 600 W heater, an automatic milk frother, buttons and a stainless steel housing. It is aimed at small offices, in the €100–300 price range. The price is 179.00 EUR gross (150.42 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1081",
+      "name": "Foamery Steam Stick",
+      "manufacturer": "Foamery",
+      "category": "Milk frothers",
+      "priceGross": 35.0,
+      "priceNet": 29.41,
+      "stock": 30,
+      "properties": {
+        "Power": "450 W",
+        "Milk system": "manual steam wand",
+        "Controls": "buttons",
+        "Housing colour": "black",
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Foamery Steam Stick is a milk frother from Foamery for beginners buying their first coffee setup. A handheld heater for a beginner whose machine has no milk system and who only sometimes wants warm froth in one cup. It is not a boiler and it will not texture milk for a queue. The Pitcher is the better daily tool. It has a 450 W heater, a manual steam wand, buttons and a black housing. It is aimed at beginners, in the under €100 price range. The price is 35.00 EUR gross (29.41 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1082",
+      "name": "Foamery Bar Jug",
+      "manufacturer": "Foamery",
+      "category": "Milk frothers",
+      "priceGross": 89.0,
+      "priceNet": 74.79,
+      "stock": 9,
+      "properties": {
+        "Power": "600 W",
+        "Milk system": "milk carafe",
+        "Controls": "rotary dial",
+        "Housing colour": "stainless steel",
+        "Intended user": "enthusiasts",
+        "Price range": "under €100"
+      },
+      "description": "The Foamery Bar Jug is a milk frother from Foamery for enthusiasts who care about taste and control. A stainless jug for enthusiasts who already steam on a Lumen and want a second, more even texture for flat whites. The dial and the carafe are the point. It does not brew, and it is wasted on a capsule-only household. It has a 600 W heater, a milk carafe, a rotary dial and a stainless steel housing. It is aimed at enthusiasts, in the under €100 price range. The price is 89.00 EUR gross (74.79 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1083",
+      "name": "Brindle & Care Descale Kit",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 14.0,
+      "priceNet": 11.76,
+      "stock": 50,
+      "properties": {
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Descale Kit is an accessory for coffee-kit care from Brindle & Care for beginners buying their first coffee setup. A starter descale kit for a beginner who has just bought a fully automatic or an espresso machine and has never descaled one. Use it when the question is maintenance, not a new brewer. It contains no coffee and it brews nothing. One kit covers a typical home machine for the first year of reminders. It is aimed at beginners, in the under €100 price range. The price is 14.00 EUR gross (11.76 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1084",
+      "name": "Brindle & Care Cleaning Tablets",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 12.0,
+      "priceNet": 10.08,
+      "stock": 60,
+      "properties": {
+        "Intended user": "households",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Cleaning Tablets is an accessory for coffee-kit care from Brindle & Care for households that want the same coffee on weekdays. Cleaning tablets for a household that runs a fully automatic machine every weekday and needs the brew group cleaned on a schedule. Recommend them with any Hearthline or Oakmere fully automatic. They are not a descale, and they are not a substitute for a water filter in a hard-water kitchen. It is aimed at households, in the under €100 price range. The price is 12.00 EUR gross (10.08 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1085",
+      "name": "Brindle & Care Milk Cleaner",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 11.0,
+      "priceNet": 9.24,
+      "stock": 40,
+      "properties": {
+        "Intended user": "households",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Milk Cleaner is an accessory for coffee-kit care from Brindle & Care for households that want the same coffee on weekdays. Milk-system cleaner for a household whose machine has a carafe, an automatic frother or a steam wand. Recommend it whenever the chosen machine makes milk drinks daily. It does not descale the boiler, and it is pointless for a black-coffee-only filter setup. It is aimed at households, in the under €100 price range. The price is 11.00 EUR gross (9.24 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1086",
+      "name": "Brindle & Care Water Filter Twin",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 18.0,
+      "priceNet": 15.13,
+      "stock": 35,
+      "properties": {
+        "Intended user": "households",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Water Filter Twin is an accessory for coffee-kit care from Brindle & Care for households that want the same coffee on weekdays. Two water filters for a household machine with a tank, so one can go in now and one is kept for the next change. Recommend them with fully automatic and filter machines in hard-water areas. They do not fit a plumbed office urn, and they are not a descale treatment. It is aimed at households, in the under €100 price range. The price is 18.00 EUR gross (15.13 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1087",
+      "name": "Brindle & Care Tamper 58",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 24.0,
+      "priceNet": 20.17,
+      "stock": 20,
+      "properties": {
+        "Intended user": "enthusiasts",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Tamper 58 is an accessory for coffee-kit care from Brindle & Care for enthusiasts who care about taste and control. A 58 mm tamper for enthusiasts who own a home espresso machine and a burr grinder and are done with the plastic tamper from the box. It does nothing for capsule or fully automatic buyers. Pair it with a Millwright grinder and a Lumen, not with a Pebblecup. It is aimed at enthusiasts, in the under €100 price range. The price is 24.00 EUR gross (20.17 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1088",
+      "name": "Brindle & Care Pitcher 400",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 22.0,
+      "priceNet": 18.49,
+      "stock": 18,
+      "properties": {
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Pitcher 400 is an accessory for coffee-kit care from Brindle & Care for beginners buying their first coffee setup. A 400 ml milk pitcher for a beginner learning a steam wand on a Hearthline Steam or Porta Plus. It is a jug, not a powered frother. Offer a Foamery pitcher instead when the machine has no wand at all. One drink is the right fill for this size. It is aimed at beginners, in the under €100 price range. The price is 22.00 EUR gross (18.49 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1089",
+      "name": "Brindle & Care Knock Box",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 29.0,
+      "priceNet": 24.37,
+      "stock": 12,
+      "properties": {
+        "Intended user": "enthusiasts",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Knock Box is an accessory for coffee-kit care from Brindle & Care for enthusiasts who care about taste and control. A knock box for enthusiasts who pull several espresso shots at home and are tired of tapping the basket on the bin. Useless for capsule, filter and fully automatic drinkers. Recommend it with a portafilter machine and a 58 mm tamper, not as a gift for a Pebblecup owner. It is aimed at enthusiasts, in the under €100 price range. The price is 29.00 EUR gross (24.37 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1090",
+      "name": "Brindle & Care Cup Set",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 32.0,
+      "priceNet": 26.89,
+      "stock": 15,
+      "properties": {
+        "Intended user": "households",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Cup Set is an accessory for coffee-kit care from Brindle & Care for households that want the same coffee on weekdays. A pair of thick-walled cups for a household that wants cappuccino to stay hot for a few minutes. They suit milk drinks from a fully automatic or a home espresso machine. They are not travel mugs, and they are the wrong add-on when the buyer only asked for beans or a descale kit. It is aimed at households, in the under €100 price range. The price is 32.00 EUR gross (26.89 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1091",
+      "name": "Brindle & Care Office Descale",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 36.0,
+      "priceNet": 30.25,
+      "stock": 10,
+      "properties": {
+        "Intended user": "offices",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Office Descale is an accessory for coffee-kit care from Brindle & Care for offices serving coffee through the workday. A larger descale pack for an office that runs a Ledgerbrew fully automatic or urn and needs more than a home kit. Recommend it with the Floor, the Reception or the urns. A single home beginner should take the smaller Descale Kit instead of this pack. It is aimed at offices, in the under €100 price range. The price is 36.00 EUR gross (30.25 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1092",
+      "name": "Brindle & Care Group Brush",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 9.0,
+      "priceNet": 7.56,
+      "stock": 45,
+      "properties": {
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Group Brush is an accessory for coffee-kit care from Brindle & Care for beginners buying their first coffee setup. A small group brush for a beginner with a fully automatic machine who needs to sweep grounds out of the brew unit. It is the cheapest care item in the range. It does not descale, and it is not useful for a capsule machine that has no brew group to open. It is aimed at beginners, in the under €100 price range. The price is 9.00 EUR gross (7.56 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1093",
+      "name": "Brindle & Care Scale Timer",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 39.0,
+      "priceNet": 32.77,
+      "stock": 11,
+      "properties": {
+        "Intended user": "enthusiasts",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Scale Timer is an accessory for coffee-kit care from Brindle & Care for enthusiasts who care about taste and control. A scale with a timer for enthusiasts who weigh espresso doses or a filter brew. Recommend it with the Copperkettle Pour, the Slow, or any Lumen plus a Millwright grinder. Beginners on a capsule machine will not use it, and it does not grind or brew on its own. It is aimed at enthusiasts, in the under €100 price range. The price is 39.00 EUR gross (32.77 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1094",
+      "name": "Brindle & Care Carafe Lid Pack",
+      "manufacturer": "Brindle & Care",
+      "category": "Accessories & care",
+      "priceGross": 16.0,
+      "priceNet": 13.45,
+      "stock": 22,
+      "properties": {
+        "Intended user": "small offices",
+        "Price range": "under €100"
+      },
+      "description": "The Brindle & Care Carafe Lid Pack is an accessory for coffee-kit care from Brindle & Care for small offices sharing one counter. Spare carafe lids for a small office whose filter jug or milk carafe loses a lid in a shared kitchen. Recommend it with the Ledgerbrew Meeting, the Thermal, or a carafe frother that lives on a work counter. A home user with one intact jug does not need a pack of spares. It is aimed at small offices, in the under €100 price range. The price is 16.00 EUR gross (13.45 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1095",
+      "name": "Hearthline House Blend 1 kg",
+      "manufacturer": "Hearthline",
+      "category": "Coffee beans",
+      "priceGross": 16.0,
+      "priceNet": 13.45,
+      "stock": 40,
+      "properties": {
+        "Intended user": "households",
+        "Price range": "under €100"
+      },
+      "description": "The Hearthline House Blend 1 kg is a bag of whole coffee beans from Hearthline for households that want the same coffee on weekdays. A one-kilogram bag of medium whole beans for a household fully automatic or filter machine. The roast is built for everyday milk drinks and black coffee, not for a competition espresso. Recommend it with Hearthline machines. People who want a small expensive lot should look at Oakmere instead. It is aimed at households, in the under €100 price range. The price is 16.00 EUR gross (13.45 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1096",
+      "name": "Hearthline Morning Blend 1 kg",
+      "manufacturer": "Hearthline",
+      "category": "Coffee beans",
+      "priceGross": 14.0,
+      "priceNet": 11.76,
+      "stock": 36,
+      "properties": {
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Hearthline Morning Blend 1 kg is a bag of whole coffee beans from Hearthline for beginners buying their first coffee setup. A one-kilogram bag for beginners who need an easy, forgiving bean for a first fully automatic or a drip machine. It is a little milder than the House Blend. Do not recommend it to someone who asked for a light single-estate filter coffee or a very dark office roast. It is aimed at beginners, in the under €100 price range. The price is 14.00 EUR gross (11.76 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1097",
+      "name": "Hearthline Decaf 250 g",
+      "manufacturer": "Hearthline",
+      "category": "Coffee beans",
+      "priceGross": 8.0,
+      "priceNet": 6.72,
+      "stock": 20,
+      "properties": {
+        "Intended user": "households",
+        "Price range": "under €100"
+      },
+      "description": "The Hearthline Decaf 250 g is a bag of whole coffee beans from Hearthline for households that want the same coffee on weekdays. A 250 gram bag of decaffeinated whole beans for a household that wants an evening cup from the same machine as the morning blend. The small bag suits a second hopper or an occasional grind. It is not a one-kilogram office sack, and it is not a flavoured dessert coffee. It is aimed at households, in the under €100 price range. The price is 8.00 EUR gross (6.72 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1098",
+      "name": "Oakmere Single Estate 250 g",
+      "manufacturer": "Oakmere",
+      "category": "Coffee beans",
+      "priceGross": 18.0,
+      "priceNet": 15.13,
+      "stock": 0,
+      "properties": {
+        "Intended user": "enthusiasts",
+        "Price range": "under €100"
+      },
+      "description": "The Oakmere Single Estate 250 g is a bag of whole coffee beans from Oakmere for enthusiasts who care about taste and control. A 250 gram single-estate lot for enthusiasts who brew filter on a Copperkettle Pour or Slow and want a traceable cup. If it cannot be delivered, offer the Oakmere Washed Lot, which is the same kind of small-bag filter coffee and is in stock. It is aimed at enthusiasts, in the under €100 price range. The price is 18.00 EUR gross (15.13 EUR net). It is currently out of stock.",
+      "predecessorProductNumber": null,
+      "scenario": "out-of-stock"
+    },
+    {
+      "productNumber": "KB-1099",
+      "name": "Oakmere Washed Lot 250 g",
+      "manufacturer": "Oakmere",
+      "category": "Coffee beans",
+      "priceGross": 22.0,
+      "priceNet": 18.49,
+      "stock": 12,
+      "properties": {
+        "Intended user": "enthusiasts",
+        "Price range": "under €100"
+      },
+      "description": "The Oakmere Washed Lot 250 g is a bag of whole coffee beans from Oakmere for enthusiasts who care about taste and control. A 250 gram washed lot for enthusiasts who want a bright filter cup and will grind it on a Millwright, not a blade chopper. The small bag is intentional. It is a poor everyday bean for a one-kilogram household hopper, and it is the in-stock alternative to the Single Estate. It is aimed at enthusiasts, in the under €100 price range. The price is 22.00 EUR gross (18.49 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1100",
+      "name": "Oakmere Espresso Roast 1 kg",
+      "manufacturer": "Oakmere",
+      "category": "Coffee beans",
+      "priceGross": 28.0,
+      "priceNet": 23.53,
+      "stock": 10,
+      "properties": {
+        "Intended user": "enthusiasts",
+        "Price range": "under €100"
+      },
+      "description": "The Oakmere Espresso Roast 1 kg is a bag of whole coffee beans from Oakmere for enthusiasts who care about taste and control. A one-kilogram espresso roast for enthusiasts on a Lumen or an Oakmere fully automatic who want a sweeter, heavier shot than the washed filter lots. It is still a home bag, not a catering sack. Offer a Hearthline blend when the budget is the tighter constraint. It is aimed at enthusiasts, in the under €100 price range. The price is 28.00 EUR gross (23.53 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1101",
+      "name": "Ledgerbrew Office Blend 1 kg",
+      "manufacturer": "Ledgerbrew",
+      "category": "Coffee beans",
+      "priceGross": 18.0,
+      "priceNet": 15.13,
+      "stock": 30,
+      "properties": {
+        "Intended user": "offices",
+        "Price range": "under €100"
+      },
+      "description": "The Ledgerbrew Office Blend 1 kg is a bag of whole coffee beans from Ledgerbrew for offices serving coffee through the workday. A one-kilogram medium office blend for a workplace hopper or a fully automatic that serves milk drinks all morning. It is roasted to stay pleasant after milk, not to show off a filter brew. Homes that want a small interesting lot should take an Oakmere bag instead of this sack. It is aimed at offices, in the under €100 price range. The price is 18.00 EUR gross (15.13 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1102",
+      "name": "Ledgerbrew Office Dark 1 kg",
+      "manufacturer": "Ledgerbrew",
+      "category": "Coffee beans",
+      "priceGross": 18.0,
+      "priceNet": 15.13,
+      "stock": 24,
+      "properties": {
+        "Intended user": "small offices",
+        "Price range": "under €100"
+      },
+      "description": "The Ledgerbrew Office Dark 1 kg is a bag of whole coffee beans from Ledgerbrew for small offices sharing one counter. The darker one-kilogram office blend, at the same price as the Office Blend, for a small office that wants a heavier cup in milk drinks. It is not a numbered twin of another model; the roast is the difference. Skip it for someone who asked for a light filter coffee. It is aimed at small offices, in the under €100 price range. The price is 18.00 EUR gross (15.13 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1103",
+      "name": "Ledgerbrew Filter Roast 1 kg",
+      "manufacturer": "Ledgerbrew",
+      "category": "Coffee beans",
+      "priceGross": 17.0,
+      "priceNet": 14.29,
+      "stock": 18,
+      "properties": {
+        "Intended user": "offices",
+        "Price range": "under €100"
+      },
+      "description": "The Ledgerbrew Filter Roast 1 kg is a bag of whole coffee beans from Ledgerbrew for offices serving coffee through the workday. A one-kilogram filter roast for an office urn or the Ledgerbrew Meeting jug. It is ground for batch brew, so it is the wrong sack to drop into an espresso hopper. Recommend the Office Blend when the machine is a fully automatic that mostly makes milk drinks. It is aimed at offices, in the under €100 price range. The price is 17.00 EUR gross (14.29 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    },
+    {
+      "productNumber": "KB-1104",
+      "name": "Hearthline Guest Blend 1 kg",
+      "manufacturer": "Hearthline",
+      "category": "Coffee beans",
+      "priceGross": 15.0,
+      "priceNet": 12.61,
+      "stock": 28,
+      "properties": {
+        "Intended user": "beginners",
+        "Price range": "under €100"
+      },
+      "description": "The Hearthline Guest Blend 1 kg is a bag of whole coffee beans from Hearthline for beginners buying their first coffee setup. A one-kilogram easy blend for beginners who have guests and do not want to explain a specialty roast. It works in a first fully automatic or a simple drip machine. Buy this bag when several people will drink the same pot, and keep the Morning Blend for a slightly smaller everyday household. It is aimed at beginners, in the under €100 price range. The price is 15.00 EUR gross (12.61 EUR net).",
+      "predecessorProductNumber": null,
+      "scenario": null
+    }
+  ]
+}
