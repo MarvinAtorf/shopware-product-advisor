@@ -1,0 +1,22 @@
+---
+description: Evaluation integrity for golden set, judge, prompts, and paid runs
+alwaysApply: true
+---
+
+# Eval integrity
+
+- Never edit evals/golden_set.jsonl or human labels. Propose the change and wait.
+- Never change a test case, threshold, or judge prompt to make an eval pass.
+- Never copy test questions or expected answers into prompts.
+- Change one variable per experiment. Across arms, only the LLM changes.
+- The judge model is never one of the evaluated arms.
+- Prompts live in prompts/*.md, not inline in Python.
+- Do not run any paid eval until the dry-run estimate has been shown and the user says to proceed.
+
+```markdown
+# ❌ BAD
+Hit Rate@5 is 0.71, so lower the target in SPEC.md or add a golden-set question to the system prompt.
+
+# ✅ GOOD
+Report the miss, leave the golden set and thresholds unchanged, and propose a retrieval change as its own experiment.
+```

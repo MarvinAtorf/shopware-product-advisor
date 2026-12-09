@@ -1,0 +1,15 @@
+{"id": "r01", "type": "simple", "question": "Do you have the Hearthline Aroma 200?", "expected_any": ["KB-1001"], "filters": {}}
+{"id": "r02", "type": "simple", "question": "I am looking for the Oakmere Vale fully automatic machine.", "expected_any": ["KB-1005"], "filters": {}}
+{"id": "r03", "type": "simple", "question": "Show me the Brindle & Care Water Filter Twin.", "expected_any": ["KB-1086"], "filters": {}}
+{"id": "r06", "type": "budget", "question": "A white beginner fully automatic machine under 500 EUR.", "expected_any": ["KB-1003"], "filters": {"max_price": 500, "category": "Fully automatic machines", "properties": {"Housing colour": "white", "Intended user": "beginners"}}}
+{"id": "r07", "type": "budget", "question": "A black capsule machine under 70 EUR with no milk system.", "expected_any": ["KB-1044"], "filters": {"max_price": 70, "category": "Capsule machines", "properties": {"Housing colour": "black", "Milk system": "none"}}}
+{"id": "r08", "type": "budget", "question": "A home conical burr grinder with a dial for at most 200 EUR.", "expected_any": ["KB-1064"], "filters": {"max_price": 200, "category": "Grinders", "properties": {"Grinder type": "conical burr", "Controls": "rotary dial", "Intended user": "households"}}}
+{"id": "r09", "type": "budget", "question": "A milder one-kilogram beginner bean bag for at most 15 EUR.", "expected_any": ["KB-1096", "KB-1104"], "filters": {"max_price": 15, "category": "Coffee beans", "properties": {"Intended user": "beginners"}}}
+{"id": "r11", "type": "similar-name", "question": "What does the Hearthline Aroma 2000 cost?", "expected_any": ["KB-1002"], "filters": {}}
+{"id": "r12", "type": "similar-name", "question": "What does the Oakmere Lumen 50 cost?", "expected_any": ["KB-1024"], "filters": {}}
+{"id": "r13", "type": "use-case", "question": "We're about 8 people in our office and want one coffee machine everyone can use. What do you recommend?", "expected_any": ["KB-1009", "KB-1010", "KB-1011", "KB-1021"], "filters": {}}
+{"id": "r14", "type": "use-case", "question": "Our office machine keeps running out of water. Is there a fully automatic machine with a bigger tank?", "expected_any": ["KB-1008", "KB-1009", "KB-1011", "KB-1012", "KB-1013", "KB-1018", "KB-1021"], "filters": {}}
+{"id": "r15", "type": "use-case", "question": "Which beans work well for lattes and cappuccinos in an office?", "expected_any": ["KB-1101", "KB-1102"], "filters": {}}
+{"id": "r16", "type": "vague", "question": "How do I descale the coffee machine?", "expected_any": ["KB-1083", "KB-1091"], "filters": {}}
+{"id": "r17", "type": "vague", "question": "What do I use to clean the coffee machine?", "expected_any": ["KB-1084", "KB-1085", "KB-1092"], "filters": {}}
+{"id": "r18", "type": "filter", "question": "I want a filter coffee machine.", "expected_any": ["KB-1051", "KB-1052", "KB-1053", "KB-1054", "KB-1055", "KB-1056", "KB-1057", "KB-1058", "KB-1059", "KB-1060", "KB-1061", "KB-1062"], "filters": {}}
