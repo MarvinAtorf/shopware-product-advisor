@@ -26,6 +26,7 @@ from advisor.llm import (
     RawCompletion,
     TokenUsage,
 )
+from advisor.schema import tool_description
 
 MAX_ATTEMPTS = 4
 BACKOFF_SECONDS = (0.5, 1.0, 2.0)
@@ -88,7 +89,7 @@ class OpenAICompatClient(LLMClient):
                     "type": "function",
                     "function": {
                         "name": TOOL_NAME,
-                        "description": "Record the structured result for this step.",
+                        "description": tool_description(tool_schema),
                         "parameters": tool_schema,
                     },
                 }

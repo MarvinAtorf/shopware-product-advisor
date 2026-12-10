@@ -10,6 +10,7 @@ alwaysApply: true
 - Before writing code: list the plan and every file you will create or change, then wait for an explicit OK.
 - List any new dependency in that plan before adding it.
 - Secrets only via .env. Never commit them.
+- Do not start uvicorn, and do not run a script that calls Anthropic or Melious. Those requests are blocked from the sandboxed terminal. Print the exact command and let the user run it. The advisor API for checks and screenshots is the one the user already runs on port 8001.
 - All code comments and docstrings in English.
 - Every milestone has its own branch, named `m<n>-<short-name>` (e.g. `m0-setup`, `m1-demo-data`), created from `main` before any work starts.
 - When a milestone is done, run `uv run ruff check .` and, if tests exist, `uv run pytest`. Fix all findings before committing.

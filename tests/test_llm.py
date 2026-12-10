@@ -97,6 +97,12 @@ def test_category_enum_omits_the_type_array():
     }
     answer = answer_tool_schema()
     assert answer["additionalProperties"] is False
+    assert list(answer["properties"]) == ["recommendations", "answer"]
+    assert answer["required"] == ["recommendations", "answer"]
+    assert "plain text" in answer["description"]
+    assert answer["properties"]["answer"]["description"] == (
+        "Plain text for the shopper, with no markup."
+    )
     assert answer["properties"]["recommendations"]["items"]["additionalProperties"] is False
 
 
@@ -136,6 +142,7 @@ def test_anthropic_tool_call_is_validated():
     assert seen["body"]["max_tokens"] == MAX_OUTPUT_TOKENS
     assert seen["body"]["output_config"] == {"effort": "low"}
     assert seen["body"]["tools"][0]["strict"] is True
+    assert "plain text" in seen["body"]["tools"][0]["description"]
     assert seen["body"]["system"] == "Be brief."
     assert client.effort_accepted is True
 
@@ -206,6 +213,7 @@ def test_melious_tool_call_is_validated():
     assert seen["body"]["reasoning_effort"] == "low"
     assert seen["body"]["max_tokens"] == MAX_OUTPUT_TOKENS
     assert "strict" not in seen["body"]["tools"][0]["function"]
+    assert "plain text" in seen["body"]["tools"][0]["function"]["description"]
 
 
 def test_melious_plain_string_is_a_model_error():

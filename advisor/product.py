@@ -16,3 +16,4 @@ class Product(BaseModel):
     properties: dict[str, str]
     description: str
     url: str | None = None
+    image_url: str | None = None

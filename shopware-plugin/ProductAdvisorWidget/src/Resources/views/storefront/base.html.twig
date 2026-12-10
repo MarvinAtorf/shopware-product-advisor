@@ -1,0 +1,19 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_pseudo_modal %}
+    {{ parent() }}
+
+    {% set productAdvisorCheckoutRoutes = [
+        'frontend.checkout.cart.page',
+        'frontend.checkout.confirm.page',
+        'frontend.checkout.finish.page'
+    ] %}
+
+    {% if config('ProductAdvisorWidget.config.enabled') and activeRoute not in productAdvisorCheckoutRoutes %}
+        <div class="product-advisor-widget"
+             data-product-advisor-widget="true"
+             data-backend-url="{{ config('ProductAdvisorWidget.config.backendUrl')|e('html_attr') }}"
+             data-widget-title="{{ config('ProductAdvisorWidget.config.widgetTitle')|e('html_attr') }}">
+        </div>
+    {% endif %}
+{% endblock %}

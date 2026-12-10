@@ -1,0 +1,32 @@
+{
+    "name": "product-advisor/widget",
+    "description": "Storefront chat widget for product recommendations",
+    "version": "1.0.0",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Product advisor"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.7.0",
+        "shopware/storefront": "~6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "ProductAdvisorWidget\\ProductAdvisorWidget",
+        "label": {
+            "en-GB": "Product advisor widget",
+            "de-DE": "Product advisor widget"
+        },
+        "description": {
+            "en-GB": "Chat widget that recommends products from this shop.",
+            "de-DE": "Chat widget that recommends products from this shop."
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "ProductAdvisorWidget\\": "src/"
+        }
+    }
+}

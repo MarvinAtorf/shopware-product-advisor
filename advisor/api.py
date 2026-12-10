@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import json
 import logging
-from collections.abc import Callable
+import os
+from collections.abc import Callable, Mapping
 from contextlib import asynccontextmanager
 from typing import Literal
 from urllib.parse import urlparse
@@ -80,9 +81,38 @@ def storefront_hosts(env: dict[str, str] | None = None) -> set[str]:
     return hosts
 
 
+def resolve_anthropic_api_key(file_values: Mapping[str, str]) -> tuple[str, str]:
+    """Return which Anthropic key startup will use.
+
+    A non-empty process environment wins over the .env file. The caller
+    logs the source and the last four characters, never the rest of the key.
+    """
+    environment_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    file_key = str(file_values.get("ANTHROPIC_API_KEY", "")).strip()
+    if environment_key:
+        return "environment", environment_key
+    if file_key:
+        return ".env", file_key
+    return "missing", ""
+
+
+def anthropic_key_log_message(source: str, key: str) -> str:
+    """One startup line. The suffix is the last four characters of the key."""
+    if not key:
+        return "anthropic_api_key source=missing"
+    return f"anthropic_api_key source={source} suffix={key[-4:]}"
+
+
 def build_advisor(env: dict[str, str] | None = None) -> Advisor:
     """Load the catalog, open .chroma, and select the model from ADVISOR_MODEL."""
-    values = read_env_file() if env is None else env
+    values = read_env_file() if env is None else dict(env)
+    if env is None:
+        source, key = resolve_anthropic_api_key(values)
+        if key:
+            values["ANTHROPIC_API_KEY"] = key
+        model_name = values.get("ADVISOR_MODEL") or DEFAULT_MODEL
+        if model_name.startswith("claude"):
+            logger.info("%s", anthropic_key_log_message(source, key))
     source_name = values.get("ADVISOR_SOURCE") or "json"
     if source_name == "json":
         products = JsonSource().load_products()
@@ -156,11 +186,12 @@ def create_app(
 def _log_success(result: AdvisorResult) -> None:
     logger.info(
         "chat model=%s input_tokens=%d output_tokens=%d latency_seconds=%.3f "
-        "filters=%s products=%s",
+        "malformed_outputs=%d filters=%s products=%s",
         result.model,
         result.input_tokens,
         result.output_tokens,
         result.latency_seconds,
+        result.malformed_outputs,
         json.dumps(result.filters, sort_keys=True, separators=(",", ":")),
         ",".join(result.retrieved_numbers),
     )
