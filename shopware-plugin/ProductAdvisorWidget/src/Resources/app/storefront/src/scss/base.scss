@@ -32,14 +32,34 @@ $advisor-panel-bottom: calc(#{$advisor-launcher-bottom} + #{$advisor-launcher-si
     border-radius: $advisor-round-control;
 
     svg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
         display: block;
         width: 1.5rem;
         height: 1.5rem;
+        transition: opacity .2s ease, transform .2s ease;
     }
 }
 
-.product-advisor-widget.is-open .product-advisor-widget__toggle {
-    display: none;
+.product-advisor-widget__icon--chat {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.product-advisor-widget__icon--close {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.product-advisor-widget.is-open .product-advisor-widget__icon--chat {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.product-advisor-widget.is-open .product-advisor-widget__icon--close {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
 }
 
 .product-advisor-widget__panel {
@@ -421,6 +441,10 @@ $advisor-panel-bottom: calc(#{$advisor-launcher-bottom} + #{$advisor-launcher-si
         animation: none;
         opacity: .7;
     }
+
+    .product-advisor-widget__toggle svg {
+        transition: none;
+    }
 }
 
 @include media-breakpoint-down(sm) {
@@ -428,6 +452,11 @@ $advisor-panel-bottom: calc(#{$advisor-launcher-bottom} + #{$advisor-launcher-si
     body:has(.product-advisor-widget.is-open) {
         overflow: hidden;
         overscroll-behavior: none;
+    }
+
+    // The sheet covers the corner. The header close button is the way back.
+    .product-advisor-widget.is-open .product-advisor-widget__toggle {
+        display: none;
     }
 
     .product-advisor-widget.is-open .product-advisor-widget__panel {
