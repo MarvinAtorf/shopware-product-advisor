@@ -40,9 +40,9 @@ colour changes. On the default primary `#0042a0` the text is white (contrast
 about 9.2:1). On a light primary `#f5c518` the text is black (contrast about
 12.9:1). The primary colour was set back to `#0042a0` after the screenshots.
 
-![Empty advisor, with suggestion chips](docs/screenshots/widget-empty.png)
+![Empty advisor, with suggestion chips and the launcher still visible](docs/screenshots/widget-empty.png)
 
-![Answer with three product cards on the default primary colour](docs/screenshots/widget-products.png)
+![Answer with three product cards, launcher still visible underneath](docs/screenshots/widget-products.png)
 
 ![Full-screen sheet below 576px](docs/screenshots/widget-narrow.png)
 

@@ -38,7 +38,11 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
         this.toggle = document.createElement('button');
         this.toggle.type = 'button';
         this.toggle.className = 'btn btn-primary product-advisor-widget__toggle';
-        this.toggle.append(this._svg('chat'));
+        const chatIcon = this._svg('chat');
+        chatIcon.classList.add('product-advisor-widget__icon', 'product-advisor-widget__icon--chat');
+        const closeIcon = this._svg('close');
+        closeIcon.classList.add('product-advisor-widget__icon', 'product-advisor-widget__icon--close');
+        this.toggle.append(chatIcon, closeIcon);
         this.toggle.setAttribute('aria-label', 'Open product advisor');
         this.toggle.setAttribute('aria-expanded', 'false');
         this.toggle.setAttribute('aria-controls', 'product-advisor-panel');
@@ -117,7 +121,7 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
         this.newChatButton.addEventListener('click', () => {
             this._startNewChat();
         });
-        this.panel.addEventListener('keydown', (event) => {
+        this.el.addEventListener('keydown', (event) => {
             if (event.key !== 'Escape' || !this.el.classList.contains('is-open')) {
                 return;
             }
@@ -141,6 +145,10 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
         this.el.classList.toggle('is-open', open);
         this.panel.hidden = !open;
         this.toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        this.toggle.setAttribute(
+            'aria-label',
+            open ? 'Close product advisor' : 'Open product advisor',
+        );
         if (open) {
             this.input.focus();
             window.requestAnimationFrame(() => this._revealLatestAnswer());
@@ -535,13 +543,12 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
     }
 
     _svg(name) {
-        const svg = this._strokeIcon(
-            name === 'send'
-                ? 'M12 19V6M6.5 11.5 12 6l5.5 5.5'
-                : 'M6 7.2A2.2 2.2 0 0 1 8.2 5h7.6A2.2 2.2 0 0 1 18 7.2v6.1a2.2 2.2 0 0 1-2.2 2.2H10l-4 3.2v-3.2H8.2A2.2 2.2 0 0 1 6 13.3V7.2z',
-            '1.75',
-        );
-        return svg;
+        const paths = {
+            send: 'M12 19V6M6.5 11.5 12 6l5.5 5.5',
+            close: 'M6 9l6 6 6-6',
+            chat: 'M6 7.2A2.2 2.2 0 0 1 8.2 5h7.6A2.2 2.2 0 0 1 18 7.2v6.1a2.2 2.2 0 0 1-2.2 2.2H10l-4 3.2v-3.2H8.2A2.2 2.2 0 0 1 6 13.3V7.2z',
+        };
+        return this._strokeIcon(paths[name] || paths.chat, '1.75');
     }
 
     _strokeIcon(pathData, strokeWidth = '1.5') {
