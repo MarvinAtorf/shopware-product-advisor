@@ -135,6 +135,29 @@ def build_index(products: list[Product], path: Path = CHROMA_PATH) -> int:
     return len(products)
 
 
+def index_count(path: Path = CHROMA_PATH) -> int:
+    """Return stored products, or 0 when the directory or collection is missing."""
+    if not path.exists():
+        return 0
+    import chromadb
+    from chromadb.errors import NotFoundError
+
+    client = chromadb.PersistentClient(path=str(path))
+    try:
+        collection = client.get_collection(name=COLLECTION_NAME)
+    except NotFoundError:
+        return 0
+    return int(collection.count())
+
+
+def ensure_index(products: list[Product], path: Path = CHROMA_PATH) -> int:
+    """Open the persisted collection. Build it only when it is missing or empty."""
+    count = index_count(path)
+    if count > 0:
+        return count
+    return build_index(products, path)
+
+
 def search(
     query: str,
     k: int,

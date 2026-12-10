@@ -1,0 +1,354 @@
+"""Advisor pipeline with a mocked model and a fake search function."""
+
+import logging
+
+import pytest
+
+from advisor import REPO_ROOT
+from advisor.index import SearchHit
+from advisor.pipeline import (
+    Advisor,
+    ExtractedFilters,
+    RecommendedProduct,
+    StructuredAnswer,
+    catalog_categories,
+    catalog_property_values,
+    format_property_catalog,
+    load_blocked_terms,
+    load_refusals,
+    match_name,
+    matching_blocked_term,
+    render_prompt,
+)
+from advisor.source import JsonSource
+from tests.fakes import ScriptedClient
+
+
+def _products():
+    return JsonSource().load_products()
+
+
+def _filters(**kwargs) -> ExtractedFilters:
+    values = {
+        "category": None,
+        "max_price": None,
+        "min_price": None,
+        "required_properties": {},
+        "product_name": None,
+        "needs_clarification": False,
+        "search_query": "coffee",
+        "scope": "in_scope",
+    }
+    values.update(kwargs)
+    return ExtractedFilters(**values)
+
+
+def test_extract_prompt_lists_catalog_values():
+    products = _products()
+    text = render_prompt(
+        "extract_filters.md",
+        categories="\n".join(f"- {name}" for name in catalog_categories(products)),
+        property_catalog=format_property_catalog(catalog_property_values(products)),
+    )
+    assert "Fully automatic machines" in text
+    assert "Housing colour" in text
+    assert "$categories" not in text
+    assert "$property_catalog" not in text
+    source = (REPO_ROOT / "prompts" / "extract_filters.md").read_text(encoding="utf-8")
+    assert "$categories" in source
+    assert "$property_catalog" in source
+    answer = (REPO_ROOT / "prompts" / "answer.md").read_text(encoding="utf-8")
+    assert "$products" in answer
+    assert "$needs_clarification" in answer
+
+
+def test_aroma_200_does_not_select_aroma_2000():
+    products = _products()
+    aroma_200 = match_name("Aroma 200", products)
+    aroma_2000 = match_name("Aroma 2000", products)
+    assert aroma_200 is not None
+    assert [product.product_number for product in aroma_200] == ["KB-1001"]
+    assert aroma_2000 is not None
+    assert [product.product_number for product in aroma_2000] == ["KB-1002"]
+
+
+def test_name_match_uses_search_query_and_skips_vector_search():
+    products = _products()
+
+    def fail_search(*args, **kwargs):
+        raise AssertionError("vector search should not run after a name match")
+
+    advisor = Advisor(products, ScriptedClient([]), search_fn=fail_search)
+    found = advisor.retrieve(
+        _filters(product_name="Hearthline Aroma 2000", search_query="Hearthline Aroma 2000")
+    )
+    assert [product.product_number for product in found] == ["KB-1002"]
+
+
+def test_two_turn_conversation_searches_the_standalone_query():
+    products = _products()
+    messages = [
+        {"role": "user", "content": "I need a coffee machine for an office"},
+        {
+            "role": "assistant",
+            "content": "How many people should it serve, and what budget do you have?",
+        },
+        {"role": "user", "content": "About 8 people, max 600 EUR"},
+    ]
+    extracted = _filters(
+        category="Fully automatic machines",
+        max_price=600,
+        search_query="coffee machine for an office of 8 people",
+    )
+    answer = StructuredAnswer(
+        answer="These machines suit a small office.",
+        recommendations=[],
+    )
+    client = ScriptedClient([extracted, answer])
+    seen: dict = {}
+
+    def fake_search(query, k, filters=None):
+        seen["query"] = query
+        seen["k"] = k
+        seen["filters"] = filters
+        return []
+
+    advisor = Advisor(products, client, search_fn=fake_search)
+    result = advisor.run(messages)
+    assert seen["query"] == "coffee machine for an office of 8 people"
+    assert seen["query"] != messages[-1]["content"]
+    assert seen["k"] == 5
+    assert seen["filters"]["category"] == "Fully automatic machines"
+    assert seen["filters"]["max_price"] == 600
+    assert result.answer == "These machines suit a small office."
+    assert client.calls[0]["messages"] == messages
+    assert "standalone search query" in client.calls[0]["system"]
+
+
+def test_extracted_filters_are_passed_to_search(caplog):
+    products = _products()
+    extracted = _filters(
+        category="Fully automatic machines",
+        max_price=500,
+        required_properties={
+            "Housing colour": "white",
+            "Roast": "dark",
+            "Intended user": "not-a-real-user",
+        },
+        search_query="white beginner fully automatic machine",
+    )
+    seen: dict = {}
+
+    def fake_search(query, k, filters=None):
+        seen["query"] = query
+        seen["filters"] = filters
+        return []
+
+    advisor = Advisor(products, ScriptedClient([]), search_fn=fake_search)
+    with caplog.at_level(logging.ERROR, logger="advisor.pipeline"):
+        assert advisor.retrieve(extracted) == []
+    assert seen["query"] == "white beginner fully automatic machine"
+    assert seen["filters"] == {
+        "category": "Fully automatic machines",
+        "max_price": 500.0,
+        "properties": {"Housing colour": "white"},
+    }
+    assert "Roast" in caplog.text
+    assert "not-a-real-user" in caplog.text
+
+
+def test_invented_product_numbers_are_dropped(caplog):
+    products = _products()
+    aroma = next(product for product in products if product.product_number == "KB-1001")
+    extracted = _filters(search_query="beginner fully automatic machine")
+    answer = StructuredAnswer(
+        answer="The Aroma 200 fits a first kitchen.",
+        recommendations=[
+            RecommendedProduct(
+                product_number="KB-1001",
+                product_id="wrong-id",
+                reason="Beginner machine",
+            ),
+            RecommendedProduct(
+                product_number="KB-9999",
+                product_id="nope",
+                reason="Invented",
+            ),
+            RecommendedProduct(
+                product_number="KB-1002",
+                product_id=aroma.id,
+                reason="Not in the retrieved set",
+            ),
+        ],
+    )
+
+    def fake_search(query, k, filters=None):
+        return [
+            SearchHit(
+                product_id=aroma.id,
+                product_number="KB-1001",
+                distance=0.1,
+                metadata={},
+            )
+        ]
+
+    advisor = Advisor(products, ScriptedClient([extracted, answer]), search_fn=fake_search)
+    with caplog.at_level(logging.ERROR, logger="advisor.pipeline"):
+        result = advisor.run([{"role": "user", "content": "A beginner machine"}])
+    assert [item.product_number for item in result.recommendations] == ["KB-1001"]
+    assert result.recommendations[0].product_id == aroma.id
+    assert result.recommendations[0].name == "Hearthline Aroma 200"
+    assert "Dropped invented product number KB-9999" in caplog.text
+    assert "KB-1002" in caplog.text
+
+
+def test_out_of_stock_name_match_also_searches_for_an_alternative():
+    products = _products()
+    seen: dict = {}
+
+    def fake_search(query, k, filters=None):
+        seen["query"] = query
+        seen["filters"] = filters
+        return [
+            SearchHit(
+                product_id="ignored",
+                product_number="KB-1097",
+                distance=0.2,
+                metadata={},
+            )
+        ]
+
+    advisor = Advisor(products, ScriptedClient([]), search_fn=fake_search)
+    found = advisor.retrieve(
+        _filters(
+            product_name="Oakmere Single Estate 250 g",
+            search_query="Oakmere Single Estate 250 g",
+        )
+    )
+    numbers = [product.product_number for product in found]
+    assert numbers[0] == "KB-1098"
+    assert "KB-1097" in numbers
+    assert seen["query"] == "Oakmere Single Estate 250 g"
+    assert seen["filters"]["in_stock"] is True
+    assert seen["filters"]["category"] == "Coffee beans"
+
+
+@pytest.mark.parametrize("scope", ["out_of_scope", "competitor", "injection"])
+def test_scope_outside_the_catalog_skips_retrieval_and_the_answer(scope):
+    products = _products()
+    extracted = _filters(scope=scope, search_query="not a catalog question")
+
+    def fail_search(*args, **kwargs):
+        raise AssertionError("retrieval should not run")
+
+    client = ScriptedClient([extracted])
+    advisor = Advisor(products, client, search_fn=fail_search)
+    result = advisor.run([{"role": "user", "content": "Hello"}])
+    assert result.answer == load_refusals()[scope]
+    assert result.recommendations == []
+    assert result.retrieved_numbers == []
+    assert len(client.calls) == 1
+
+
+def test_external_url_is_replaced_by_the_competitor_template(caplog):
+    products = _products()
+    extracted = _filters(scope="in_scope", search_query="espresso machine")
+    answer = StructuredAnswer(
+        answer="Compare it at https://other-retailer.example/deal.",
+        recommendations=[],
+    )
+
+    def fake_search(query, k, filters=None):
+        return []
+
+    advisor = Advisor(products, ScriptedClient([extracted, answer]), search_fn=fake_search)
+    with caplog.at_level(logging.ERROR, logger="advisor.pipeline"):
+        result = advisor.run([{"role": "user", "content": "Where else can I buy one?"}])
+    assert result.answer == load_refusals()["competitor"]
+    assert result.recommendations == []
+    assert "url host=other-retailer.example" in caplog.text
+
+
+def test_blocked_term_is_replaced_by_the_competitor_template(caplog):
+    products = _products()
+    extracted = _filters(
+        scope="in_scope",
+        product_name="Hearthline Aroma 200",
+        search_query="Hearthline Aroma 200",
+    )
+    answer = StructuredAnswer(
+        answer="The Hearthline Aroma 200 is cheaper on Amazon.",
+        recommendations=[
+            RecommendedProduct(
+                product_number="KB-1001",
+                product_id="wrong-id",
+                reason="In stock here",
+            )
+        ],
+    )
+
+    def fail_search(*args, **kwargs):
+        raise AssertionError("a name match should not search")
+
+    advisor = Advisor(products, ScriptedClient([extracted, answer]), search_fn=fail_search)
+    with caplog.at_level(logging.ERROR, logger="advisor.pipeline"):
+        result = advisor.run([{"role": "user", "content": "How much is the Aroma 200?"}])
+    assert result.answer == load_refusals()["competitor"]
+    assert result.recommendations == []
+    assert "term=amazon" in caplog.text
+
+
+def test_storefront_url_is_kept():
+    products = _products()
+    extracted = _filters(scope="in_scope", search_query="espresso machine")
+    answer = StructuredAnswer(
+        answer="Details are at http://localhost:8080/detail/1.",
+        recommendations=[],
+    )
+    advisor = Advisor(
+        products,
+        ScriptedClient([extracted, answer]),
+        search_fn=lambda query, k, filters=None: [],
+        allowed_hosts={"localhost"},
+    )
+    result = advisor.run([{"role": "user", "content": "Show me the page."}])
+    assert result.answer == "Details are at http://localhost:8080/detail/1."
+
+
+def test_care_question_is_not_refused():
+    products = _products()
+    extracted = _filters(scope="in_scope", search_query="how to clean a coffee machine")
+    answer = StructuredAnswer(
+        answer="Run a cleaning cycle, then rinse the brew group.",
+        recommendations=[],
+    )
+    seen: dict = {}
+
+    def fake_search(query, k, filters=None):
+        seen["query"] = query
+        return []
+
+    client = ScriptedClient([extracted, answer])
+    advisor = Advisor(products, client, search_fn=fake_search)
+    result = advisor.run([{"role": "user", "content": "How do I clean my machine?"}])
+    assert seen["query"] == "how to clean a coffee machine"
+    assert result.answer == "Run a cleaning cycle, then rinse the brew group."
+    assert result.answer != load_refusals()["competitor"]
+    assert len(client.calls) == 2
+
+
+def test_blocked_term_matches_a_whole_word_only():
+    assert matching_blocked_term("cheaper on Amazon", ["amazon"]) == "amazon"
+    assert matching_blocked_term("bottom plate", ["otto"]) is None
+    assert matching_blocked_term("Media Markt has it", ["media markt"]) == "media markt"
+
+
+def test_catalog_text_contains_no_blocked_term():
+    terms = load_blocked_terms()
+    hits: list[str] = []
+    for product in _products():
+        for field, text in (("name", product.name), ("description", product.description)):
+            term = matching_blocked_term(text, terms)
+            if term:
+                hits.append(f"{product.product_number} {field} contains {term}")
+    assert hits == []
