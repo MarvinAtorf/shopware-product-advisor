@@ -4,8 +4,10 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "chromadb>=1.5.9",
+    "fastapi>=0.166.0",
     "httpx>=0.29.0",
     "pydantic>=2.14.4",
+    "uvicorn>=0.56.0",
 ]
 
 [dependency-groups]
@@ -24,6 +26,9 @@ include = ["advisor*", "evals*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+markers = [
+    "live: calls a configured model API; skipped unless selected with -m live",
+]
 
 [tool.ruff]
 line-length = 100

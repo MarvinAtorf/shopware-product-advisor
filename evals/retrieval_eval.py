@@ -18,8 +18,10 @@ import httpx
 
 from advisor import REPO_ROOT
 from advisor.index import build_index, search
+from advisor.llm import DEFAULT_MODEL, ModelError, client_for_model
+from advisor.pipeline import Advisor, ExtractedFilters
 from advisor.product import Product
-from advisor.source import JsonSource, ShopwareSource
+from advisor.source import JsonSource, ShopwareSource, read_env_file
 from evals.metrics import hit_rate_at_k, mrr
 
 RETRIEVAL_SET = REPO_ROOT / "evals" / "retrieval_set.jsonl"
@@ -96,21 +98,53 @@ def _products(source: str) -> list[Product]:
         raise SystemExit(f"Could not reach Shopware: {exc}") from exc
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    """Score the retrieval set. --extract-filters calls the model; --dry-run does not."""
     parser = argparse.ArgumentParser(description="Score the retrieval set.")
     parser.add_argument("--source", choices=("json", "shopware"), default="json")
-    args = parser.parse_args()
+    parser.add_argument(
+        "--extract-filters",
+        action="store_true",
+        help=(
+            "Score advisor retrieval after one LLM filter extraction per question. "
+            "Hand-written filters are ignored."
+        ),
+    )
+    parser.add_argument("--model", help="Override ADVISOR_MODEL for filter extraction.")
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the call count and exit before any model request.",
+    )
+    args = parser.parse_args(argv)
     questions = load_questions()
+    if args.dry_run:
+        _print_dry_run(questions, args.extract_filters, args.model)
+        return
     products = _products(args.source)
     names = {product.product_number: product.name for product in products}
     count = build_index(products)
     print(f"Indexed {count} products from {args.source}.")
+    advisor: Advisor | None = None
+    if args.extract_filters:
+        advisor = _advisor(products, args.model)
+        print(f"Filter extraction model: {advisor.client.model}")
+        print(
+            "Hand-written filters are ignored for this run. "
+            "Ranking uses advisor retrieval: name match, then search."
+        )
     rankings: list[list[str]] = []
     relevant: list[set[str]] = []
     grouped: dict[str, list[int]] = defaultdict(list)
+    notes: dict[str, str] = {}
     for index, question in enumerate(questions):
-        hits = search(question.question, TOP_K, question.filters or None)
-        numbers = [hit.product_number for hit in hits]
+        if advisor is not None:
+            numbers, note = _pipeline_ranking(advisor, question)
+            notes[question.id] = note
+            print(f"{question.id}: {note}")
+        else:
+            hits = search(question.question, TOP_K, question.filters or None)
+            numbers = [hit.product_number for hit in hits]
         rankings.append(numbers)
         relevant.append(set(question.expected_any))
         grouped[question.type].append(index)
@@ -138,6 +172,9 @@ def main() -> None:
         acceptable = ", ".join(question.expected_any)
         print(f"- {question.id} ({question.type}): expected_any {acceptable}")
         print(f"  {question.question}")
+        note = notes.get(question.id)
+        if note:
+            print(f"  {note}")
         print(f"  top {TOP_K}:")
         if not numbers:
             print("    (none)")
@@ -146,6 +183,53 @@ def main() -> None:
             print(f"    {number} {names.get(number, '')}".rstrip())
     if not missed:
         print("none")
+
+
+def _print_dry_run(questions: list[Question], extract_filters: bool, model: str | None) -> None:
+    if not extract_filters:
+        print("No model calls. This run uses the filters in the retrieval set.")
+        print("No requests were sent.")
+        return
+    chosen = model or _model_from_env()
+    print(f"Retrieval questions: {len(questions)}")
+    print(f"Filter-extraction calls: {len(questions)}")
+    print("Answer calls: 0")
+    print(f"Model: {chosen}")
+    print("No requests were sent.")
+
+
+def _model_from_env() -> str:
+    try:
+        values = read_env_file()
+    except SystemExit:
+        return DEFAULT_MODEL
+    return values.get("ADVISOR_MODEL") or DEFAULT_MODEL
+
+
+def _advisor(products: list[Product], model: str | None) -> Advisor:
+    values = dict(read_env_file())
+    if model:
+        values["ADVISOR_MODEL"] = model
+    chosen = values.get("ADVISOR_MODEL") or DEFAULT_MODEL
+    return Advisor(products, client_for_model(chosen, values))
+
+
+def _pipeline_ranking(advisor: Advisor, question: Question) -> tuple[list[str], str]:
+    """Rank with the same retrieve() the chat API uses. One extraction, no answer call."""
+    try:
+        result = advisor.extract([{"role": "user", "content": question.question}])
+    except ModelError as exc:
+        return [], f"model error: {exc}"
+    extracted = result.value
+    if not isinstance(extracted, ExtractedFilters):
+        raise SystemExit("Filter extraction returned the wrong type.")
+    filters = advisor.filters_for_search(extracted) or None
+    numbers = [product.product_number for product in advisor.retrieve(extracted)]
+    note = (
+        f"product_name={extracted.product_name!r} "
+        f"search_query={extracted.search_query!r} filters={filters!r}"
+    )
+    return numbers, note
 
 
 if __name__ == "__main__":

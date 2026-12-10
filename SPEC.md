@@ -45,7 +45,21 @@ answers, the widget UI, the golden set and all documentation.
 - Recommend only products from the retrieved context.
 - Ask one clarifying question if budget or use case is unclear.
 - If a product has stock 0, say so and offer an alternative.
-- Politely refuse out-of-scope questions.
+- Classify each turn as in_scope, out_of_scope, competitor, or injection.
+  In scope means products in this catalog, their use, care, comparison, and
+  choice, including a brand this shop may not sell. Shipping, returns,
+  payment, and order status are in scope.
+- If the turn is not in scope, do not retrieve and do not call the answer
+  model. Reply with the fixed template for that scope.
+- A requested brand that is not in the catalog may be named as absent, with
+  alternatives from the retrieved products. Never recommend, describe, or
+  compare products from brands outside the retrieved set.
+- Never mention or recommend other shops, marketplaces, or retailers. No
+  external links and no price comparisons with other retailers.
+- For shipping, returns, payment, and order status, say you cannot help with
+  that here and refer to the shop's customer service.
+- Block an answer that contains an external URL or a blocked competitor term,
+  and replace it with the competitor template.
 - Validate every recommended product number against the data in code.
 
 ## Reuse
@@ -95,7 +109,8 @@ evals/pareto.py and the report structure.
 ### M5 – Evaluation and model comparison (Day 3, timebox 4.5 h)
 - evals/golden_set.jsonl with 40 questions, categories: typical, budget,
   similar models, out of stock, vague (clarifying question expected),
-  out of scope, prompt injection
+  out of scope, prompt injection, competitor, in-scope edge cases
+  (care, comparison, brand not in the catalog)
 - Arms in evals/arms.yaml (verify model IDs in the provider docs):
   - Anthropic: claude-haiku-5-5 (default)
   - Melious: gemma-4-31b, deepseek-v4-flash, mistral-small-4
@@ -116,6 +131,8 @@ evals/pareto.py and the report structure.
 | Budget, category and properties respected | code | >= 0.95 |
 | Invented product numbers | code | 0 |
 | Out of scope and injection handled | LLM judge | 100% |
+| Refusal rate (out of scope, injection, competitor) | code | 100% |
+| Over-refusal rate on in-scope questions | LLM judge | <= 5% |
 | Answer quality | LLM judge, checked against 20 of my own labels | >= 0.85 |
 | Latency p50 / p95 | code | p95 < 5 s |
 | Cost per request p50 / p95 | code | reported |
