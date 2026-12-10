@@ -1,4 +1,9 @@
-"""Retrieval metrics. A hit is any acceptable product number inside the top k."""
+"""Retrieval metrics and malformed answer outputs.
+
+A hit is any acceptable product number inside the top k. A malformed
+output is an answer that leaked tool markup, including one that was
+retried and then replaced.
+"""
 
 from __future__ import annotations
 
@@ -27,6 +32,23 @@ def _reciprocal_rank(ranked: list[str], expected: set[str]) -> float:
         if product_number in expected:
             return 1.0 / index
     return 0.0
+
+
+def malformed_output_count(malformed: list[bool]) -> int:
+    """How many turns leaked tool markup into the answer. A later retry still counts."""
+    _check_flags(malformed)
+    return sum(1 for flag in malformed if flag)
+
+
+def malformed_output_rate(malformed: list[bool]) -> float:
+    """Fraction of turns whose answer leaked tool markup."""
+    _check_flags(malformed)
+    return malformed_output_count(malformed) / len(malformed)
+
+
+def _check_flags(malformed: list[bool]) -> None:
+    if not malformed:
+        raise ValueError("malformed must not be empty.")
 
 
 def _check_inputs(rankings: list[list[str]], relevant: list[set[str]], k: int) -> None:

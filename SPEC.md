@@ -32,6 +32,10 @@ answers, the widget UI, the golden set and all documentation.
    (strict tool schema) and `OpenAICompatClient` (Melious). Every response
    is validated with Pydantic. Invalid output gets one retry; a second
    failure is returned as a model error, never as an answer.
+   If the answer contains leaked tool markup (`</answer>`, `<parameter`,
+   or `</parameter`), the answer call is retried once. If it still does,
+   the turn returns a fixed fallback with no recommendations and no raw
+   markup, and counts as a malformed output.
    The model is chosen via `ADVISOR_MODEL` in .env (default: claude-haiku-5-5).
 4. `POST /chat`: the LLM extracts filters (budget, category, required
    properties) as structured output, then metadata filter + vector search,
@@ -126,6 +130,7 @@ evals/pareto.py and the report structure.
 | Metric | Check | Target |
 |---|---|---|
 | Parse rate (valid structured output) | code | >= 0.98 |
+| Malformed outputs (answer leaked tool markup) | code | 0 |
 | Retrieval Hit Rate@5, MRR | code | Hit Rate@5 >= 0.85 |
 | Expected product in top 3 recommendations | code | >= 0.80 |
 | Budget, category and properties respected | code | >= 0.95 |

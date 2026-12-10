@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from advisor import REPO_ROOT
 from advisor.index import SearchHit, search
-from advisor.llm import LLMClient, LLMResult, ModelError, TokenUsage
+from advisor.llm import LLMClient, LLMResult, ModelError, TokenUsage, _append_correction
 from advisor.product import Product
 from advisor.schema import answer_tool_schema, filter_tool_schema
 
@@ -34,6 +34,9 @@ ScopeName = Literal["in_scope", "out_of_scope", "competitor", "injection"]
 IN_SCOPE = "in_scope"
 _REFUSAL_SCOPES = ("out_of_scope", "competitor", "injection")
 _URL = re.compile(r"https?://[^\s<>()\"']+", re.IGNORECASE)
+# The model sometimes writes the next tool field into the answer string.
+_LEAKED_TOOL_MARKUP = ("</answer>", "<parameter", "</parameter")
+_FALLBACK_ANSWER = "I could not finish that reply. Please ask your question again."
 _REFUSALS_PATH = REPO_ROOT / "prompts" / "refusals.md"
 _BLOCKED_TERMS_PATH = REPO_ROOT / "config" / "blocked_terms.txt"
 
@@ -126,6 +129,7 @@ class AdvisorResult:
     latency_seconds: float
     filters: dict[str, Any]
     retrieved_numbers: list[str]
+    malformed_outputs: int = 0
 
 
 class Advisor:
@@ -180,7 +184,7 @@ class Advisor:
         retrieved = self.retrieve(extracted.value)
         numbers = [product.product_number for product in retrieved]
         try:
-            answered = self.answer(messages, extracted.value, retrieved)
+            answered, malformed_outputs = self.answer(messages, extracted.value, retrieved)
         except ModelError as exc:
             raise ModelError(
                 str(exc),
@@ -206,6 +210,7 @@ class Advisor:
             latency_seconds=extracted.latency_seconds + answered.latency_seconds,
             filters=filters,
             retrieved_numbers=numbers,
+            malformed_outputs=malformed_outputs,
         )
 
     def extract(self, messages: Sequence[Mapping[str, str]]) -> LLMResult[ExtractedFilters]:
@@ -258,18 +263,62 @@ class Advisor:
         messages: Sequence[Mapping[str, str]],
         extracted: ExtractedFilters,
         retrieved: list[Product],
-    ) -> LLMResult[StructuredAnswer]:
-        """Ask the model to answer from the retrieved products only."""
+    ) -> tuple[LLMResult[StructuredAnswer], int]:
+        """Ask the model to answer from the retrieved products only.
+
+        Leaked tool markup is rejected and the answer call is retried once.
+        The count is how many answer outputs contained that markup.
+        """
         system = render_prompt(
             "answer.md",
             products=format_products(retrieved),
             needs_clarification="true" if extracted.needs_clarification else "false",
         )
-        return self.client.complete(
-            _message_dicts(messages),
-            StructuredAnswer,
-            self._answer_schema,
-            system=system,
+        conversation = _message_dicts(messages)
+        total_in = 0
+        total_out = 0
+        total_latency = 0.0
+        model_name = self.client.model
+        leaked = 0
+        for attempt in (1, 2):
+            result = self.client.complete(
+                conversation,
+                StructuredAnswer,
+                self._answer_schema,
+                system=system,
+            )
+            total_in += result.input_tokens
+            total_out += result.output_tokens
+            total_latency += result.latency_seconds
+            model_name = result.model
+            if not leaked_tool_markup(result.value.answer):
+                return (
+                    LLMResult(
+                        value=result.value,
+                        model=model_name,
+                        input_tokens=total_in,
+                        output_tokens=total_out,
+                        latency_seconds=total_latency,
+                    ),
+                    leaked,
+                )
+            leaked += 1
+            logger.error("Rejected leaked tool markup in the answer attempt=%s", attempt)
+            if attempt == 1:
+                _append_correction(
+                    conversation,
+                    "The answer must be plain text. Put recommendations only in the "
+                    "recommendations array. Do not include tool markup.",
+                )
+        return (
+            LLMResult(
+                value=StructuredAnswer(answer=_FALLBACK_ANSWER, recommendations=[]),
+                model=model_name,
+                input_tokens=total_in,
+                output_tokens=total_out,
+                latency_seconds=total_latency,
+            ),
+            leaked,
         )
 
     def accepted_recommendations(
@@ -396,6 +445,11 @@ def format_property_catalog(values: dict[str, list[str]]) -> str:
     if not values:
         return "(none)"
     return "\n".join(f"- {name}: {', '.join(options)}" for name, options in values.items())
+
+
+def leaked_tool_markup(text: str) -> bool:
+    """True when the answer string contains the next tool field."""
+    return any(marker in text for marker in _LEAKED_TOOL_MARKUP)
 
 
 def format_products(products: list[Product]) -> str:

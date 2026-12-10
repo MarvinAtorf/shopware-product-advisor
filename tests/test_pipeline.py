@@ -6,6 +6,7 @@ import pytest
 
 from advisor import REPO_ROOT
 from advisor.index import SearchHit
+from advisor.llm import LLMClient, RawCompletion, TokenUsage
 from advisor.pipeline import (
     Advisor,
     ExtractedFilters,
@@ -14,6 +15,7 @@ from advisor.pipeline import (
     catalog_categories,
     catalog_property_values,
     format_property_catalog,
+    leaked_tool_markup,
     load_blocked_terms,
     load_refusals,
     match_name,
@@ -60,6 +62,8 @@ def test_extract_prompt_lists_catalog_values():
     answer = (REPO_ROOT / "prompts" / "answer.md").read_text(encoding="utf-8")
     assert "$products" in answer
     assert "$needs_clarification" in answer
+    assert "at most 15 words" in answer
+    assert "without price or stock" in answer
 
 
 def test_aroma_200_does_not_select_aroma_2000():
@@ -335,6 +339,70 @@ def test_care_question_is_not_refused():
     assert result.answer == "Run a cleaning cycle, then rinse the brew group."
     assert result.answer != load_refusals()["competitor"]
     assert len(client.calls) == 2
+
+
+# The live answer for this question ended with the next tool field.
+# recommendations on that call was empty.
+_LEAKED_ANSWER = '</answer>\n<parameter name="recommendations">[...]'
+_FALLBACK_ANSWER = "I could not finish that reply. Please ask your question again."
+
+
+class _PayloadClient(LLMClient):
+    """Return raw tool payloads, including ones StructuredAnswer would reject."""
+
+    def __init__(self, payloads: list[dict]) -> None:
+        self.model = "mock-model"
+        self._payloads = list(payloads)
+        self.calls: list[list[dict[str, str]]] = []
+
+    def _complete_once(self, messages, tool_schema, *, system=None) -> RawCompletion:
+        self.calls.append([dict(message) for message in messages])
+        payload = self._payloads.pop(0)
+        return RawCompletion(payload=payload, usage=TokenUsage(self.model, 4, 3, 0.1))
+
+
+def test_leaked_tool_markup_is_replaced_after_one_retry(caplog):
+    assert leaked_tool_markup(_LEAKED_ANSWER)
+    products = _products()
+    extracted = _filters(search_query="espresso grinder").model_dump()
+    leaked = {"answer": _LEAKED_ANSWER, "recommendations": []}
+    client = _PayloadClient([extracted, leaked, dict(leaked)])
+    advisor = Advisor(products, client, search_fn=lambda *args, **kwargs: [])
+    with caplog.at_level(logging.ERROR, logger="advisor.pipeline"):
+        result = advisor.run(
+            [{"role": "user", "content": "Is the Millwright Cone One good for espresso?"}]
+        )
+    assert result.answer == _FALLBACK_ANSWER
+    assert "</answer>" not in result.answer
+    assert "<parameter" not in result.answer
+    assert "</parameter" not in result.answer
+    assert result.recommendations == []
+    assert result.malformed_outputs == 2
+    assert len(client.calls) == 3
+    correction = client.calls[2][-1]["content"]
+    assert "plain text" in correction
+    assert _LEAKED_ANSWER not in correction
+    assert "Rejected leaked tool markup in the answer attempt=2" in caplog.text
+    assert _LEAKED_ANSWER not in caplog.text
+
+
+def test_leaked_tool_markup_retry_keeps_a_clean_answer():
+    products = _products()
+    extracted = _filters(search_query="espresso grinder").model_dump()
+    leaked = {"answer": _LEAKED_ANSWER, "recommendations": []}
+    clean = {
+        "answer": "The Cone One grinds coffee. It does not brew espresso.",
+        "recommendations": [],
+    }
+    client = _PayloadClient([extracted, leaked, clean])
+    advisor = Advisor(products, client, search_fn=lambda *args, **kwargs: [])
+    result = advisor.run(
+        [{"role": "user", "content": "Is the Millwright Cone One good for espresso?"}]
+    )
+    assert result.answer == clean["answer"]
+    assert result.recommendations == []
+    assert result.malformed_outputs == 1
+    assert len(client.calls) == 3
 
 
 def test_blocked_term_matches_a_whole_word_only():

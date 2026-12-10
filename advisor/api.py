@@ -186,11 +186,12 @@ def create_app(
 def _log_success(result: AdvisorResult) -> None:
     logger.info(
         "chat model=%s input_tokens=%d output_tokens=%d latency_seconds=%.3f "
-        "filters=%s products=%s",
+        "malformed_outputs=%d filters=%s products=%s",
         result.model,
         result.input_tokens,
         result.output_tokens,
         result.latency_seconds,
+        result.malformed_outputs,
         json.dumps(result.filters, sort_keys=True, separators=(",", ":")),
         ",".join(result.retrieved_numbers),
     )

@@ -23,6 +23,7 @@ from advisor.llm import (
     RawCompletion,
     TokenUsage,
 )
+from advisor.schema import tool_description
 
 API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2023-06-01"
@@ -76,7 +77,7 @@ class AnthropicClient(LLMClient):
             "tools": [
                 {
                     "name": TOOL_NAME,
-                    "description": "Record the structured result for this step.",
+                    "description": tool_description(tool_schema),
                     "strict": True,
                     "input_schema": tool_schema,
                 }

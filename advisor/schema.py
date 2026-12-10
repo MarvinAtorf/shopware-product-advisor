@@ -55,13 +55,31 @@ def filter_tool_schema(categories: list[str], property_names: list[str]) -> dict
     }
 
 
+DEFAULT_TOOL_DESCRIPTION = "Record the structured result for this step."
+
+
+def tool_description(tool_schema: dict[str, Any]) -> str:
+    """Description on the tool call. The answer schema says the answer is plain text."""
+    description = tool_schema.get("description")
+    if isinstance(description, str) and description.strip():
+        return description.strip()
+    return DEFAULT_TOOL_DESCRIPTION
+
+
 def answer_tool_schema() -> dict[str, Any]:
-    """Schema for the shopper-facing answer."""
+    """Schema for the shopper-facing answer.
+
+    recommendations is listed before answer. A model that fills fields in
+    order then cannot write the recommendations field into the answer string.
+    """
     return {
         "type": "object",
         "additionalProperties": False,
+        "description": (
+            "The answer is plain text for the shopper, with no markup. "
+            "Put product numbers only in recommendations."
+        ),
         "properties": {
-            "answer": {"type": "string"},
             "recommendations": {
                 "type": "array",
                 "items": {
@@ -75,6 +93,10 @@ def answer_tool_schema() -> dict[str, Any]:
                     "required": ["product_number", "product_id", "reason"],
                 },
             },
+            "answer": {
+                "type": "string",
+                "description": "Plain text for the shopper, with no markup.",
+            },
         },
-        "required": ["answer", "recommendations"],
+        "required": ["recommendations", "answer"],
     }
