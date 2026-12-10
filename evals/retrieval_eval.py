@@ -105,7 +105,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--extract-filters",
         action="store_true",
-        help="Replace the hand-written filters with one LLM filter extraction per question.",
+        help=(
+            "Score advisor retrieval after one LLM filter extraction per question. "
+            "Hand-written filters are ignored."
+        ),
     )
     parser.add_argument("--model", help="Override ADVISOR_MODEL for filter extraction.")
     parser.add_argument(
@@ -126,20 +129,22 @@ def main(argv: list[str] | None = None) -> None:
     if args.extract_filters:
         advisor = _advisor(products, args.model)
         print(f"Filter extraction model: {advisor.client.model}")
-        print("Hand-written filters are ignored for this run. Name matching is not used.")
+        print(
+            "Hand-written filters are ignored for this run. "
+            "Ranking uses advisor retrieval: name match, then search."
+        )
     rankings: list[list[str]] = []
     relevant: list[set[str]] = []
     grouped: dict[str, list[int]] = defaultdict(list)
     notes: dict[str, str] = {}
     for index, question in enumerate(questions):
         if advisor is not None:
-            query, filters, note = _extracted_query(advisor, question)
+            numbers, note = _pipeline_ranking(advisor, question)
             notes[question.id] = note
             print(f"{question.id}: {note}")
-            hits = [] if query is None else search(query, TOP_K, filters)
         else:
             hits = search(question.question, TOP_K, question.filters or None)
-        numbers = [hit.product_number for hit in hits]
+            numbers = [hit.product_number for hit in hits]
         rankings.append(numbers)
         relevant.append(set(question.expected_any))
         grouped[question.type].append(index)
@@ -209,21 +214,22 @@ def _advisor(products: list[Product], model: str | None) -> Advisor:
     return Advisor(products, client_for_model(chosen, values))
 
 
-def _extracted_query(
-    advisor: Advisor,
-    question: Question,
-) -> tuple[str | None, dict[str, Any] | None, str]:
-    """Extract filters only. Ranking stays a direct search() call."""
+def _pipeline_ranking(advisor: Advisor, question: Question) -> tuple[list[str], str]:
+    """Rank with the same retrieve() the chat API uses. One extraction, no answer call."""
     try:
         result = advisor.extract([{"role": "user", "content": question.question}])
     except ModelError as exc:
-        return None, None, f"model error: {exc}"
+        return [], f"model error: {exc}"
     extracted = result.value
     if not isinstance(extracted, ExtractedFilters):
         raise SystemExit("Filter extraction returned the wrong type.")
     filters = advisor.filters_for_search(extracted) or None
-    note = f"search_query={extracted.search_query!r} filters={filters!r}"
-    return extracted.search_query, filters, note
+    numbers = [product.product_number for product in advisor.retrieve(extracted)]
+    note = (
+        f"product_name={extracted.product_name!r} "
+        f"search_query={extracted.search_query!r} filters={filters!r}"
+    )
+    return numbers, note
 
 
 if __name__ == "__main__":
