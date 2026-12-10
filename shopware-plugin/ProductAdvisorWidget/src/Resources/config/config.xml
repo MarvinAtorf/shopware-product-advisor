@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title>Product advisor</title>
+        <title lang="de-DE">Product advisor</title>
+
+        <input-field type="bool">
+            <name>enabled</name>
+            <label>Enabled</label>
+            <label lang="de-DE">Enabled</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="url">
+            <name>backendUrl</name>
+            <label>Backend URL</label>
+            <label lang="de-DE">Backend URL</label>
+            <defaultValue>http://localhost:8001</defaultValue>
+            <helpText>Base URL of the product advisor API. No path and no trailing slash.</helpText>
+            <helpText lang="de-DE">Base URL of the product advisor API. No path and no trailing slash.</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>widgetTitle</name>
+            <label>Widget title</label>
+            <label lang="de-DE">Widget title</label>
+            <defaultValue>Product advisor</defaultValue>
+        </input-field>
+    </card>
+</config>

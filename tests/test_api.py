@@ -4,10 +4,15 @@ import logging
 
 from fastapi.testclient import TestClient
 
-from advisor.api import build_advisor, create_app
+from advisor.api import (
+    anthropic_key_log_message,
+    build_advisor,
+    create_app,
+    resolve_anthropic_api_key,
+)
 from advisor.llm import ProviderError
 from advisor.pipeline import Advisor, ExtractedFilters, RecommendedProduct, StructuredAnswer
-from advisor.source import JsonSource
+from advisor.source import JsonSource, _cover_image_url
 from tests.fakes import FailingClient, ScriptedClient
 
 
@@ -63,6 +68,8 @@ def test_chat_request_and_response_contract(caplog):
     assert recommendation["stock"] == 14
     assert recommendation["url"] is None
     assert recommendation["reason"] == "Named machine"
+    assert recommendation["category"] == aroma.category
+    assert recommendation["image_url"] is None
     assert "model=mock-model" in caplog.text
     assert "input_tokens=22" in caplog.text
     assert "output_tokens=10" in caplog.text
@@ -159,3 +166,44 @@ def test_build_advisor_opens_the_index_without_forcing_a_rebuild(monkeypatch):
     )
     assert seen["count"] == 104
     assert advisor.client.model == "claude-haiku-5-5"
+
+
+def test_anthropic_key_source_prefers_the_environment(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "env-key-abcd")
+    source, key = resolve_anthropic_api_key({"ANTHROPIC_API_KEY": "file-key-wxyz"})
+    assert source == "environment"
+    assert key == "env-key-abcd"
+
+
+def test_anthropic_key_source_uses_the_file_when_the_environment_is_empty(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    source, key = resolve_anthropic_api_key({"ANTHROPIC_API_KEY": "file-key-wxyz"})
+    assert source == ".env"
+    assert key == "file-key-wxyz"
+
+
+def test_cover_image_url_prefers_the_smallest_thumbnail_at_least_112_px():
+    element = {
+        "cover": {
+            "media": {
+                "url": "https://shop.example/cover.jpg",
+                "thumbnails": [
+                    {"width": 400, "url": "https://shop.example/400.jpg"},
+                    {"width": 112, "url": "https://shop.example/112.jpg"},
+                    {"width": 80, "url": "https://shop.example/80.jpg"},
+                ],
+            }
+        }
+    }
+    assert _cover_image_url(element) == "https://shop.example/112.jpg"
+    assert _cover_image_url({"cover": None}) is None
+    assert _cover_image_url({"cover": {"media": {"url": "https://shop.example/cover.jpg"}}}) == (
+        "https://shop.example/cover.jpg"
+    )
+
+
+def test_anthropic_key_log_keeps_only_the_last_four_characters():
+    message = anthropic_key_log_message(".env", "sk-ant-secret-value-ab12")
+    assert message == "anthropic_api_key source=.env suffix=ab12"
+    assert "secret" not in message
+    assert anthropic_key_log_message("missing", "") == "anthropic_api_key source=missing"

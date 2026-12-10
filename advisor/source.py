@@ -9,6 +9,7 @@ from abc import ABC, abstractmethod
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import httpx
 
@@ -20,6 +21,8 @@ ID_NAMESPACE = uuid.UUID("f0c0ffee-6b7a-4c1e-9d11-0a1b2c3d4e5f")
 SEED_PATH = REPO_ROOT / "data" / "seed_products.json"
 ENV_PATH = REPO_ROOT / ".env"
 STORE_PAGE_SIZE = 100
+# The widget tile is 56px. A 112px thumbnail stays sharp at that size.
+COVER_THUMBNAIL_MIN_WIDTH = 112
 SHOPWARE_ENV_KEYS = (
     "SHOPWARE_URL",
     "SHOPWARE_SALES_CHANNEL_ACCESS_KEY",
@@ -201,6 +204,7 @@ class ShopwareSource(ProductSource):
                         "categories": {},
                         "properties": {"associations": {"group": {}}},
                         "seoUrls": {},
+                        "cover": {"associations": {"media": {"associations": {"thumbnails": {}}}}},
                     },
                 },
             )
@@ -289,6 +293,7 @@ class ShopwareSource(ProductSource):
             properties=_properties(element, number),
             description=strip_html(_text(element, "description") or ""),
             url=_product_url(self.base_url, element),
+            image_url=_cover_image_url(element),
         )
 
 
@@ -358,6 +363,47 @@ def _properties(element: dict[str, Any], number: str) -> dict[str, str]:
             values.append(value)
     # One scalar per group. Seed products have a single option; demo variants can have several.
     return {name: ", ".join(sorted(values)) for name, values in grouped.items()}
+
+
+def _cover_image_url(element: dict[str, Any]) -> str | None:
+    """Store API cover thumbnail, or the media URL when no thumbnail is wide enough."""
+    cover = element.get("cover")
+    media = cover.get("media") if isinstance(cover, dict) else None
+    if not isinstance(media, dict):
+        return None
+    sized: list[tuple[int, str]] = []
+    thumbnails = media.get("thumbnails")
+    if isinstance(thumbnails, list):
+        for thumbnail in thumbnails:
+            if not isinstance(thumbnail, dict):
+                continue
+            url = _http_url(thumbnail.get("url"))
+            width = _pixel_width(thumbnail.get("width"))
+            if url and width is not None:
+                sized.append((width, url))
+    wide = sorted(item for item in sized if item[0] >= COVER_THUMBNAIL_MIN_WIDTH)
+    if wide:
+        return wide[0][1]
+    if sized:
+        return max(sized)[1]
+    return _http_url(media.get("url"))
+
+
+def _http_url(value: object) -> str | None:
+    if not isinstance(value, str) or not value:
+        return None
+    parsed = urlparse(value)
+    if parsed.scheme in {"http", "https"} and parsed.netloc:
+        return value
+    return None
+
+
+def _pixel_width(value: object) -> int | None:
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return None
+    if isinstance(value, float) and not value.is_integer():
+        return None
+    return int(value)
 
 
 def _product_url(base_url: str, element: dict[str, Any]) -> str | None:

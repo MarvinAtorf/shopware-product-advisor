@@ -180,6 +180,10 @@ evals/pareto.py and the report structure.
   change, then wait for my OK.
 - No new dependencies without listing them in the plan first.
 - Secrets only via .env; never commit them.
+- Do not start uvicorn, and do not run a script that calls Anthropic or
+  Melious. Those requests are blocked from the sandboxed terminal. Print
+  the exact command and I will run it. The advisor API for checks and
+  screenshots is the one I already run on port 8001.
 - All code comments and docstrings in English.
 - Every milestone has its own branch, named m<n>-<short-name>
   (e.g. m0-setup, m1-demo-data), created from main before any work starts.

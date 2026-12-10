@@ -110,6 +110,8 @@ class ShownProduct(BaseModel):
     stock: int
     url: str | None = None
     reason: str
+    category: str
+    image_url: str | None = None
 
 
 @dataclass(frozen=True)
@@ -300,6 +302,8 @@ class Advisor:
                     stock=product.stock,
                     url=product.url,
                     reason=recommendation.reason.strip(),
+                    category=product.category,
+                    image_url=product.image_url,
                 )
             )
         return accepted
@@ -395,7 +399,11 @@ def format_property_catalog(values: dict[str, list[str]]) -> str:
 
 
 def format_products(products: list[Product]) -> str:
-    """Text block the answer prompt fills into $products."""
+    """Text block the answer prompt fills into $products.
+
+    Price and stock use shop wording so the model does not quote a net
+    price or a unit count.
+    """
     if not products:
         return "(no products retrieved)"
     blocks: list[str] = []
@@ -403,14 +411,15 @@ def format_products(products: list[Product]) -> str:
         properties = ", ".join(
             f"{name}: {product.properties[name]}" for name in sorted(product.properties)
         )
+        availability = "in stock" if product.stock > 0 else "out of stock"
         blocks.append(
             "\n".join(
                 [
                     f"product_number: {product.product_number}",
                     f"product_id: {product.id}",
                     f"name: {product.name}",
-                    f"price_gross: {product.price_gross:.2f} EUR",
-                    f"stock: {product.stock}",
+                    f"price: €{product.price_gross:.2f}",
+                    f"stock: {availability}",
                     f"category: {product.category}",
                     f"manufacturer: {product.manufacturer}",
                     f"properties: {properties}",
