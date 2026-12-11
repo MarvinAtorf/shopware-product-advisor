@@ -208,6 +208,44 @@ def test_invented_product_numbers_are_dropped(caplog):
     assert "KB-1002" in caplog.text
 
 
+def test_real_shop_id_outside_the_retrieved_set_never_reaches_a_card():
+    products = _products()
+    aroma = next(product for product in products if product.product_number == "KB-1001")
+    other = next(product for product in products if product.product_number == "KB-1002")
+    extracted = _filters(search_query="beginner fully automatic machine")
+    answer = StructuredAnswer(
+        answer="The Aroma 200 fits a first kitchen.",
+        recommendations=[
+            RecommendedProduct(
+                product_number="KB-1001",
+                product_id=other.id,
+                reason="Retrieved number, unrelated real id",
+            ),
+            RecommendedProduct(
+                product_number="KB-1002",
+                product_id=other.id,
+                reason="Real id, not retrieved",
+            ),
+        ],
+    )
+
+    def fake_search(query, k, filters=None):
+        return [
+            SearchHit(
+                product_id=aroma.id,
+                product_number="KB-1001",
+                distance=0.1,
+                metadata={},
+            )
+        ]
+
+    advisor = Advisor(products, ScriptedClient([extracted, answer]), search_fn=fake_search)
+    result = advisor.run([{"role": "user", "content": "A beginner machine"}])
+    assert [item.product_id for item in result.recommendations] == [aroma.id]
+    assert other.id not in {item.product_id for item in result.recommendations}
+    assert result.not_retrieved_numbers == ("KB-1002",)
+
+
 def test_out_of_stock_name_match_also_searches_for_an_alternative():
     products = _products()
     seen: dict = {}

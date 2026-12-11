@@ -1,8 +1,12 @@
+import { canAddToCart, cartLineFields } from './cart-line';
+
 const { PluginBaseClass } = window;
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const STORAGE_KEY = 'product-advisor-widget.history';
 const HISTORY_LIMIT = 10;
+const CART_ENABLE_DELAY_MS = 8000;
+const cartEnableTimers = new WeakMap();
 const GREETING = "Hi! Tell me what you're looking for, and I'll suggest products from this shop.";
 const SUBTITLE = 'Ask about machines, beans and care';
 const ERROR_TEXT = "Couldn't reach the advisor. Check that it is running and try again.";
@@ -27,6 +31,7 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
     init() {
         this.backendUrl = (this.el.dataset.backendUrl || '').replace(/\/$/, '');
         this.widgetTitle = this.el.dataset.widgetTitle || 'Product advisor';
+        this.cartAddUrl = this.el.dataset.cartAddUrl || '';
         this.loading = false;
         this.failed = false;
         this.history = this._loadHistory();
@@ -110,7 +115,12 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
 
         this.form.append(this.input, this.sendButton);
         this.panel.append(header, this.messages, this.form);
-        this.el.append(this.toggle, this.panel);
+
+        this.cartStatus = document.createElement('div');
+        this.cartStatus.className = 'visually-hidden';
+        this.cartStatus.setAttribute('aria-live', 'polite');
+        this.cartStatus.setAttribute('aria-atomic', 'true');
+        this.el.append(this.toggle, this.panel, this.cartStatus);
 
         this.toggle.addEventListener('click', () => {
             this._setOpen(!this.el.classList.contains('is-open'));
@@ -271,6 +281,7 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
                 reason: typeof item.reason === 'string' ? item.reason : '',
                 category: typeof item.category === 'string' ? item.category : '',
                 image_url: typeof item.image_url === 'string' ? item.image_url : '',
+                product_id: typeof item.product_id === 'string' ? item.product_id : '',
             })),
         };
     }
@@ -448,36 +459,39 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
 
     _createCard(recommendation) {
         const href = this._httpUrl(recommendation.url);
-        const card = document.createElement(href ? 'a' : 'div');
+        const card = document.createElement('div');
         card.className = 'product-advisor-widget__card';
+
+        const link = document.createElement(href ? 'a' : 'div');
+        link.className = 'product-advisor-widget__card-link';
 
         const priceText = this._formatPrice(recommendation.price);
         const inStock = Number(recommendation.stock) > 0;
         const stockLabel = inStock ? 'In stock' : 'Out of stock';
         if (href) {
-            card.href = href;
+            link.href = href;
             const label = [recommendation.name, priceText, stockLabel].filter((part) => part !== '');
-            card.setAttribute('aria-label', label.join(', '));
+            link.setAttribute('aria-label', label.join(', '));
         }
 
-        card.append(this._createTile(recommendation));
+        link.append(this._createTile(recommendation));
 
         const name = document.createElement('span');
         name.className = 'product-advisor-widget__card-name';
         name.textContent = recommendation.name;
-        card.append(name);
+        link.append(name);
 
         if (href) {
             const chevron = this._strokeIcon('M9 6l6 6-6 6');
             chevron.classList.add('product-advisor-widget__card-chevron');
-            card.append(chevron);
+            link.append(chevron);
         }
 
         if (typeof recommendation.reason === 'string' && recommendation.reason !== '') {
             const reason = document.createElement('span');
             reason.className = 'product-advisor-widget__card-reason';
             reason.textContent = recommendation.reason;
-            card.append(reason);
+            link.append(reason);
         }
 
         const price = document.createElement('span');
@@ -495,8 +509,104 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
         stockText.textContent = stockLabel;
         stock.append(dot, stockText);
 
-        card.append(price, stock);
+        link.append(price, stock);
+        card.append(link);
+        if (this.cartAddUrl && canAddToCart(recommendation)) {
+            card.append(this._createCartForm(recommendation));
+        }
         return card;
+    }
+
+    _createCartForm(recommendation) {
+        const productId = recommendation.product_id.trim();
+        const form = document.createElement('form');
+        form.method = 'post';
+        form.action = this.cartAddUrl;
+        form.className = 'product-advisor-widget__cart-form';
+        form.setAttribute('data-add-to-cart', 'true');
+
+        cartLineFields(productId).forEach(([fieldName, value]) => {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = fieldName;
+            input.value = value;
+            form.append(input);
+        });
+
+        const button = document.createElement('button');
+        button.type = 'submit';
+        button.className = 'product-advisor-widget__add';
+        button.textContent = 'Add to cart';
+        button.setAttribute('aria-label', `Add ${recommendation.name} to the cart`);
+        button.disabled = true;
+        form.append(button);
+
+        let pending = false;
+        const enable = () => {
+            window.clearTimeout(cartEnableTimers.get(form));
+            cartEnableTimers.delete(form);
+            button.disabled = false;
+        };
+        form.addEventListener('submit', () => {
+            // The offcanvas cart sits under this panel. Close it first; keep the history.
+            this._setOpen(false);
+            button.disabled = true;
+            pending = true;
+            window.clearTimeout(cartEnableTimers.get(form));
+            cartEnableTimers.set(form, window.setTimeout(() => {
+                if (!pending) {
+                    return;
+                }
+                pending = false;
+                enable();
+            }, CART_ENABLE_DELAY_MS));
+        }, true);
+
+        this._initCartForm(form, button, recommendation.name, () => pending, () => {
+            pending = false;
+        }, enable);
+        return form;
+    }
+
+    async _initCartForm(form, button, productName, isPending, clearPending, enable) {
+        const manager = window.PluginManager;
+        if (!manager || typeof manager.initializePlugin !== 'function') {
+            return;
+        }
+        try {
+            await manager.initializePlugin('AddToCart', form);
+        } catch (error) {
+            console.warn('Product advisor could not prepare add to cart.', error);
+            return;
+        }
+        const instances = typeof manager.getPluginInstancesFromElement === 'function'
+            ? manager.getPluginInstancesFromElement(form)
+            : null;
+        const plugin = instances ? instances.get('AddToCart') : null;
+        if (!plugin || !plugin.$emitter || typeof plugin.$emitter.subscribe !== 'function') {
+            return;
+        }
+        const finish = () => {
+            if (!isPending()) {
+                return;
+            }
+            clearPending();
+            enable();
+            this._announceAdded(productName);
+        };
+        plugin.$emitter.subscribe('openOffCanvasCart.ProductAdvisorWidget', finish);
+        plugin.$emitter.subscribe('addToCartWithoutOffcanvas.ProductAdvisorWidget', finish);
+        button.disabled = false;
+    }
+
+    _announceAdded(name) {
+        if (!this.cartStatus) {
+            return;
+        }
+        this.cartStatus.textContent = '';
+        window.requestAnimationFrame(() => {
+            this.cartStatus.textContent = `Added ${name} to the cart`;
+        });
     }
 
     _createTile(recommendation) {
