@@ -268,10 +268,10 @@ $advisor-panel-bottom: calc(#{$advisor-launcher-bottom} + #{$advisor-launcher-si
 }
 
 .product-advisor-widget__card {
+    // The cart form gets its own row so name, price and stock keep the full width.
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: calc(#{$spacer} * .75);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(#{$spacer} / 2);
     padding: calc(#{$spacer} * .75);
 
     & + & {
@@ -403,48 +403,14 @@ $advisor-panel-bottom: calc(#{$advisor-launcher-bottom} + #{$advisor-launcher-si
 
 .product-advisor-widget__cart-form {
     display: flex;
-    align-items: center;
+    justify-content: flex-end;
     margin: 0;
 }
 
 .product-advisor-widget__add {
+    // Colours, border and states come from Shopware's btn-primary btn-buy.
     min-width: 44px;
     min-height: 44px;
-    padding: calc(#{$spacer} / 2) calc(#{$spacer} * .75);
-    font-size: $font-size-sm;
-    line-height: 1.2;
-    color: $sw-text-color;
-    background-color: transparent;
-    border: 1px solid $sw-color-brand-primary;
-    border-radius: $border-radius;
-
-    &:hover,
-    &:focus-visible {
-        color: color-contrast($sw-color-brand-primary);
-        background-color: $sw-color-brand-primary;
-        border-color: $sw-color-brand-primary;
-    }
-
-    &:focus-visible {
-        outline: 0;
-        box-shadow: $focus-ring-box-shadow-inset;
-    }
-
-    &:disabled,
-    &:disabled:hover,
-    &:disabled:focus-visible {
-        color: $sw-text-color;
-        background-color: transparent;
-        box-shadow: none;
-        opacity: .65;
-    }
-}
-
-@container (max-width: 16rem) {
-    .product-advisor-widget__card {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: calc(#{$spacer} / 2);
-    }
 }
 
 .product-advisor-widget__dots {

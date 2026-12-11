@@ -535,7 +535,7 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
 
         const button = document.createElement('button');
         button.type = 'submit';
-        button.className = 'product-advisor-widget__add';
+        button.className = 'btn btn-primary btn-buy btn-sm product-advisor-widget__add';
         button.textContent = 'Add to cart';
         button.setAttribute('aria-label', `Add ${recommendation.name} to the cart`);
         button.disabled = true;
