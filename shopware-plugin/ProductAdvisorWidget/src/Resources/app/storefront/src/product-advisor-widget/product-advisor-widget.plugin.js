@@ -1,4 +1,5 @@
 import { canAddToCart, cartLineFields } from './cart-line';
+import { isOffcanvasOpen } from './offcanvas';
 
 const { PluginBaseClass } = window;
 
@@ -37,6 +38,33 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
         this.history = this._loadHistory();
         this._build();
         this._render();
+        this._watchOffcanvas();
+    }
+
+    _watchOffcanvas() {
+        // The launcher sits in the same corner as the offcanvas cart totals.
+        // Hide the widget while any offcanvas is open; Bootstrap events bubble to document.
+        // Shopware removes a closing offcanvas before Bootstrap fires hidden.bs.offcanvas,
+        // so that event never reaches document. Recheck right after hide, once .hiding is set.
+        const recheck = () => {
+            window.setTimeout(() => {
+                this._setOffcanvasOpen(isOffcanvasOpen(document));
+            }, 0);
+        };
+        document.addEventListener('show.bs.offcanvas', () => {
+            this._setOffcanvasOpen(true);
+        });
+        document.addEventListener('hide.bs.offcanvas', recheck);
+        document.addEventListener('hidden.bs.offcanvas', recheck);
+        this._setOffcanvasOpen(isOffcanvasOpen(document));
+    }
+
+    _setOffcanvasOpen(open) {
+        this.el.classList.toggle('is-offcanvas-open', open);
+        if (open && this.el.classList.contains('is-open')) {
+            // The offcanvas takes focus. Keep the history, close the panel quietly.
+            this._setOpen(false, { restoreFocus: false });
+        }
     }
 
     _build() {
@@ -151,7 +179,7 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
         });
     }
 
-    _setOpen(open) {
+    _setOpen(open, { restoreFocus = true } = {}) {
         this.el.classList.toggle('is-open', open);
         this.panel.hidden = !open;
         this.toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -164,7 +192,9 @@ export default class ProductAdvisorWidgetPlugin extends PluginBaseClass {
             window.requestAnimationFrame(() => this._revealLatestAnswer());
             return;
         }
-        this.toggle.focus();
+        if (restoreFocus) {
+            this.toggle.focus();
+        }
     }
 
     _setLoading(loading) {
