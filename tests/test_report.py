@@ -70,6 +70,8 @@ def test_primary_counts_an_empty_error_as_a_small_talk_failure() -> None:
     assert secondary["scored_turns"] == 1
     assert primary["latency_p50"] == 0.75
     assert secondary["latency_p50"] == 1.5
+    assert primary["cost_per_completed"] == 0.001
+    assert secondary["cost_per_completed"] == 0.001
 
 
 def test_primary_parse_keeps_model_errors_in_the_denominator() -> None:
@@ -144,9 +146,9 @@ def test_code_composite_is_the_mean_of_the_targeted_rates() -> None:
 
 
 def test_pareto_keeps_a_cheaper_lower_composite() -> None:
-    haiku = ParetoPoint("haiku", "Haiku", 0.9, 0.002)
-    gemma = ParetoPoint("gemma", "Gemma", 0.4, 0.001)
-    dominated = ParetoPoint("mistral", "Mistral", 0.2, 0.003)
+    haiku = ParetoPoint("haiku", "Haiku", 0.9, cost_per_completed=0.002)
+    gemma = ParetoPoint("gemma", "Gemma", 0.4, cost_per_completed=0.001)
+    dominated = ParetoPoint("mistral", "Mistral", 0.2, cost_per_completed=0.003)
     assert [point.arm for point in pareto_front([haiku, gemma, dominated])] == ["gemma", "haiku"]
 
 
@@ -170,6 +172,12 @@ def test_comparison_report_leads_with_primary_rates() -> None:
     assert "target >= 0.95 met in 2 of 3 runs (0.951 / 0.958 / 0.915)" in text
     assert "the difference is not significant (p = 0.50)" in text
     assert "run-to-run noise" in text
+    assert "all stored rows" not in text
+    headline_block = text[headline:secondary]
+    assert "Cost per usable reply" in headline_block
+    assert "Mistral's $0.0218 is high because 70 billed replies were rejected." in text
+    assert "Latency p50" not in headline_block
+    assert "Latency p50" in text[secondary:]
     assert text.index("The default model for this prototype is Haiku") < headline
     assert [point.arm for point in points][0] == "haiku"
     gemma_line = next(line for line in text.splitlines() if line.startswith("| Parse |"))
