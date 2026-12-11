@@ -1,0 +1,84 @@
+# Product image generation (tools/product_images). Tune the look here.
+#
+# The prompt for a product is prompt_template with these fields filled in:
+#   {subject}  category subject below, or a product override
+#   {item}     product name without the manufacturer, e.g. "Tamper 58". Not used
+#              by default: FLUX tends to print the name on the product.
+#   {details}  visual properties, e.g. ", black housing, with a steam wand"
+#   {short}    short description from the seed text, e.g. "a capsule machine"
+#              (the "is a ..." part of the first sentence; not used by default
+#              because the category subject already says the same)
+#   {style}    the shared style below, the same for every product
+# Brand names are left out on purpose: the model would print them as text.
+
+prompt_template: "{subject}{details}. {style}"
+
+style: >-
+  Clean studio product photo for an online shop catalog. One single product,
+  centered, fully visible, three-quarter front view, plain light-grey seamless
+  background, soft diffused studio light, gentle shadow under the product,
+  sharp focus, realistic materials. No text, no letters, no labels, no logos,
+  no brand marks, no people, no hands.
+
+categories:
+  Fully automatic machines: a modern fully automatic bean-to-cup espresso machine with a bean hopper on top, a coffee spout above a drip tray and no carafe
+  Espresso machines: a home espresso machine with a portafilter and group head
+  Capsule machines: a compact single-serve capsule coffee machine
+  Filter coffee machines: a drip filter coffee machine with a glass carafe
+  Grinders: an electric coffee grinder with a bean hopper on top
+  Milk frothers: an electric milk frother
+  Accessories & care: a coffee accessory
+  Coffee beans: a plain blank matte stand-up coffee pouch without any label or print, a few roasted coffee beans in front of it
+
+# Optional per-product subject, replacing the category subject. Useful where the
+# category is too broad for the model to guess the item.
+product_overrides:
+  KB-1083: a descaling kit for coffee machines, a plain bottle and a small box
+  KB-1084: a small tube of cleaning tablets for coffee machines with a few white tablets in front
+  KB-1085: a plain bottle of milk system cleaner for coffee machines
+  KB-1086: two cylindrical water filter cartridges for coffee machine water tanks
+  KB-1087: a 58 mm stainless-steel espresso tamper with a wooden handle
+  KB-1088: a 400 ml stainless-steel milk frothing pitcher
+  KB-1089: an espresso knock box for used coffee pucks
+  KB-1090: a set of white ceramic espresso and cappuccino cups with saucers
+  KB-1091: a large plain bottle of descaler for office coffee machines
+  KB-1092: a small brush for cleaning an espresso machine group head
+  KB-1093: a flat digital coffee scale with a built-in timer, display blank
+  KB-1094: a pack of replacement lids for milk carafes
+
+# Which seed properties appear in {details}, and how. A value mapped to null is
+# left out. A value that is not listed uses "default" with {value} filled in.
+properties:
+  Housing colour:
+    default: "{value} housing"
+  Grinder type:
+    none: null
+    default: "with a {value} grinder"
+  Milk system:
+    none: null
+    manual steam wand: with a steam wand
+    automatic milk frother: with an integrated automatic milk frother
+    milk carafe: with a milk carafe
+    default: "with a {value}"
+  Controls:
+    app: null
+    buttons: with push buttons
+    rotary dial: with a rotary dial
+    touch display: with a blank touch display
+    default: null
+
+model:
+  # mflux model name (ModelConfig alias) for the architecture.
+  name: flux2-klein-4b
+  # Pre-quantized weights. A Hugging Face repo id or a local folder. Set to null
+  # to load model.name's original weights and quantize them while loading.
+  path: mlx-community/flux2-klein-4b-4bit
+  quantize: 4
+
+defaults:
+  steps: 4
+  width: 768
+  height: 768
+  max_size: 1024
+  # FLUX needs sides divisible by 16. The UI offers multiples of 64.
+  size_step: 64

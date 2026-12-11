@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .chroma/
 *.egg-info/
+
+# Generated product images (tools/product_images). The manifest is committed.
+data/product-images/

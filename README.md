@@ -100,6 +100,50 @@ Small-talk intent on the existing extract call. Each question is a majority of i
 
 Small talk has n = 5. The exact test cannot reach p < 0.05, although all four flips go one way.
 
+## Product images
+
+`tools/product_images` generates the product photos locally with [mflux](https://github.com/filipstrand/mflux) (FLUX.2 Klein 4B, 4-bit) on Apple Silicon and uploads approved images to Shopware as product covers. It runs on the Mac, outside Docker, because mflux needs Metal. Products come from `data/seed_products.json`, so generation works while the shop is off. Only the upload talks to the shop.
+
+```bash
+uv sync --group images
+```
+
+The first generation downloads `mlx-community/flux2-klein-4b-4bit` (4.6 GB) into the Hugging Face cache. Model, weights path and quantization are set in `config/product_images.yaml`, together with the shared style template, the subject per category and the properties that go into each prompt. A plain `uv sync` removes the `images` group again, so pass `--group images` when you sync.
+
+**Free memory first.** 16 GB is tight. The script lists the apps it would quit (Docker Desktop, Cursor, browsers, chat apps and other heavy apps), asks once, quits them gracefully, force-kills an app that is still running after 15 s, and shows RAM and swap before and after. It never quits the terminal app it runs in. Quitting Docker Desktop stops the shop.
+
+```bash
+tools/product_images/free_memory.sh           # RAM and swap now
+tools/product_images/free_memory.sh --list    # what --quit would close
+tools/product_images/free_memory.sh --quit
+```
+
+**UI.** One model stays loaded for the whole session and loads on the first Generate. Filter by category and by image state, edit the prompt, seed (🎲 for a random one), steps and size (default 768×768, max 1024), and click Generate. The last four images appear side by side, and Approve writes the choice to the manifest. The Batch tab generates one image for every product without one, with progress and a Stop button.
+
+```bash
+uv run --group images streamlit run tools/product_images/app.py
+```
+
+**Batch from the command line.**
+
+```bash
+uv run --group images python -m tools.product_images.generate --missing
+uv run --group images python -m tools.product_images.generate --products KB-1001,KB-1063 --approve
+uv run --group images python -m tools.product_images.generate --from-manifest   # reproduce, compare sha256
+```
+
+Images go to `data/product-images/<product_number>/` (gitignored), each with a JSON sidecar of its settings. `data/product_images_manifest.json` is committed. Per product it stores the approved file, its sha256, prompt, seed, steps, size, model, weights and mflux version, which is enough to render the same image again. A lock file stops the UI and the CLI from loading a model at the same time.
+
+**Upload** is its own step and needs the shop running. It creates the media in the product media folder, uploads the PNG and sets it as cover. A product whose cover already is the manifest image is skipped. When a newer image replaces an earlier one from this tool, the old image is removed from the product. Its file stays in the media library.
+
+```bash
+uv run python -m tools.product_images.upload --dry-run
+uv run python -m tools.product_images.upload
+uv run python -m tools.product_images.upload --verify   # covers match the manifest and load
+```
+
+**Time per image.** On a MacBook Air M4 with 16 GB, Docker Desktop quit, 768×768 and 4 steps, one image takes about 37–40 s. The model loads in 2–4 s once the weights are cached. With the model loaded, 6–8 GB of RAM stayed free. Swap grew by about 0.9 GB on the first run and not on the second. 104 products take a bit over an hour.
+
 ## Tests and evals
 
 ```bash
@@ -145,7 +189,6 @@ The judge was skipped, so there is no Sonnet pass rate. Experiment A was tuned a
 
 ## Next steps
 
-- Product images generated with a local FLUX model.
 - Experiment B, recommend first: when retrieval already matches, recommend one to three products and ask at most one follow-up.
 - Experiment C, soft property filters: category and price stay hard; a property value may match a longer value that adds leading words, as with "small offices" and "offices".
 - q14: the answer named KB-1002 and the turn returned no product card.

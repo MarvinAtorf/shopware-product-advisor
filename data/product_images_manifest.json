@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "products": {
+    "KB-1001": {
+      "file": "20261211-162109-556848-s1604773112.png",
+      "sha256": "cf26387ec232cd44f400bd1a96f828782f8a1097980dceea5da825924206b166",
+      "prompt": "a modern fully automatic bean-to-cup espresso machine with a bean hopper on top, a coffee spout above a drip tray and no carafe, black housing, with a conical burr grinder, with a steam wand, with push buttons. Clean studio product photo for an online shop catalog. One single product, centered, fully visible, three-quarter front view, plain light-grey seamless background, soft diffused studio light, gentle shadow under the product, sharp focus, realistic materials. No text, no letters, no labels, no logos, no brand marks, no people, no hands.",
+      "seed": 1604773112,
+      "steps": 4,
+      "width": 768,
+      "height": 768,
+      "model": "flux2-klein-4b",
+      "model_path": "mlx-community/flux2-klein-4b-4bit",
+      "quantize": 4,
+      "mflux_version": "0.24.0"
+    },
+    "KB-1065": {
+      "file": "20261211-162146-741604-s1535242410.png",
+      "sha256": "af71dfb0e4e9c0a2451f982e625518a105e72a489e0657051bb1607ac62bbd30",
+      "prompt": "an electric coffee grinder with a bean hopper on top, black housing, with a flat burr grinder, with a rotary dial. Clean studio product photo for an online shop catalog. One single product, centered, fully visible, three-quarter front view, plain light-grey seamless background, soft diffused studio light, gentle shadow under the product, sharp focus, realistic materials. No text, no letters, no labels, no logos, no brand marks, no people, no hands.",
+      "seed": 1535242410,
+      "steps": 4,
+      "width": 768,
+      "height": 768,
+      "model": "flux2-klein-4b",
+      "model_path": "mlx-community/flux2-klein-4b-4bit",
+      "quantize": 4,
+      "mflux_version": "0.24.0"
+    },
+    "KB-1100": {
+      "file": "20261211-162223-986122-s501444218.png",
+      "sha256": "820c8b18566b4ec7510754679bf7bb34b7726e4745b012c38973f68fe7fda2e0",
+      "prompt": "a plain blank matte stand-up coffee pouch without any label or print, a few roasted coffee beans in front of it. Clean studio product photo for an online shop catalog. One single product, centered, fully visible, three-quarter front view, plain light-grey seamless background, soft diffused studio light, gentle shadow under the product, sharp focus, realistic materials. No text, no letters, no labels, no logos, no brand marks, no people, no hands.",
+      "seed": 501444218,
+      "steps": 4,
+      "width": 768,
+      "height": 768,
+      "model": "flux2-klein-4b",
+      "model_path": "mlx-community/flux2-klein-4b-4bit",
+      "quantize": 4,
+      "mflux_version": "0.24.0"
+    }
+  }
+}
