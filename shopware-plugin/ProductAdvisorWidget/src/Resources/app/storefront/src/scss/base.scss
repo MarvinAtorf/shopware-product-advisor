@@ -17,6 +17,11 @@ $advisor-launcher-size: 56px;
 $advisor-launcher-bottom: calc(#{$spacer-lg} + #{$btn-line-height} + #{($btn-padding-y * 2)} + 2px + #{$spacer});
 $advisor-panel-bottom: calc(#{$advisor-launcher-bottom} + #{$advisor-launcher-size} + #{$spacer});
 
+// An open offcanvas (cart, menu, filters) owns the corner. The plugin sets this class.
+.product-advisor-widget.is-offcanvas-open {
+    display: none;
+}
+
 .product-advisor-widget__toggle {
     position: fixed;
     right: $spacer-lg;
