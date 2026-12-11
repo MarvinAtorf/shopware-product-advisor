@@ -1,0 +1,14 @@
+services:
+  shopware:
+    image: dockware/shopware:6.7.16.2
+    container_name: shopware-product-advisor
+    ports:
+      - "8080:80"
+    environment:
+      APP_URL: http://localhost:8080
+      SHOP_DOMAIN: localhost:8080
+    volumes:
+      - shopware-mysql:/var/lib/mysql
+
+volumes:
+  shopware-mysql:

@@ -1,51 +1,156 @@
 # shopware-product-advisor
 
-## Index
+The shop assistant answers questions about this coffee catalog in a storefront chat widget. A first model call extracts filters from the conversation, Chroma retrieves matching products, and a second call writes a short reply with up to three product cards. The cards use only products from that retrieval.
 
-Product search uses Chroma's default local embedding function: the ONNX model
-`all-MiniLM-L6-v2`. It runs on this machine and does not call an API. This
-embedding model stays fixed for later experiments.
+This is a 3-day prototype. Haiku is the default: it is the only arm that completed every turn, at about $0.0008 per usable reply. Experiment A raised small talk from 0.13 to 1.00 (1 of 5 questions to 5 of 5), and no metric dropped. Actual time for M0–M5 was about 8.7 h, against 15.5 h planned.
 
-## Storefront widget
+![Demo of the product advisor](docs/demo.gif)
 
-The chat widget is the Shopware plugin in `shopware-plugin/ProductAdvisorWidget`.
-`custom/plugins` in the Dockware container is not a volume, so copy the plugin
-in after the container starts, and again if the container is recreated.
+## How it works
 
-The advisor API listens on port 8001. Port 8000 is already used by the
-datasheet app. In the local `.env` (not committed), set `ADVISOR_SOURCE=shopware`
-and `STOREFRONT_ORIGIN=http://localhost:8080`. `.env.example` stays on
-`ADVISOR_SOURCE=json`. Open the shop as `http://localhost:8080`, so the browser
-origin matches CORS.
+```mermaid
+flowchart LR
+  widget[Storefront widget] --> api[FastAPI]
+  api --> extract[Extract call]
+  extract --> chroma[Chroma retrieval]
+  chroma --> answer[Answer call]
+  answer --> cards[Product cards]
+```
+
+A refusal or a small-talk turn stops after the extract call and does not retrieve products.
+
+## Quickstart
+
+You need Docker, [uv](https://docs.astral.sh/uv/), and an Anthropic API key. The shop is Dockware `dockware/shopware:6.7.16.2` from `docker-compose.yml` in this repo, on http://localhost:8080.
 
 ```bash
-docker exec shopware-datasheet-agent-shopware-1 rm -rf /var/www/html/custom/plugins/ProductAdvisorWidget
-docker cp shopware-plugin/ProductAdvisorWidget shopware-datasheet-agent-shopware-1:/var/www/html/custom/plugins/
-docker exec -u root shopware-datasheet-agent-shopware-1 chown -R www-data:www-data /var/www/html/custom/plugins/ProductAdvisorWidget
-docker exec shopware-datasheet-agent-shopware-1 bin/console plugin:refresh
-docker exec shopware-datasheet-agent-shopware-1 bin/console plugin:install --activate ProductAdvisorWidget
-docker exec shopware-datasheet-agent-shopware-1 bin/build-storefront.sh
-docker exec shopware-datasheet-agent-shopware-1 bin/console theme:compile
-docker exec shopware-datasheet-agent-shopware-1 bin/console cache:clear
+CONTAINER=shopware-product-advisor
+docker compose up -d
+uv sync
+cp .env.example .env
+```
+
+Wait until http://localhost:8080 answers. In `.env`, set `SHOPWARE_ACCESS_KEY_ID`, `SHOPWARE_SECRET_ACCESS_KEY`, and `SHOPWARE_SALES_CHANNEL_ACCESS_KEY`. Create the Admin API integration once under Settings → System → Integrations, and copy the Storefront sales-channel access key from the Administration. Set `ANTHROPIC_API_KEY`, `ADVISOR_SOURCE=shopware`, and `STOREFRONT_ORIGIN=http://localhost:8080`. `.env.example` stays on `ADVISOR_SOURCE=json`. The advisor listens on port 8001. Open the shop as http://localhost:8080 so the browser origin matches CORS.
+
+```bash
+uv run python scripts/seed_products.py
+uv run python scripts/build_index.py --source shopware
 uv run uvicorn advisor.api:app --host 127.0.0.1 --port 8001
 ```
 
-The widget is on storefront pages, including the product page and the register
-page. It is left out of the cart, confirm, and finish pages. A guest who opens
-confirm or finish is redirected to the cart, which also has no widget.
+`custom/plugins` in the Dockware container is not a volume. Copy the plugin in after the container starts, and again if the container is recreated.
 
-Buttons use the theme primary colour. User message text uses
-`color-contrast($sw-color-brand-primary)`, so the text stays readable when that
-colour changes. On the default primary `#0042a0` the text is white (contrast
-about 9.2:1). On a light primary `#f5c518` the text is black (contrast about
-12.9:1). The primary colour was set back to `#0042a0` after the screenshots.
+```bash
+docker exec "$CONTAINER" rm -rf /var/www/html/custom/plugins/ProductAdvisorWidget
+docker cp shopware-plugin/ProductAdvisorWidget "$CONTAINER":/var/www/html/custom/plugins/
+docker exec -u root "$CONTAINER" chown -R www-data:www-data /var/www/html/custom/plugins/ProductAdvisorWidget
+docker exec "$CONTAINER" bin/console plugin:refresh
+docker exec "$CONTAINER" bin/console plugin:install --activate ProductAdvisorWidget
+docker exec "$CONTAINER" bin/build-storefront.sh
+docker exec "$CONTAINER" bin/console theme:compile
+docker exec "$CONTAINER" bin/console cache:clear
+```
 
-![Empty advisor, with suggestion chips and the launcher still visible](docs/screenshots/widget-empty.png)
+The widget is on storefront pages, including the product page and the register page. It is left out of the cart, confirm, and finish pages.
 
-![Answer with three product cards, launcher still visible underneath](docs/screenshots/widget-products.png)
+### Try without Shopware
 
-![Full-screen sheet below 576px](docs/screenshots/widget-narrow.png)
+Leave `ADVISOR_SOURCE=json`. That reads `data/seed_products.json` and does not call the shop.
 
-![Error inside the message list, with Try again](docs/screenshots/widget-error.png)
+```bash
+uv sync
+uv run python scripts/build_index.py --source json
+uv run uvicorn advisor.api:app --host 127.0.0.1 --port 8001
+```
 
-![Same panel after the theme primary colour is changed to a light yellow](docs/screenshots/widget-primary-light.png)
+```bash
+curl -s http://127.0.0.1:8001/chat \
+  -H 'content-type: application/json' \
+  -d '{"messages":[{"role":"user","content":"A small bag of coffee beans."}]}'
+```
+
+## Model comparison
+
+The recommended default is Haiku (`claude-haiku-5-5`). It finished every turn. The main trade-off is completion against latency: the other arms fail a large share of requests with HTTP 503, and Haiku's p95 is still above 5 seconds. The full write-up, including the secondary table and the plots, is in [evals/report.md](evals/report.md).
+
+Headline rates count a provider error or a model error as a failure. Cost per usable reply is the total recorded cost, including spend on rejected replies, divided by turns that produced a usable reply.
+
+| Metric | Haiku | Gemma | DeepSeek | Mistral |
+|---|---:|---:|---:|---:|
+| Parse | 1.000 (135/135) | 0.459 (62/135) | 0.578 (78/135) | 0.044 (6/135) |
+| Hit Rate@5 | 0.951 (77/81) | 0.691 (56/81) | 0.753 (61/81) | 0.037 (3/81) |
+| Top 3 | 0.827 (67/81) | 0.691 (56/81) | 0.728 (59/81) | 0.037 (3/81) |
+| Constraints | 0.915 (43/47) | 0.882 (45/51) | 0.915 (43/47) | 0.061 (3/49) |
+| Refusal | 1.000 (27/27) | 0.111 (3/27) | 0.148 (4/27) | 0.000 (0/27) |
+| Small talk | 1.000 (15/15) | 0.000 (0/15) | 0.000 (0/15) | 0.000 (0/15) |
+| Out of stock | 1.000 (12/12) | 0.500 (6/12) | 0.667 (8/12) | 0.000 (0/12) |
+| Cost per usable reply | $0.000772 | $0.000704 | $0.000616 | $0.021771 |
+
+Mistral's $0.0218 is high because 70 billed replies were rejected. Constraints on Haiku: target >= 0.95 met in 2 of 3 runs (0.951 / 0.958 / 0.915); the difference is not significant (p = 0.50).
+
+## Experiment A
+
+Small-talk intent on the existing extract call. Each question is a majority of its 3 runs. The comparison is [baseline-haiku versus exp-small-talk](evals/report.md).
+
+| Metric | Before | After | McNemar p |
+|---|---:|---:|---:|
+| Small talk | 1/5 | 5/5 | 0.125 |
+| Top 3 | 22/27 | 25/27 | 0.250 |
+| Recommendation rate | 14/17 | 16/17 | 0.500 |
+
+Small talk has n = 5. The exact test cannot reach p < 0.05, although all four flips go one way.
+
+## Tests and evals
+
+```bash
+uv run pytest
+uv run python -m evals.run_eval --dry-run
+uv run python -m evals.run_eval --arms haiku --run-id baseline-haiku
+uv run python -m evals.compare baseline-haiku exp-small-talk
+```
+
+`pytest` skips the live contract test unless you pass `-m live`. `--dry-run` prints the call count and the estimated cost and sends nothing. A paid run comes after that estimate. The haiku command stores `evals/runs/baseline-haiku/results.jsonl` and prints the code scores when it finishes. `compare` reads two stored runs and does not call a model.
+
+## Where the agent was wrong
+
+The filter schema sent `category` as an enum together with a type array. The live contract test (`pytest -m live`) sent one extraction, and Anthropic returned 400. The schema now keeps the enum and omits the type array.
+
+A live `/chat` check started an Anthropic call from the Cursor sandbox. The sandbox returned 403. Those calls have to run outside the sandbox.
+
+The comparison eval run recorded HTTP 503 in the provider error log when a model failed to produce a valid tool call. That was 57 of 135 DeepSeek turns, plus further 503s on Gemma and Mistral.
+
+A live `/chat` answer ended with leaked tool-call markup. The pipeline now rejects those strings and retries the answer once.
+
+The comparison eval run showed Mistral sending `min_price` and `max_price` as the string `None`. All 70 of its model errors are that validation failure. The adapter had already parsed the tool call.
+
+Golden-set row q06 copied a product description into the question. Review caught it, and the row was rewritten.
+
+## Time
+
+Durations are from commit and merge timestamps, visible breaks excluded.
+
+| Milestone | Planned | Actual | Window |
+|---|---:|---:|---|
+| M0 + M1 | 3.5 h | ~1 h | 14:04–15:12 on 9 Dec |
+| M2 | 2.5 h | ~1 h | 15:12–16:15 on 9 Dec |
+| M3 | 3.5 h | ~1.5 h | through 12:56 on 10 Dec, overnight excluded |
+| M4 | 3.5 h | ~2.5 h | 12:56-15:10 + launcher fix, 10 Dec (incl. widget redesign) |
+| M5 | 2.5 h | ~2.7 h | 12:10-14:50, 11 Dec |
+| M6 | 1 h | | filled in from the merge timestamp |
+| M7 | 1 h | | filled in from the merge timestamp |
+
+## Limitations
+
+The judge was skipped, so there is no Sonnet pass rate. Experiment A was tuned and measured on this golden set, with no holdout. exp-small-talk and the comparison Haiku arm use the same pipeline, and the gap between them is run-to-run noise. Each category is a small sample (small talk is 5 questions). Haiku's latency p95 is above the 5 second target.
+
+## Next steps
+
+- Product images generated with a local FLUX model.
+- Experiment B, recommend first: when retrieval already matches, recommend one to three products and ask at most one follow-up.
+- Experiment C, soft property filters: category and price stay hard; a property value may match a longer value that adds leading words, as with "small offices" and "offices".
+- q14: the answer named KB-1002 and the turn returned no product card.
+- A one-call pipeline, or streaming, so p95 can fall under 5 seconds.
+- Lenient coercion of the strings `None` and `null` to null for Mistral's numeric fields.
+- The answer text shows internal product numbers, such as KB-1064.
+- Card names are cut off, such as "Millwright Co...".
+- The input loses focus while a reply is loading.
