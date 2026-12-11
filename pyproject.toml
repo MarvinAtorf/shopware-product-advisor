@@ -17,6 +17,10 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+images = [
+    "mflux==0.24.0 ; sys_platform == 'darwin'",
+    "streamlit>=1.40",
+]
 
 [build-system]
 requires = ["setuptools>=61"]
