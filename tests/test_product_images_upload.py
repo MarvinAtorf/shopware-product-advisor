@@ -7,13 +7,16 @@ from typing import Any
 
 from PIL import Image
 
+from tools.product_images.export_web import export_web, load_web_index
 from tools.product_images.manifest import Manifest
 from tools.product_images.storage import GenerationParams, save_generation
 from tools.product_images.upload import (
+    default_source,
     file_name_for,
     media_id_for,
     product_media_id_for,
     upload_approved,
+    verify_covers,
 )
 
 PARAMS = GenerationParams("p", 7, 4, 768, 768, "flux2-klein-4b", None, 4)
@@ -31,6 +34,7 @@ class FakeAdmin:
         self.media: dict[str, dict[str, Any]] = {}
         self.product_media: dict[str, dict[str, Any]] = {}
         self.calls: list[tuple[str, str]] = []
+        self.uploads: list[tuple[str, str]] = []
 
     def _product_view(self, product: dict[str, Any]) -> dict[str, Any]:
         rows = [
@@ -73,11 +77,13 @@ class FakeAdmin:
 
     def upload_binary(self, path: str, data: bytes, content_type: str) -> Any:
         self.calls.append(("UPLOAD", path))
-        assert content_type == "image/png"
-        assert data.startswith(b"\x89PNG")
+        magic = {"image/png": b"\x89PNG", "image/jpeg": b"\xff\xd8"}[content_type]
+        assert data.startswith(magic)
+        self.uploads.append((path, content_type))
         media_id = path.split("/")[4]
+        extension = path.split("extension=")[1].split("&")[0]
         name = path.split("fileName=")[1]
-        self.media[media_id].update(fileName=name, url=f"http://shop/media/{name}.png")
+        self.media[media_id].update(fileName=name, url=f"http://shop/media/{name}.{extension}")
 
 
 def approved(tmp_path, numbers: list[str], color=(10, 20, 30)) -> Manifest:
@@ -176,3 +182,96 @@ def test_only_filter_limits_the_products(tmp_path):
         client, approved(tmp_path, ["KB-1", "KB-2"]), tmp_path, only={"KB-2"}
     )
     assert [o.product_number for o in outcomes] == ["KB-2"]
+
+
+def test_web_source_uploads_the_committed_jpeg(tmp_path):
+    client = FakeAdmin(["KB-1"])
+    manifest = approved(tmp_path, ["KB-1"])
+    web_dir = tmp_path / "web"
+    export_web(manifest, tmp_path, web_dir)
+    jpeg_sha = load_web_index(web_dir)["KB-1"].sha256
+
+    outcomes = upload_approved(client, manifest, tmp_path, source="web", web_dir=web_dir)
+
+    assert [(o.status, o.detail) for o in outcomes] == [("uploaded", "KB-1.jpg")]
+    [(path, content_type)] = client.uploads
+    assert content_type == "image/jpeg" and "extension=jpg&" in path
+    media_id = media_id_for("KB-1", jpeg_sha)
+    assert client.media[media_id]["fileName"] == file_name_for("KB-1", jpeg_sha)
+    assert client.products["KB-1"]["coverId"] == product_media_id_for("KB-1", jpeg_sha)
+
+    again = upload_approved(client, manifest, tmp_path, source="web", web_dir=web_dir)
+    assert [o.status for o in again] == ["skipped"]
+
+
+def test_web_source_works_without_the_pngs(tmp_path):
+    client = FakeAdmin(["KB-1"])
+    manifest = approved(tmp_path / "png", ["KB-1"])
+    web_dir = tmp_path / "web"
+    export_web(manifest, tmp_path / "png", web_dir)
+    missing = tmp_path / "fresh-clone-has-no-pngs"
+
+    assert default_source(missing) == "web"
+    assert default_source(tmp_path / "png") == "png"
+    outcomes = upload_approved(client, manifest, missing, source="web", web_dir=web_dir)
+    assert [o.status for o in outcomes] == ["uploaded"]
+
+
+def test_web_source_replaces_a_png_cover_from_this_tool(tmp_path):
+    client = FakeAdmin(["KB-1"])
+    manifest = approved(tmp_path, ["KB-1"])
+    web_dir = tmp_path / "web"
+    export_web(manifest, tmp_path, web_dir)
+    upload_approved(client, manifest, tmp_path)
+
+    outcomes = upload_approved(client, manifest, tmp_path, source="web", web_dir=web_dir)
+
+    assert [o.status for o in outcomes] == ["uploaded"]
+    jpeg_sha = load_web_index(web_dir)["KB-1"].sha256
+    assert list(client.product_media) == [product_media_id_for("KB-1", jpeg_sha)]
+
+
+def test_web_source_errors_for_missing_and_outdated_exports(tmp_path):
+    client = FakeAdmin(["KB-1", "KB-2", "KB-3"])
+    first = approved(tmp_path, ["KB-1", "KB-2", "KB-3"], color=(1, 1, 1))
+    web_dir = tmp_path / "web"
+    export_web(first, tmp_path, web_dir)
+    second = approved(tmp_path, ["KB-1"], color=(2, 2, 2))  # approved again, not exported
+    manifest = Manifest({**first.entries, "KB-1": second.get("KB-1")})
+    (web_dir / "KB-2.jpg").unlink()
+    (web_dir / "KB-3.jpg").write_bytes(b"\xff\xd8 edited")
+
+    outcomes = {
+        o.product_number: o
+        for o in upload_approved(client, manifest, tmp_path, source="web", web_dir=web_dir)
+    }
+
+    assert "earlier approval" in outcomes["KB-1"].detail
+    assert "no web image" in outcomes["KB-2"].detail
+    assert "index.json" in outcomes["KB-3"].detail
+    assert {o.status for o in outcomes.values()} == {"error"}
+    assert not client.media
+
+
+def test_verify_covers_checks_the_web_image_ids(tmp_path, monkeypatch):
+    client = FakeAdmin(["KB-1"])
+    manifest = approved(tmp_path, ["KB-1"])
+    web_dir = tmp_path / "web"
+    export_web(manifest, tmp_path, web_dir)
+    upload_approved(client, manifest, tmp_path, source="web", web_dir=web_dir)
+
+    class Response:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    monkeypatch.setattr("urllib.request.urlopen", lambda url, timeout: Response())
+
+    web = verify_covers(client, manifest, source="web", web_dir=web_dir)
+    png = verify_covers(client, manifest, source="png")
+    assert [o.status for o in web] == ["ok"]
+    assert [o.status for o in png] == ["error"]  # the cover is the JPEG, not the PNG
