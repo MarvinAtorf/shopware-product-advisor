@@ -1,17 +1,25 @@
 """Push approved images to Shopware as product covers (Admin API).
 
     uv run python -m tools.product_images.upload [--dry-run] [--products KB-1001,KB-1002]
+    uv run python -m tools.product_images.upload --source web
     uv run python -m tools.product_images.upload --verify
 
-Needs the shop running. Per approved product:
+Needs the shop running. Two sources for the same approved images:
+- png: the generated PNGs in data/product-images/ (gitignored, this machine only)
+- web: the committed JPEGs in data/product-images-web/ (from export_web), so a
+  fresh clone can set covers without running FLUX. Default when
+  data/product-images/ is missing.
+
+Per approved product:
 1. find the product by productNumber, with its cover and media
-2. skip it if the cover already is the manifest's image
-3. create the media entity (product media folder) and upload the PNG
+2. skip it if the cover already is this image
+3. create the media entity (product media folder) and upload the file
 4. add it as product media at position 0 and set it as cover
 5. remove product media rows of earlier images from this tool
 
-Media ids are uuid5 values of product number and image sha256, so a re-run
-after a failure picks up where it stopped and never creates duplicates.
+Media ids are uuid5 values of product number and the uploaded file's sha256,
+so a re-run after a failure picks up where it stopped and never creates
+duplicates. A PNG and its JPEG are different files with different ids.
 """
 
 from __future__ import annotations
@@ -23,7 +31,8 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from advisor.source import ID_NAMESPACE
-from tools.product_images import IMAGES_DIR
+from tools.product_images import IMAGES_DIR, WEB_DIR
+from tools.product_images.export_web import WebImage, load_web_index, web_path
 from tools.product_images.manifest import Manifest, ManifestEntry, load_manifest
 from tools.product_images.storage import sha256_file
 
@@ -32,6 +41,19 @@ class AdminClient(Protocol):
     def search(self, entity: str, criteria: dict[str, Any]) -> dict[str, Any]: ...
     def request(self, method: str, path: str, payload: dict[str, Any] | None) -> Any: ...
     def upload_binary(self, path: str, data: bytes, content_type: str) -> Any: ...
+
+
+SOURCES = ("png", "web")
+
+
+@dataclass(frozen=True)
+class SourceImage:
+    """The file to upload for one product and the sha256 its media id is built from."""
+
+    path: Path
+    sha256: str
+    extension: str
+    content_type: str
 
 
 @dataclass(frozen=True)
@@ -56,6 +78,52 @@ def product_media_id_for(product_number: str, sha256: str) -> str:
 def file_name_for(product_number: str, sha256: str) -> str:
     """Shopware file name, unique per image. Also marks media this tool created."""
     return f"{product_number}-{sha256[:12]}"
+
+
+def default_source(images_dir: Path = IMAGES_DIR) -> str:
+    return "png" if images_dir.is_dir() else "web"
+
+
+def png_image(product_number: str, entry: ManifestEntry, images_dir: Path) -> SourceImage | str:
+    """The approved PNG, or an error text."""
+    path = images_dir / product_number / entry.file
+    if not path.is_file():
+        return f"missing file {path}"
+    if sha256_file(path) != entry.sha256:
+        return f"{path.name} does not match manifest sha256"
+    return SourceImage(path, entry.sha256, "png", "image/png")
+
+
+def web_image(
+    product_number: str, entry: ManifestEntry, web_dir: Path, web_index: dict[str, WebImage]
+) -> SourceImage | str:
+    """The committed JPEG of the approved PNG, or an error text."""
+    known = web_index.get(product_number)
+    path = web_path(web_dir, product_number)
+    if known is None or not path.is_file():
+        return f"no web image {path}; run tools.product_images.export_web"
+    if known.source_sha256 != entry.sha256:
+        return f"{path.name} is from an earlier approval; run tools.product_images.export_web"
+    if sha256_file(path) != known.sha256:
+        return f"{path.name} does not match {web_dir.name}/index.json"
+    return SourceImage(path, known.sha256, "jpg", "image/jpeg")
+
+
+class ImageResolver:
+    """Find the file to upload for a manifest entry, from one source."""
+
+    def __init__(self, source: str, images_dir: Path = IMAGES_DIR, web_dir: Path = WEB_DIR) -> None:
+        if source not in SOURCES:
+            raise SystemExit(f"Unknown image source {source!r}; use one of {', '.join(SOURCES)}.")
+        self.source = source
+        self.images_dir = images_dir
+        self.web_dir = web_dir
+        self.web_index = load_web_index(web_dir) if source == "web" else {}
+
+    def __call__(self, product_number: str, entry: ManifestEntry) -> SourceImage | str:
+        if self.source == "web":
+            return web_image(product_number, entry, self.web_dir, self.web_index)
+        return png_image(product_number, entry, self.images_dir)
 
 
 def _rows(body: dict[str, Any]) -> list[dict[str, Any]]:
@@ -125,28 +193,24 @@ def stale_product_media(product: dict[str, Any], keep_id: str) -> list[str]:
 def upload_one(
     client: AdminClient,
     product_number: str,
-    entry: ManifestEntry,
-    images_dir: Path,
+    image: SourceImage | str,
     folder_id: str | None,
     *,
     dry_run: bool,
 ) -> UploadOutcome:
-    path = images_dir / product_number / entry.file
-    if not path.is_file():
-        return UploadOutcome(product_number, "error", f"missing file {path}")
-    if sha256_file(path) != entry.sha256:
-        return UploadOutcome(product_number, "error", f"{path.name} does not match manifest sha256")
+    if isinstance(image, str):
+        return UploadOutcome(product_number, "error", image)
 
     product = find_product(client, product_number)
     if product is None:
         return UploadOutcome(product_number, "error", "product not found in the shop")
 
-    media_id = media_id_for(product_number, entry.sha256)
-    product_media_id = product_media_id_for(product_number, entry.sha256)
+    media_id = media_id_for(product_number, image.sha256)
+    product_media_id = product_media_id_for(product_number, image.sha256)
     if cover_media_id(product) == media_id:
         return UploadOutcome(product_number, "skipped", "cover already matches the manifest")
     if dry_run:
-        return UploadOutcome(product_number, "would-upload", entry.file)
+        return UploadOutcome(product_number, "would-upload", image.path.name)
 
     media = _media(client, media_id)
     if media is None:
@@ -156,11 +220,11 @@ def upload_one(
         client.request("POST", "/api/media", payload)
         media = {}
     if not media.get("fileName"):
-        name = file_name_for(product_number, entry.sha256)
+        name = file_name_for(product_number, image.sha256)
         client.upload_binary(
-            f"/api/_action/media/{media_id}/upload?extension=png&fileName={name}",
-            path.read_bytes(),
-            "image/png",
+            f"/api/_action/media/{media_id}/upload?extension={image.extension}&fileName={name}",
+            image.path.read_bytes(),
+            image.content_type,
         )
 
     client.request(
@@ -185,7 +249,7 @@ def upload_one(
                 }
             },
         )
-    return UploadOutcome(product_number, "uploaded", entry.file)
+    return UploadOutcome(product_number, "uploaded", image.path.name)
 
 
 def upload_approved(
@@ -195,30 +259,51 @@ def upload_approved(
     only: set[str] | None = None,
     *,
     dry_run: bool = False,
+    source: str = "png",
+    web_dir: Path = WEB_DIR,
 ) -> list[UploadOutcome]:
     numbers = [n for n in sorted(manifest.entries) if only is None or n in only]
     if not numbers:
         return []
+    resolve = ImageResolver(source, images_dir, web_dir)
     folder_id = product_media_folder_id(client)
     return [
-        upload_one(client, n, manifest.entries[n], images_dir, folder_id, dry_run=dry_run)
+        upload_one(client, n, resolve(n, manifest.entries[n]), folder_id, dry_run=dry_run)
         for n in numbers
     ]
 
 
 def verify_covers(
-    client: AdminClient, manifest: Manifest, only: set[str] | None = None
+    client: AdminClient,
+    manifest: Manifest,
+    only: set[str] | None = None,
+    *,
+    source: str = "png",
+    images_dir: Path = IMAGES_DIR,
+    web_dir: Path = WEB_DIR,
 ) -> list[UploadOutcome]:
-    """Check that each approved product's cover is the manifest image and its URL loads."""
+    """Check that each approved product's cover is the source's image and its URL loads.
+
+    Only the ids are compared, so the local files need not be present for png.
+    """
     import urllib.request
 
+    web_index = load_web_index(web_dir) if source == "web" else {}
     outcomes: list[UploadOutcome] = []
     for number in sorted(manifest.entries):
         if only is not None and number not in only:
             continue
         entry = manifest.entries[number]
+        if source == "web":
+            known = web_index.get(number)
+            if known is None or known.source_sha256 != entry.sha256:
+                outcomes.append(UploadOutcome(number, "error", "no current web image"))
+                continue
+            sha = known.sha256
+        else:
+            sha = entry.sha256
         product = find_product(client, number)
-        expected = media_id_for(number, entry.sha256)
+        expected = media_id_for(number, sha)
         if product is None or cover_media_id(product) != expected:
             outcomes.append(UploadOutcome(number, "error", "cover is not the manifest image"))
             continue
@@ -239,7 +324,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--products", help="Comma-separated product numbers. Default: all.")
     parser.add_argument("--dry-run", action="store_true", help="Show what would be uploaded.")
     parser.add_argument("--verify", action="store_true", help="Only check the covers in the shop.")
+    parser.add_argument(
+        "--source",
+        choices=SOURCES,
+        help="png: data/product-images/, web: committed JPEGs in data/product-images-web/. "
+        "Default: png if data/product-images/ exists, else web.",
+    )
     args = parser.parse_args(argv)
+    source = args.source or default_source()
 
     from advisor.shopware_admin import ShopwareClient
 
@@ -250,9 +342,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     client = ShopwareClient.from_env()
     if args.verify:
-        outcomes = verify_covers(client, manifest, only)
+        outcomes = verify_covers(client, manifest, only, source=source)
     else:
-        outcomes = upload_approved(client, manifest, only=only, dry_run=args.dry_run)
+        outcomes = upload_approved(client, manifest, only=only, dry_run=args.dry_run, source=source)
+    print(f"source: {source}")
     for outcome in outcomes:
         print(f"{outcome.product_number}: {outcome.status} {outcome.detail}".rstrip())
     counts: dict[str, int] = {}

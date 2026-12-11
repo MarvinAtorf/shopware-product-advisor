@@ -34,16 +34,16 @@ Wait until http://localhost:8080 answers. In `.env`, set `SHOPWARE_ACCESS_KEY_ID
 
 ```bash
 uv run python scripts/seed_products.py
+uv run python -m tools.product_images.upload --source web
 uv run python scripts/build_index.py --source shopware
 uv run uvicorn advisor.api:app --host 127.0.0.1 --port 8001
 ```
 
-`custom/plugins` in the Dockware container is not a volume. Copy the plugin in after the container starts, and again if the container is recreated.
+The upload sets the product covers from the JPEGs committed in `data/product-images-web/`, so a fresh clone gets the product photos without running FLUX. See [Product images](#product-images). The first index build downloads Chroma's embedding model `all-MiniLM-L6-v2` (about 80 MB) into `~/.cache/chroma`. Later builds use the cache.
+
+`docker-compose.yml` mounts `shopware-plugin/ProductAdvisorWidget` into the container's `custom/plugins`, so the plugin is there as soon as the container runs. Install it once, and build the storefront again after you change its JS or SCSS.
 
 ```bash
-docker exec "$CONTAINER" rm -rf /var/www/html/custom/plugins/ProductAdvisorWidget
-docker cp shopware-plugin/ProductAdvisorWidget "$CONTAINER":/var/www/html/custom/plugins/
-docker exec -u root "$CONTAINER" chown -R www-data:www-data /var/www/html/custom/plugins/ProductAdvisorWidget
 docker exec "$CONTAINER" bin/console plugin:refresh
 docker exec "$CONTAINER" bin/console plugin:install --activate ProductAdvisorWidget
 docker exec "$CONTAINER" bin/build-storefront.sh
@@ -134,11 +134,20 @@ uv run --group images python -m tools.product_images.generate --from-manifest   
 
 Images go to `data/product-images/<product_number>/` (gitignored), each with a JSON sidecar of its settings. `data/product_images_manifest.json` is committed. Per product it stores the approved file, its sha256, prompt, seed, steps, size, model, weights and mflux version, which is enough to render the same image again. A lock file stops the UI and the CLI from loading a model at the same time.
 
-**Upload** is its own step and needs the shop running. It creates the media in the product media folder, uploads the PNG and sets it as cover. A product whose cover already is the manifest image is skipped. When a newer image replaces an earlier one from this tool, the old image is removed from the product. Its file stays in the media library.
+**Web copies.** The PNGs stay on the machine that generated them. `export_web` writes a small JPEG of every approved image to `data/product-images-web/<product_number>.jpg` (512 px, quality 80, about 1.4 MB for all 104), and these are committed. They are our own AI-generated images. `index.json` next to them records which approved PNG each JPEG came from. Run it after approving new images and commit the result. An unchanged image is not written again.
+
+```bash
+uv run python -m tools.product_images.export_web
+```
+
+**Upload** is its own step and needs the shop running. It creates the media in the product media folder, uploads the image and sets it as cover. A product whose cover already is that image is skipped. When a newer image replaces an earlier one from this tool, the old image is removed from the product. Its file stays in the media library.
+
+`--source png` uploads the PNGs from `data/product-images/`. `--source web` uploads the committed JPEGs and needs no FLUX and no `images` group. Without `--source`, the upload uses `png` when `data/product-images/` exists and `web` otherwise, so a fresh clone gets `web`. A JPEG that is older than its product's approval is reported as an error and not uploaded.
 
 ```bash
 uv run python -m tools.product_images.upload --dry-run
 uv run python -m tools.product_images.upload
+uv run python -m tools.product_images.upload --source web
 uv run python -m tools.product_images.upload --verify   # covers match the manifest and load
 ```
 
