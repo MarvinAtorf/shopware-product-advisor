@@ -7,6 +7,8 @@ import pytest
 from advisor import REPO_ROOT
 from advisor.product import Product
 from evals.arms import Arm
+from evals.compare import compare_questions
+from evals.compare import main as compare_main
 from evals.estimate import calls_for
 from evals.gold import Question, load_questions
 from evals.metrics import (
@@ -154,6 +156,61 @@ def test_constraint_rate_is_beside_the_recommendation_rate():
     assert metrics["recommendation_rate"] == 0.5
     assert metrics["constraint_rows"] == 2
     assert metrics["top3"] == 0.5
+
+
+def test_compare_reports_majority_flips_and_mcnemar():
+    questions = [
+        _question("q41", category="small_talk", behaviour="small_talk", expected=()),
+        _question("q42", category="small_talk", behaviour="small_talk", expected=()),
+        _question("q01"),
+    ]
+    refusal = "I can only help with coffee products from this shop."
+    refusals = {"out_of_scope": refusal, "competitor": "shop", "injection": "catalog"}
+
+    def runs(question_id: str, answer: str, *, hit: bool) -> list[dict]:
+        rows = []
+        for run in (1, 2, 3):
+            row = _record(
+                question_id,
+                run=run,
+                retrieved=["KB-1"] if hit else [],
+                recommendations=[{"product_number": "KB-1"}] if hit else [],
+            )
+            row["answer"] = answer
+            rows.append(row)
+        return rows
+
+    baseline = {
+        "q41": runs("q41", refusal, hit=False),
+        "q42": runs("q42", refusal, hit=False),
+        "q01": runs("q01", "This one.", hit=True),
+    }
+    experiment = {
+        "q41": runs("q41", "Hello.", hit=False),
+        "q42": runs("q42", "Hello.", hit=False),
+        "q01": runs("q01", "Nothing yet.", hit=False),
+    }
+    rows = {
+        row["metric"]: row
+        for row in compare_questions(baseline, experiment, questions, {}, refusals)
+    }
+    assert rows["small_talk"]["baseline"] == 0
+    assert rows["small_talk"]["experiment"] == 2
+    assert rows["small_talk"]["fail_to_pass"] == ["q41", "q42"]
+    assert rows["small_talk"]["dropped"] is False
+    assert rows["small_talk"]["p"] == pytest.approx(0.5)
+    assert rows["top3"]["pass_to_fail"] == ["q01"]
+    assert rows["top3"]["dropped"] is False
+
+
+def test_compare_missing_run_exits(tmp_path):
+    with pytest.raises(SystemExit, match="results.jsonl"):
+        compare_main(["baseline-haiku", "exp-small-talk", "--root", str(tmp_path)])
+
+
+def test_small_talk_estimate_is_one_call():
+    question = _question("q41", category="small_talk", behaviour="small_talk", expected=())
+    assert calls_for(question) == 1
 
 
 def _question(

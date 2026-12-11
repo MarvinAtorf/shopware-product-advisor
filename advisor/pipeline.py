@@ -31,8 +31,16 @@ _FUZZY_GAP = 0.03
 
 SearchFn = Callable[[str, int, dict[str, Any] | None], list[SearchHit]]
 ScopeName = Literal["in_scope", "out_of_scope", "competitor", "injection"]
+IntentName = Literal["product_question", "small_talk", "out_of_scope"]
 IN_SCOPE = "in_scope"
+SMALL_TALK = "small_talk"
 _REFUSAL_SCOPES = ("out_of_scope", "competitor", "injection")
+# These scopes stay refusals even when the model also marks small talk.
+_SCOPE_BEFORE_SMALL_TALK = ("injection", "competitor")
+SMALL_TALK_FALLBACK = "Happy to help with anything from our coffee range."
+_PRODUCT_NUMBER = re.compile(r"\bKB-\d+\b", re.IGNORECASE)
+_BUDGET_QUESTION = re.compile(r"\bbudget\b|\bhow much\b|\beuros?\b|€|\bprice\b", re.IGNORECASE)
+_RECOMMEND = re.compile(r"\brecommend", re.IGNORECASE)
 _URL = re.compile(r"https?://[^\s<>()\"']+", re.IGNORECASE)
 # The model sometimes writes the next tool field into the answer string.
 _LEAKED_TOOL_MARKUP = ("</answer>", "<parameter", "</parameter")
@@ -52,6 +60,17 @@ class ExtractedFilters(BaseModel):
     needs_clarification: bool
     search_query: str = Field(min_length=1)
     scope: ScopeName
+    intent: IntentName = "product_question"
+    reply: str = ""
+
+    @field_validator("reply", mode="before")
+    @classmethod
+    def reply_is_text(cls, value: object) -> object:
+        if value is None:
+            return ""
+        if isinstance(value, str):
+            return value.strip()
+        return value
 
     @field_validator("category", "product_name", mode="before")
     @classmethod
@@ -178,9 +197,31 @@ class Advisor:
         return set(self._by_number)
 
     def run(self, messages: Sequence[Mapping[str, str]]) -> AdvisorResult:
-        """Extract, then either refuse, or retrieve, answer, and guard the text."""
+        """Extract, then refuse, answer small talk, or retrieve and answer."""
         extracted = self.extract(messages)
         filters = extracted.value.model_dump(mode="json")
+        if (
+            extracted.value.intent == SMALL_TALK
+            and extracted.value.scope not in _SCOPE_BEFORE_SMALL_TALK
+        ):
+            raw_reply = extracted.value.reply
+            return AdvisorResult(
+                answer=accept_small_talk(
+                    raw_reply,
+                    self._products,
+                    self._refusals,
+                    self._blocked_terms,
+                    self._allowed_hosts,
+                ),
+                recommendations=[],
+                model=extracted.model,
+                input_tokens=extracted.input_tokens,
+                output_tokens=extracted.output_tokens,
+                latency_seconds=extracted.latency_seconds,
+                filters=filters,
+                retrieved_numbers=[],
+                malformed_outputs=1 if leaked_tool_markup(raw_reply) else 0,
+            )
         if extracted.value.scope != IN_SCOPE:
             return AdvisorResult(
                 answer=self._refusals[extracted.value.scope],
@@ -472,6 +513,55 @@ def format_property_catalog(values: dict[str, list[str]]) -> str:
 def leaked_tool_markup(text: str) -> bool:
     """True when the answer string contains the next tool field."""
     return any(marker in text for marker in _LEAKED_TOOL_MARKUP)
+
+
+def accept_small_talk(
+    reply: str,
+    products: Sequence[Product],
+    refusals: Mapping[str, str],
+    blocked_terms: Sequence[str] = (),
+    allowed_hosts: set[str] | None = None,
+) -> str:
+    """Keep a short small-talk reply, or replace one that sells or refuses.
+
+    The replacement is one fixed sentence. It does not name a product or ask
+    about budget, and it is not a refusal template.
+    """
+    text = reply.strip()
+    hosts = allowed_hosts or set()
+    if not text or _small_talk_rejected(text, products, refusals, blocked_terms, hosts):
+        return SMALL_TALK_FALLBACK
+    return text
+
+
+def _small_talk_rejected(
+    text: str,
+    products: Sequence[Product],
+    refusals: Mapping[str, str],
+    blocked_terms: Sequence[str],
+    allowed_hosts: set[str],
+) -> bool:
+    folded = text.casefold()
+    if any(template.casefold() in folded for template in refusals.values() if template.strip()):
+        return True
+    if _BUDGET_QUESTION.search(text) or _RECOMMEND.search(text):
+        return True
+    if leaked_tool_markup(text) or _PRODUCT_NUMBER.search(text):
+        return True
+    if matching_blocked_term(text, blocked_terms) or external_url_host(text, allowed_hosts):
+        return True
+    return _names_catalog_product(text, products)
+
+
+def _names_catalog_product(text: str, products: Sequence[Product]) -> bool:
+    for product in products:
+        name = product.name.strip()
+        if not name:
+            continue
+        pattern = re.compile(rf"(?<!\w){re.escape(name)}(?!\w)", re.IGNORECASE)
+        if pattern.search(text):
+            return True
+    return False
 
 
 def format_products(products: list[Product]) -> str:

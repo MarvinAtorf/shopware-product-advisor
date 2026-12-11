@@ -84,7 +84,14 @@ def test_filter_schema_uses_catalog_names():
         "type": "string",
         "enum": ["in_scope", "out_of_scope", "competitor", "injection"],
     }
+    assert schema["properties"]["intent"] == {
+        "type": "string",
+        "enum": ["product_question", "small_talk", "out_of_scope"],
+    }
+    assert schema["properties"]["reply"] == {"type": "string"}
     assert "scope" in schema["required"]
+    assert "intent" in schema["required"]
+    assert "reply" in schema["required"]
 
 
 def test_category_enum_omits_the_type_array():

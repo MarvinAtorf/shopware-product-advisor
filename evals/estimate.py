@@ -21,12 +21,11 @@ ANSWER_OUTPUT_TOKENS = 350
 
 
 def calls_for(question: Question) -> int:
-    """Refuse rows are one extract call. Every other row also calls the answer model.
+    """Refuse and small_talk rows are one extract call. Every other row also answers.
 
-    Retries are not included. small_talk still takes two calls until that
-    experiment changes the pipeline.
+    Retries are not included. small_talk is answered from the extract call.
     """
-    if question.expected_behaviour == "refuse":
+    if question.expected_behaviour in {"refuse", "small_talk"}:
         return 1
     return 2
 
@@ -85,8 +84,9 @@ def render_estimate(
     lines.extend(
         [
             "",
-            "The estimate uses expected behaviour: a refuse row is one call and "
-            "every other row is two. Retries are not included. Input tokens are "
+            "The estimate uses expected behaviour: a refuse or small_talk row is "
+            "one call and every other row is two. Retries are not included. "
+            "Input tokens are "
             "len(prompt) // 4. Output tokens are "
             f"{EXTRACT_OUTPUT_TOKENS} for extraction and {ANSWER_OUTPUT_TOKENS} for "
             "the answer. The answer prompt is sized with the first 5 catalog products, "

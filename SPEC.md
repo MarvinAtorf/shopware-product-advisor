@@ -122,14 +122,18 @@ evals/pareto.py and the report structure.
   Only the LLM changes.
 - 3 runs per question and arm. A question passes a check when a majority
   of its 3 runs pass.
-- Two experiments, each baseline versus one change, on haiku only:
-  small-talk intent (product_question, small_talk, or out_of_scope;
-  small_talk skips retrieval and answers in 1–2 sentences, without
-  selling or a budget question), then soft property filters (the
-  "small offices" versus "offices" retrieval miss). Keep a change only
-  if its target metric improves and no other metric drops. A metric
-  drops only when more than one question flips from pass to fail.
-  Report an exact-binomial McNemar p-value for each comparison.
+- One kept experiment on haiku, baseline versus one change. Keep a
+  change only if its target metric improves and no other metric drops.
+  A metric drops only when more than one question flips from pass to
+  fail. Report an exact-binomial McNemar p-value for each comparison.
+  - A, small-talk intent (product_question, small_talk, or
+    out_of_scope). small_talk skips retrieval and answers in 1–2
+    sentences, without selling or a budget question. Kept: small talk
+    went from 1 of 5 to 5 of 5, and no metric lost more than one
+    question.
+- Experiments B and C are dropped for this prototype. See Next steps.
+- q19 and q39 labels stay unchanged. The report treats q19 as a real
+  miss and q39 as a debatable label in Limitations.
 - Judge: claude-sonnet-5-5 (not an arm), temperature 0, pinned version.
   The calibration export stratifies 20 rows across arms and categories
   and includes at least 6 likely failures, so both classes exist.
@@ -168,7 +172,8 @@ evals/pareto.py and the report structure.
 - Report per arm and per question category, plus a Pareto plot
   (quality vs. cost per request) and a latency plot. Include a
   Limitations section: experiments were tuned and measured on this
-  same golden set (no holdout), and the sample size of each category.
+  same golden set (no holdout), the sample size of each category, and
+  q39 as a debatable label. q19 is a real miss.
 - Done when: evals/report.md shows all arms, names a recommended default
   model with the main trade-off, and documents model errors separately
 
@@ -184,6 +189,19 @@ evals/pareto.py and the report structure.
   (check the docs of the installed Shopware version), then refresh the
   offcanvas cart.
 - Done when: a recommended product lands in the cart with one click
+
+## Next steps
+Not in this prototype.
+
+- Recommend first. When retrieval returns products that match the
+  request, recommend 1–3 of them and ask at most one follow-up
+  question. Clarify without recommending only when the product category
+  is unknown. Dropped after A: only q02 and q19 still miss top 3, and
+  q19 is an answer-step issue.
+- Soft property filters for "small offices" versus "offices". Dropped
+  after A: q06 was fixed as a side effect of the extract prompt.
+- If the answer names a catalog product, that product must appear in
+  recommendations. q14 run 2 named KB-1002 and showed no card.
 
 ## Shopware storefront notes
 - In storefront JS plugins, do not `import Plugin from
