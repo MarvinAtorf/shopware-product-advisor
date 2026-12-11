@@ -41,7 +41,15 @@ class ModelError(RuntimeError):
 
 
 class ProviderError(RuntimeError):
-    """The provider rejected the request or could not be reached."""
+    """The provider rejected the request or could not be reached.
+
+    quota is set when the provider refused the call for billing. The eval
+    runner stops that provider and leaves finished arms in place.
+    """
+
+    def __init__(self, message: str, *, quota: bool = False) -> None:
+        super().__init__(message)
+        self.quota = quota
 
 
 @dataclass(frozen=True)

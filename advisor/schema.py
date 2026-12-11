@@ -41,6 +41,11 @@ def filter_tool_schema(categories: list[str], property_names: list[str]) -> dict
                 "type": "string",
                 "enum": ["in_scope", "out_of_scope", "competitor", "injection"],
             },
+            "intent": {
+                "type": "string",
+                "enum": ["product_question", "small_talk", "out_of_scope"],
+            },
+            "reply": {"type": "string"},
         },
         "required": [
             "category",
@@ -51,6 +56,8 @@ def filter_tool_schema(categories: list[str], property_names: list[str]) -> dict
             "needs_clarification",
             "search_query",
             "scope",
+            "intent",
+            "reply",
         ],
     }
 

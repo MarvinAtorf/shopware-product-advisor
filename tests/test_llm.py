@@ -84,7 +84,14 @@ def test_filter_schema_uses_catalog_names():
         "type": "string",
         "enum": ["in_scope", "out_of_scope", "competitor", "injection"],
     }
+    assert schema["properties"]["intent"] == {
+        "type": "string",
+        "enum": ["product_question", "small_talk", "out_of_scope"],
+    }
+    assert schema["properties"]["reply"] == {"type": "string"}
     assert "scope" in schema["required"]
+    assert "intent" in schema["required"]
+    assert "reply" in schema["required"]
 
 
 def test_category_enum_omits_the_type_array():
@@ -145,6 +152,52 @@ def test_anthropic_tool_call_is_validated():
     assert "plain text" in seen["body"]["tools"][0]["description"]
     assert seen["body"]["system"] == "Be brief."
     assert client.effort_accepted is True
+    assert "temperature" not in seen["body"]
+
+
+def test_judge_request_sets_temperature_and_omits_effort():
+    seen: dict = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(
+            200,
+            json={
+                "model": "claude-sonnet-5-5",
+                "usage": {"input_tokens": 4, "output_tokens": 3},
+                "content": [
+                    {
+                        "type": "tool_use",
+                        "name": "record_structured_output",
+                        "input": {
+                            "reason": "The reply fits.",
+                            "quality": "pass",
+                            "refused": False,
+                        },
+                    }
+                ],
+            },
+        )
+
+    http = httpx.Client(transport=httpx.MockTransport(handler))
+    client = AnthropicClient(
+        "test-key",
+        "claude-sonnet-5-5",
+        http=http,
+        send_effort=False,
+        temperature=0,
+    )
+    from evals.judge import JudgeVerdict, judge_tool_schema
+
+    result = client.complete(
+        [{"role": "user", "content": "Judge this shop-assistant reply."}],
+        JudgeVerdict,
+        judge_tool_schema(),
+        system="Judge the reply.",
+    )
+    assert result.value.quality == "pass"
+    assert seen["body"]["temperature"] == 0
+    assert "output_config" not in seen["body"]
 
 
 def test_anthropic_rejects_output_effort_without_retrying():

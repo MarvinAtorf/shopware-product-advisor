@@ -1,0 +1,24 @@
+# Eval arms. Only the model changes across arms.
+# The judge is not an arm. The runner rejects it if it is passed to --arms.
+# Melious model ids were verified against api.melious.ai on 2026-12-02
+# in the shopware-datasheet-agent pricing snapshot. This file does not
+# call that API.
+
+arms:
+  - name: haiku
+    provider: anthropic
+    model: claude-haiku-5-5
+  - name: gemma-4-31b
+    provider: melious
+    model: gemma-4-31b
+  - name: deepseek-v4-flash
+    provider: melious
+    model: deepseek-v4-flash-0731
+  - name: mistral-small-4
+    provider: melious
+    model: mistral-small-4-119b-instruct
+
+judge:
+  provider: anthropic
+  model: claude-sonnet-5-5
+  temperature: 0

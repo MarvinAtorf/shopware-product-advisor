@@ -45,6 +45,7 @@ class AnthropicClient(LLMClient):
         sleep: Callable[[float], None] | None = None,
         *,
         send_effort: bool = SEND_OUTPUT_EFFORT,
+        temperature: float | None = None,
     ) -> None:
         self.model = model
         self._api_key = api_key
@@ -52,6 +53,7 @@ class AnthropicClient(LLMClient):
         self._http = http or httpx.Client(timeout=120.0)
         self._sleep = sleep or time.sleep
         self._send_effort = send_effort
+        self._temperature = temperature
         self.effort_accepted: bool | None = None
 
     def close(self) -> None:
@@ -87,6 +89,8 @@ class AnthropicClient(LLMClient):
         }
         if system:
             payload["system"] = system
+        if self._temperature is not None:
+            payload["temperature"] = self._temperature
         if self._send_effort:
             payload["output_config"] = {"effort": "low"}
         started = time.perf_counter()
