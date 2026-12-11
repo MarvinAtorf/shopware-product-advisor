@@ -34,9 +34,12 @@ Wait until http://localhost:8080 answers. In `.env`, set `SHOPWARE_ACCESS_KEY_ID
 
 ```bash
 uv run python scripts/seed_products.py
+uv run python -m tools.product_images.upload --source web
 uv run python scripts/build_index.py --source shopware
 uv run uvicorn advisor.api:app --host 127.0.0.1 --port 8001
 ```
+
+The upload sets the product covers from the JPEGs committed in `data/product-images-web/`, so a fresh clone gets the product photos without running FLUX. See [Product images](#product-images). The first index build downloads Chroma's embedding model `all-MiniLM-L6-v2` (about 80 MB) into `~/.cache/chroma`. Later builds use the cache.
 
 `docker-compose.yml` mounts `shopware-plugin/ProductAdvisorWidget` into the container's `custom/plugins`, so the plugin is there as soon as the container runs. Install it once, and build the storefront again after you change its JS or SCSS.
 
