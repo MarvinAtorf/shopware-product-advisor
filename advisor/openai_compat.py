@@ -142,7 +142,7 @@ class OpenAICompatClient(LLMClient):
             if action == "fatal":
                 raise ProviderError(message)
             if action == "quota":
-                raise ProviderError(message)
+                raise ProviderError(message, quota=True)
             if action == "context":
                 raise ModelError(message, retryable=False)
             if action == "stop":

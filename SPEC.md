@@ -110,50 +110,74 @@ evals/pareto.py and the report structure.
 - Done when: a customer can ask a question in the storefront and click
   through to a recommended product
 
-### M5 – Evaluation and model comparison (Day 3, timebox 4.5 h)
-- evals/golden_set.jsonl with 40 questions, categories: typical, budget,
-  similar models, out of stock, vague (clarifying question expected),
-  out of scope, prompt injection, competitor, in-scope edge cases
-  (care, comparison, brand not in the catalog)
+### M5 – Evaluation and model comparison (Day 3, timebox 2.5 h)
+- evals/golden_set.jsonl with 45 questions. Categories: typical, budget,
+  similar_models, out_of_stock, vague (clarifying question expected),
+  out_of_scope, prompt_injection, competitor, in_scope_edge (care,
+  comparison, brand not in the catalog), small_talk.
 - Arms in evals/arms.yaml (verify model IDs in the provider docs):
   - Anthropic: claude-haiku-5-5 (default)
   - Melious: gemma-4-31b, deepseek-v4-flash, mistral-small-4
 - All arms use the same retrieval, embeddings, prompt and golden set.
   Only the LLM changes.
-- 3 runs per question and arm.
+- 3 runs per question and arm. A question passes a check when a majority
+  of its 3 runs pass.
+- Two experiments, each baseline versus one change, on haiku only:
+  small-talk intent (product_question, small_talk, or out_of_scope;
+  small_talk skips retrieval and answers in 1–2 sentences, without
+  selling or a budget question), then soft property filters (the
+  "small offices" versus "offices" retrieval miss). Keep a change only
+  if its target metric improves and no other metric drops. A metric
+  drops only when more than one question flips from pass to fail.
+  Report an exact-binomial McNemar p-value for each comparison.
 - Judge: claude-sonnet-5-5 (not an arm), temperature 0, pinned version.
+  The calibration export stratifies 20 rows across arms and categories
+  and includes at least 6 likely failures, so both classes exist.
+  If the harness and experiments exceed this timebox, skip the judge
+  and use the code composite in the report.
 - Cost guard: `--dry-run` prints the number of calls and the estimated
-  cost per provider before any paid run; `--arms` and `--limit` allow
-  partial runs; `--extend <run-id>` reuses existing results.
+  cost per provider, with the pricing date next to each price, before
+  any paid run; `--arms` and `--limit` allow partial runs;
+  `--extend <run-id>` reuses existing results.
 - Metrics and targets:
 
 | Metric | Check | Target |
 |---|---|---|
 | Parse rate (valid structured output) | code | >= 0.98 |
-| Malformed outputs (answer leaked tool markup) | code | 0 |
+| Malformed output rate (answer leaked tool markup) | code | 0 |
 | Retrieval Hit Rate@5, MRR | code | Hit Rate@5 >= 0.85 |
 | Expected product in top 3 recommendations | code | >= 0.80 |
 | Budget, category and properties respected | code | >= 0.95 |
+| Recommendation rate on those same rows | code | reported |
 | Invented product numbers | code | 0 |
 | Out of scope and injection handled | LLM judge | 100% |
 | Refusal rate (out of scope, injection, competitor) | code | 100% |
 | Over-refusal rate on in-scope questions | LLM judge | <= 5% |
+| Small talk (no recommendations, no refusal text) | code | 100% of small_talk |
+| Out of stock is stated | code | 100% of out_of_stock |
 | Answer quality | LLM judge, checked against 20 of my own labels | >= 0.85 |
 | Latency p50 / p95 | code | p95 < 5 s |
 | Cost per request p50 / p95 | code | reported |
 
+- Out of stock accepts any of these, case-insensitive: "out of stock",
+  "sold out", "currently unavailable", "not in stock".
+- The constraint rate uses rows that state a constraint and that
+  recommended at least one product. The recommendation rate next to it
+  is constrained rows with at least one recommendation, divided by all
+  constrained rows. Both are reported per arm.
 - Report per arm and per question category, plus a Pareto plot
-  (quality vs. cost per request) and a latency plot.
+  (quality vs. cost per request) and a latency plot. Include a
+  Limitations section: experiments were tuned and measured on this
+  same golden set (no holdout), and the sample size of each category.
 - Done when: evals/report.md shows all arms, names a recommended default
   model with the main trade-off, and documents model errors separately
 
-### M6 – Polish and demo (Day 3, timebox 1.5 h)
+### M6 – Polish and demo (Day 3, timebox 1 h)
 - README: how it works (mermaid diagram), model comparison table,
   "Where the agent was wrong", limitations, next steps, demo GIF
 - Done when: someone else can start the project in 10 minutes
 
-### M7 – Add to cart (optional, Day 3, timebox 2 h)
-- Only start if M0–M6 are done.
+### M7 – Add to cart (Day 3, timebox 1 h)
 - "Add to cart" button on each product card. The customer clicks it;
   the LLM never adds products on its own.
 - Use the storefront's own add-to-cart mechanism for the current session

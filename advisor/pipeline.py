@@ -130,6 +130,17 @@ class AdvisorResult:
     filters: dict[str, Any]
     retrieved_numbers: list[str]
     malformed_outputs: int = 0
+    invented_numbers: tuple[str, ...] = ()
+    not_retrieved_numbers: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class CheckedRecommendations:
+    """Recommendations that survived catalog checks, plus the numbers that did not."""
+
+    products: list[ShownProduct]
+    invented_numbers: tuple[str, ...]
+    not_retrieved_numbers: tuple[str, ...]
 
 
 class Advisor:
@@ -194,13 +205,14 @@ class Advisor:
                 retryable=False,
             ) from exc
         blocked = _block_reason(answered.value, self._allowed_hosts, self._blocked_terms)
+        checked = self.accepted_recommendations(answered.value, retrieved)
         if blocked:
             logger.error("Blocked answer reason=%s", blocked)
             answer = self._refusals["competitor"]
             recommendations: list[ShownProduct] = []
         else:
             answer = answered.value.answer
-            recommendations = self.accepted_recommendations(answered.value, retrieved)
+            recommendations = checked.products
         return AdvisorResult(
             answer=answer,
             recommendations=recommendations,
@@ -211,6 +223,8 @@ class Advisor:
             filters=filters,
             retrieved_numbers=numbers,
             malformed_outputs=malformed_outputs,
+            invented_numbers=checked.invented_numbers,
+            not_retrieved_numbers=checked.not_retrieved_numbers,
         )
 
     def extract(self, messages: Sequence[Mapping[str, str]]) -> LLMResult[ExtractedFilters]:
@@ -325,19 +339,27 @@ class Advisor:
         self,
         answer: StructuredAnswer,
         retrieved: list[Product],
-    ) -> list[ShownProduct]:
-        """Drop invented numbers and numbers that were not in the retrieved set."""
+    ) -> CheckedRecommendations:
+        """Drop invented numbers and numbers that were not in the retrieved set.
+
+        The dropped numbers are returned so the eval can count them. They are
+        still absent from the shopper-facing recommendations.
+        """
         retrieved_numbers = {product.product_number for product in retrieved}
         accepted: list[ShownProduct] = []
+        invented: list[str] = []
+        not_retrieved: list[str] = []
         seen: set[str] = set()
         for recommendation in answer.recommendations:
             number = recommendation.product_number.strip()
             product = self._by_number.get(number)
             if product is None:
                 logger.error("Dropped invented product number %s", number)
+                invented.append(number)
                 continue
             if number not in retrieved_numbers:
                 logger.error("Dropped product number %s because it was not retrieved", number)
+                not_retrieved.append(number)
                 continue
             if number in seen:
                 continue
@@ -355,7 +377,7 @@ class Advisor:
                     image_url=product.image_url,
                 )
             )
-        return accepted
+        return CheckedRecommendations(accepted, tuple(invented), tuple(not_retrieved))
 
     def _known_properties(self, raw: dict[str, str | None]) -> dict[str, str]:
         names = {name.casefold(): name for name in self._property_values}

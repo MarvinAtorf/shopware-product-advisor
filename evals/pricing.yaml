@@ -1,0 +1,53 @@
+# Model prices per 1M tokens, carried from the shopware-datasheet-agent
+# snapshot. The runner copies this file into evals/runs/<run-id>/ and
+# does not modify it.
+# Thinking tokens are part of output tokens. Tiers: the first tier whose
+# max_input_tokens covers the request applies. null means no upper limit.
+# cost_usd for a EUR model is the tier cost times fx.eur_usd.
+
+source_url: https://platform.claude.com/docs/en/about-claude/pricing
+retrieved: "2026-12-02"
+currency: USD
+
+fx:
+  eur_usd: "1.0907"
+  source: ECB euro reference rate
+  source_url: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html
+  retrieved: "2026-12-02"
+
+models:
+  claude-sonnet-5-5:
+    tiers:
+      - max_input_tokens: null
+        input: "2.00"
+        output: "10.00"
+
+  claude-haiku-5-5:
+    tiers:
+      - max_input_tokens: 100000
+        input: "0.10"
+        output: "0.50"
+      - max_input_tokens: null
+        input: "0.50"
+        output: "2.50"
+
+melious:
+  source_url: https://api.melious.ai/v1/models?include_meta=true
+  retrieved: "2026-12-02"
+  currency: EUR
+  models:
+    gemma-4-31b:
+      tiers:
+        - max_input_tokens: null
+          input: "0.10"
+          output: "0.30"
+    deepseek-v4-flash-0731:
+      tiers:
+        - max_input_tokens: null
+          input: "0.10"
+          output: "0.25"
+    mistral-small-4-119b-instruct:
+      tiers:
+        - max_input_tokens: null
+          input: "0.20"
+          output: "0.70"

@@ -405,6 +405,27 @@ def test_leaked_tool_markup_retry_keeps_a_clean_answer():
     assert len(client.calls) == 3
 
 
+def test_dropped_numbers_are_counted():
+    products = _products()
+    extracted = _filters(search_query="grinder")
+    answer = StructuredAnswer(
+        answer="This one.",
+        recommendations=[
+            RecommendedProduct(product_number="NO-SUCH", product_id="x", reason="missing"),
+            RecommendedProduct(product_number="KB-1001", product_id="x", reason="not retrieved"),
+        ],
+    )
+    advisor = Advisor(
+        products,
+        ScriptedClient([extracted, answer]),
+        search_fn=lambda *args, **kwargs: [],
+    )
+    result = advisor.run([{"role": "user", "content": "A grinder, please."}])
+    assert result.recommendations == []
+    assert result.invented_numbers == ("NO-SUCH",)
+    assert result.not_retrieved_numbers == ("KB-1001",)
+
+
 def test_blocked_term_matches_a_whole_word_only():
     assert matching_blocked_term("cheaper on Amazon", ["amazon"]) == "amazon"
     assert matching_blocked_term("bottom plate", ["otto"]) is None

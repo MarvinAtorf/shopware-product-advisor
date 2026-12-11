@@ -1,1 +1,1 @@
-"""Retrieval metrics and the retrieval evaluation runner."""
+"""Retrieval metrics and the model-comparison harness."""
