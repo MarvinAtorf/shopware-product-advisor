@@ -38,12 +38,9 @@ uv run python scripts/build_index.py --source shopware
 uv run uvicorn advisor.api:app --host 127.0.0.1 --port 8001
 ```
 
-`custom/plugins` in the Dockware container is not a volume. Copy the plugin in after the container starts, and again if the container is recreated.
+`docker-compose.yml` mounts `shopware-plugin/ProductAdvisorWidget` into the container's `custom/plugins`, so the plugin is there as soon as the container runs. Install it once, and build the storefront again after you change its JS or SCSS.
 
 ```bash
-docker exec "$CONTAINER" rm -rf /var/www/html/custom/plugins/ProductAdvisorWidget
-docker cp shopware-plugin/ProductAdvisorWidget "$CONTAINER":/var/www/html/custom/plugins/
-docker exec -u root "$CONTAINER" chown -R www-data:www-data /var/www/html/custom/plugins/ProductAdvisorWidget
 docker exec "$CONTAINER" bin/console plugin:refresh
 docker exec "$CONTAINER" bin/console plugin:install --activate ProductAdvisorWidget
 docker exec "$CONTAINER" bin/build-storefront.sh

@@ -7,3 +7,6 @@ __pycache__/
 
 # Generated product images (tools/product_images). The manifest is committed.
 data/product-images/
+
+# Storefront build output. bin/build-storefront.sh writes it into the bind-mounted plugin.
+shopware-plugin/ProductAdvisorWidget/src/Resources/app/storefront/dist/

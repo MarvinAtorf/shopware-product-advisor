@@ -9,6 +9,8 @@ services:
       SHOP_DOMAIN: localhost:8080
     volumes:
       - shopware-mysql:/var/lib/mysql
+      # The widget plugin from this repo. Edits show up in the container without copying.
+      - ./shopware-plugin/ProductAdvisorWidget:/var/www/html/custom/plugins/ProductAdvisorWidget
 
 volumes:
   shopware-mysql:
