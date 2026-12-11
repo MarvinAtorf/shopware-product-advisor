@@ -264,22 +264,31 @@ $advisor-panel-bottom: calc(#{$advisor-launcher-bottom} + #{$advisor-launcher-si
     background-color: $sw-background-color;
     border: 1px solid $advisor-card-line;
     border-radius: $advisor-group-radius;
+    container-type: inline-size;
 }
 
 .product-advisor-widget__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: calc(#{$spacer} * .75);
+    align-items: center;
+    padding: calc(#{$spacer} * .75);
+
+    & + & {
+        border-top: 1px solid $advisor-card-line;
+    }
+}
+
+.product-advisor-widget__card-link {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     column-gap: calc(#{$spacer} * .75);
     row-gap: calc(#{$spacer} / 4);
     align-items: start;
-    padding: calc(#{$spacer} * .75);
+    min-width: 0;
     color: $sw-text-color;
     text-decoration: none;
     background-color: transparent;
-
-    & + & {
-        border-top: 1px solid $advisor-card-line;
-    }
 
     &:hover,
     &:focus-visible {
@@ -327,13 +336,14 @@ $advisor-panel-bottom: calc(#{$advisor-launcher-bottom} + #{$advisor-launcher-si
 }
 
 .product-advisor-widget__card-name {
+    display: -webkit-box;
     grid-row: 1;
     grid-column: 2;
     overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     font-weight: $font-weight-semibold;
     line-height: 1.3;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 .product-advisor-widget__card-chevron {
@@ -389,6 +399,52 @@ $advisor-panel-bottom: calc(#{$advisor-launcher-bottom} + #{$advisor-launcher-si
 
 .product-advisor-widget__stock-dot--out {
     background-color: $sw-color-danger;
+}
+
+.product-advisor-widget__cart-form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.product-advisor-widget__add {
+    min-width: 44px;
+    min-height: 44px;
+    padding: calc(#{$spacer} / 2) calc(#{$spacer} * .75);
+    font-size: $font-size-sm;
+    line-height: 1.2;
+    color: $sw-text-color;
+    background-color: transparent;
+    border: 1px solid $sw-color-brand-primary;
+    border-radius: $border-radius;
+
+    &:hover,
+    &:focus-visible {
+        color: color-contrast($sw-color-brand-primary);
+        background-color: $sw-color-brand-primary;
+        border-color: $sw-color-brand-primary;
+    }
+
+    &:focus-visible {
+        outline: 0;
+        box-shadow: $focus-ring-box-shadow-inset;
+    }
+
+    &:disabled,
+    &:disabled:hover,
+    &:disabled:focus-visible {
+        color: $sw-text-color;
+        background-color: transparent;
+        box-shadow: none;
+        opacity: .65;
+    }
+}
+
+@container (max-width: 16rem) {
+    .product-advisor-widget__card {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: calc(#{$spacer} / 2);
+    }
 }
 
 .product-advisor-widget__dots {

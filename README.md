@@ -136,8 +136,8 @@ Durations are from commit and merge timestamps, visible breaks excluded.
 | M3 | 3.5 h | ~1.5 h | through 12:56 on 10 Dec, overnight excluded |
 | M4 | 3.5 h | ~2.5 h | 12:56-15:10 + launcher fix, 10 Dec (incl. widget redesign) |
 | M5 | 2.5 h | ~2.7 h | 12:10-14:50, 11 Dec |
-| M6 | 1 h | | filled in from the merge timestamp |
-| M7 | 1 h | | filled in from the merge timestamp |
+| M6 | 1 h | ~0.3 h | 14:51-15:02 on 11 Dec (plus the demo GIF) |
+| M7 | 1 h | ~0.6 h | 15:02-~15:40 on 11 Dec (estimated before the merge) |
 
 ## Limitations
 
@@ -152,5 +152,4 @@ The judge was skipped, so there is no Sonnet pass rate. Experiment A was tuned a
 - A one-call pipeline, or streaming, so p95 can fall under 5 seconds.
 - Lenient coercion of the strings `None` and `null` to null for Mistral's numeric fields.
 - The answer text shows internal product numbers, such as KB-1064.
-- Card names are cut off, such as "Millwright Co...".
 - The input loses focus while a reply is loading.

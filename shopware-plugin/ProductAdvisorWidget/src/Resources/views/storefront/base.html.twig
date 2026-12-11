@@ -13,7 +13,8 @@
         <div class="product-advisor-widget"
              data-product-advisor-widget="true"
              data-backend-url="{{ config('ProductAdvisorWidget.config.backendUrl')|e('html_attr') }}"
-             data-widget-title="{{ config('ProductAdvisorWidget.config.widgetTitle')|e('html_attr') }}">
+             data-widget-title="{{ config('ProductAdvisorWidget.config.widgetTitle')|e('html_attr') }}"
+             data-cart-add-url="{{ path('frontend.checkout.line-item.add')|e('html_attr') }}">
         </div>
     {% endif %}
 {% endblock %}
