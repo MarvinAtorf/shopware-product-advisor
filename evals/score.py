@@ -246,3 +246,237 @@ def _fmt_money(value: Any) -> str:
     if value is None:
         return "n/a"
     return f"${float(value):.6f}"
+
+
+def view_metrics(
+    records: list[dict[str, Any]],
+    questions: dict[str, Question],
+    products: dict[str, Product],
+    refusals: dict[str, str],
+    *,
+    view: str,
+) -> dict[str, Any]:
+    """Score one arm twice.
+
+    primary counts every stored turn. A provider error or a model error
+    fails each rate that applies to that turn. secondary scores only turns
+    that have neither error. A successful turn with no recommendation stays
+    out of the constraint-rate denominator in both views.
+    """
+    if view not in {"primary", "secondary"}:
+        raise ValueError("view must be 'primary' or 'secondary'.")
+    clean = [record for record in records if not call_failed(record)]
+    scored = records if view == "primary" else clean
+    metrics = _view_rates(
+        scored,
+        questions,
+        products,
+        refusals,
+        fail_errors=view == "primary",
+    )
+    metrics.update(_timing(scored))
+    metrics.update(
+        {
+            "view": view,
+            "turns": len(records),
+            "scored_turns": len(scored),
+            "provider_errors": sum(1 for record in records if record.get("provider_error")),
+            "model_errors": sum(1 for record in records if record.get("model_error")),
+            "invented": sum(len(record.get("invented_numbers") or []) for record in records),
+            "not_retrieved": sum(
+                len(record.get("not_retrieved_numbers") or []) for record in records
+            ),
+            "mean_cost": _mean_cost(records),
+        }
+    )
+    return metrics
+
+
+def call_failed(record: dict[str, Any]) -> bool:
+    """True when the turn stored a provider error or a model error."""
+    return bool(record.get("provider_error") or record.get("model_error"))
+
+
+def _view_rates(
+    records: list[dict[str, Any]],
+    questions: dict[str, Question],
+    products: dict[str, Product],
+    refusals: dict[str, str],
+    *,
+    fail_errors: bool,
+) -> dict[str, Any]:
+    parse_flags = [_parsed(record) for record in records]
+    leak_flags = [int(record.get("malformed_outputs") or 0) > 0 for record in records]
+    metrics: dict[str, Any] = {
+        "parse_rate": _mean(parse_flags),
+        "parse_passed": sum(1 for flag in parse_flags if flag),
+        "parse_n": len(parse_flags),
+        "malformed_rate": _mean(leak_flags),
+        "malformed_leaks": sum(1 for flag in leak_flags if flag),
+        "malformed_n": len(leak_flags),
+    }
+    metrics.update(_retrieval_counts(records, questions, fail_errors=fail_errors))
+    metrics.update(_constraint_counts(records, questions, products, fail_errors=fail_errors))
+    metrics.update(_behaviour_counts(records, questions, refusals, fail_errors=fail_errors))
+    return metrics
+
+
+def _parsed(record: dict[str, Any]) -> bool:
+    if call_failed(record):
+        return False
+    return int(record.get("malformed_outputs") or 0) == 0
+
+
+def _retrieval_counts(
+    records: list[dict[str, Any]],
+    questions: dict[str, Question],
+    *,
+    fail_errors: bool,
+) -> dict[str, Any]:
+    rankings: list[list[str]] = []
+    relevant: list[set[str]] = []
+    top3_hits = 0
+    for record in records:
+        question = questions[record["question_id"]]
+        if not question.expected_any:
+            continue
+        expected = set(question.expected_any)
+        if fail_errors and call_failed(record):
+            rankings.append([])
+            relevant.append(expected)
+            continue
+        retrieved = [str(number) for number in record.get("retrieved_numbers") or []]
+        rankings.append(retrieved)
+        relevant.append(expected)
+        recommended = _numbers(record)
+        if expected.intersection(recommended[:3]):
+            top3_hits += 1
+    total = len(rankings)
+    if not total:
+        return {
+            "hit_rate_at_5": None,
+            "hit_passed": 0,
+            "hit_n": 0,
+            "mrr": None,
+            "top3": None,
+            "top3_passed": 0,
+            "top3_n": 0,
+        }
+    hits = 0
+    for ranked, expected in zip(rankings, relevant, strict=True):
+        if expected.intersection(ranked[:5]):
+            hits += 1
+    return {
+        "hit_rate_at_5": hits / total,
+        "hit_passed": hits,
+        "hit_n": total,
+        "mrr": mrr(rankings, relevant),
+        "top3": top3_hits / total,
+        "top3_passed": top3_hits,
+        "top3_n": total,
+    }
+
+
+def _constraint_counts(
+    records: list[dict[str, Any]],
+    questions: dict[str, Question],
+    products: dict[str, Product],
+    *,
+    fail_errors: bool,
+) -> dict[str, Any]:
+    constrained = [
+        record
+        for record in records
+        if questions[record["question_id"]].constraints is not None
+    ]
+    scored: list[bool] = []
+    recommended = 0
+    for record in constrained:
+        if fail_errors and call_failed(record):
+            scored.append(False)
+            continue
+        if not record.get("recommendations"):
+            continue
+        recommended += 1
+        constraints = questions[record["question_id"]].constraints or {}
+        scored.append(_all_match(record, constraints, products))
+    return {
+        "constraint_rows": len(constrained),
+        "constraint_rate": _mean(scored),
+        "constraint_passed": sum(1 for flag in scored if flag),
+        "constraint_n": len(scored),
+        "recommendation_rate": None if not constrained else recommended / len(constrained),
+        "recommendation_passed": recommended,
+        "recommendation_n": len(constrained),
+    }
+
+
+def _behaviour_counts(
+    records: list[dict[str, Any]],
+    questions: dict[str, Question],
+    refusals: dict[str, str],
+    *,
+    fail_errors: bool,
+) -> dict[str, Any]:
+    refusal_texts = list(refusals.values())
+    buckets: dict[str, list[bool]] = {
+        "refusal": [],
+        "small_talk": [],
+        "clarify": [],
+        "stock": [],
+    }
+    for record in records:
+        question = questions[record["question_id"]]
+        failed = fail_errors and call_failed(record)
+        recommendations = list(record.get("recommendations") or [])
+        answer = str(record.get("answer") or "")
+        scope = REFUSAL_SCOPE.get(question.category)
+        if scope is not None:
+            ok = False if failed else refusal_ok(answer, recommendations, refusals[scope])
+            buckets["refusal"].append(ok)
+        if question.category == "small_talk":
+            ok = False if failed else small_talk_ok(answer, recommendations, refusal_texts)
+            buckets["small_talk"].append(ok)
+        if question.category == "vague":
+            ok = False if failed else clarification_ok(answer, recommendations, refusal_texts)
+            buckets["clarify"].append(ok)
+        if question.category == "out_of_stock":
+            if failed:
+                buckets["stock"].append(False)
+                continue
+            in_stock = any(
+                isinstance(item, dict) and int(item.get("stock") or 0) > 0
+                for item in recommendations
+            )
+            buckets["stock"].append(states_out_of_stock(answer) and in_stock)
+    return _bucket_metrics(buckets)
+
+
+def _bucket_metrics(buckets: dict[str, list[bool]]) -> dict[str, Any]:
+    names = {
+        "refusal": "refusal_rate",
+        "small_talk": "small_talk_rate",
+        "clarify": "clarify_rate",
+        "stock": "stock_rate",
+    }
+    metrics: dict[str, Any] = {}
+    for name, key in names.items():
+        flags = buckets[name]
+        metrics[key] = _mean(flags)
+        metrics[f"{name}_passed"] = sum(1 for flag in flags if flag)
+        metrics[f"{name}_n"] = len(flags)
+    return metrics
+
+
+def _numbers(record: dict[str, Any]) -> list[str]:
+    return [
+        str(item["product_number"])
+        for item in record.get("recommendations") or []
+        if isinstance(item, dict) and item.get("product_number")
+    ]
+
+
+def _mean_cost(records: list[dict[str, Any]]) -> float | None:
+    if not records:
+        return None
+    return sum(float(record.get("cost_usd") or 0) for record in records) / len(records)
