@@ -1,4 +1,4 @@
-"""Pareto front of the code composite against mean cost per request."""
+"""Pareto front of the code composite against cost per usable reply."""
 
 from dataclasses import dataclass
 
@@ -8,7 +8,7 @@ class ParetoPoint:
     arm: str
     label: str
     composite: float
-    mean_cost: float
+    cost_per_completed: float
 
 
 def pareto_front(points: list[ParetoPoint]) -> list[ParetoPoint]:
@@ -23,14 +23,14 @@ def pareto_front(points: list[ParetoPoint]) -> list[ParetoPoint]:
         for other in points:
             if other.arm == point.arm:
                 continue
-            cheaper_or_equal = other.mean_cost <= point.mean_cost
+            cheaper_or_equal = other.cost_per_completed <= point.cost_per_completed
             better_or_equal = other.composite >= point.composite
-            strictly_better = (
-                other.composite > point.composite or other.mean_cost < point.mean_cost
+            strictly_better = other.composite > point.composite or (
+                other.cost_per_completed < point.cost_per_completed
             )
             if cheaper_or_equal and better_or_equal and strictly_better:
                 dominated = True
                 break
         if not dominated:
             front.append(point)
-    return sorted(front, key=lambda item: (item.mean_cost, -item.composite))
+    return sorted(front, key=lambda item: (item.cost_per_completed, -item.composite))

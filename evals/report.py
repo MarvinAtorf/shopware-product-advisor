@@ -25,6 +25,15 @@ ARM_LABEL = {
     "deepseek-v4-flash": "DeepSeek",
     "mistral-small-4": "Mistral",
 }
+_USABLE_COST_DEFINITION = (
+    "total recorded cost, including spend on rejected replies, "
+    "divided by turns that produced a usable reply"
+)
+_USABLE_COST = (
+    "Cost per usable reply is the "
+    f"{_USABLE_COST_DEFINITION}. "
+    "Mistral's $0.0218 is high because 70 billed replies were rejected."
+)
 COMPOSITE_KEYS = (
     "parse_rate",
     "hit_rate_at_5",
@@ -137,7 +146,7 @@ def build_report(root: Path) -> tuple[str, list[ParetoPoint], list[dict[str, Any
             arm=arm,
             label=ARM_LABEL[arm],
             composite=code_composite(primary[arm]),
-            mean_cost=float(primary[arm]["mean_cost"]),
+            cost_per_completed=float(primary[arm]["cost_per_completed"]),
         )
         for arm in ARM_ORDER
     ]
@@ -375,23 +384,19 @@ def _metric_section(
         "",
         "Primary rates count a provider error or a model error as a failure. "
         "The denominator is every turn the metric applies to, including those errors. "
-            "A successful turn that recommends nothing stays out of the constraint denominator "
-            "and counts against the recommendation rate. "
-            "Malformed leaks count leaked tool markup. "
-            "HTTP 503 rows are in the provider-error table. "
-            "Latency and cost in this table include the stored zeros on error rows "
-            "(the provider returned no usage). Response time is in the secondary table.",
+        "A successful turn that recommends nothing stays out of the constraint denominator "
+        "and counts against the recommendation rate. "
+        "Malformed leaks count leaked tool markup. "
+        "HTTP 503 rows are in the provider-error table. "
+        f"{_USABLE_COST} "
+        "Response time is in the secondary table.",
         "",
-        _metric_table(primary, include_zeros=True),
+        _metric_table(primary, latency=False),
         "",
         "Invented product numbers: "
         + ", ".join(f"{ARM_LABEL[arm]} {primary[arm]['invented']}" for arm in ARM_ORDER)
         + ". Not retrieved: "
         + ", ".join(f"{ARM_LABEL[arm]} {primary[arm]['not_retrieved']}" for arm in ARM_ORDER)
-        + ".",
-        "",
-        "Mean cost per request, with error rows stored as $0: "
-        + ", ".join(f"{ARM_LABEL[arm]} ${_money(primary[arm]['mean_cost'])}" for arm in ARM_ORDER)
         + ".",
         "",
         "## Secondary metrics",
@@ -401,12 +406,12 @@ def _metric_section(
         "that came back were clean. "
         "The comparison used to choose the default is the primary table.",
         "",
-        _metric_table(secondary, include_zeros=False),
+        _metric_table(secondary, latency=True),
     ]
     return "\n".join(lines)
 
 
-def _metric_table(metrics: dict[str, dict[str, Any]], *, include_zeros: bool) -> str:
+def _metric_table(metrics: dict[str, dict[str, Any]], *, latency: bool) -> str:
     header = "| Metric | " + " | ".join(ARM_LABEL[arm] for arm in ARM_ORDER) + " |"
     rule = "|---|" + "|".join("---:" for _ in ARM_ORDER) + "|"
     rows = [header, rule]
@@ -414,15 +419,15 @@ def _metric_table(metrics: dict[str, dict[str, Any]], *, include_zeros: bool) ->
         cells = [_fraction(metrics[arm], rate_key, passed_key, n_key) for arm in ARM_ORDER]
         rows.append("| " + label + " | " + " | ".join(cells) + " |")
     rows.append(_plain_row("MRR", metrics, "mrr", money=False))
-    if include_zeros:
+    if not latency:
         rows.append(
-            _plain_row("Latency p50, all stored rows", metrics, "latency_p50", seconds=True)
+            _plain_row(
+                "Cost per usable reply",
+                metrics,
+                "cost_per_completed",
+                money=True,
+            )
         )
-        rows.append(
-            _plain_row("Latency p95, all stored rows", metrics, "latency_p95", seconds=True)
-        )
-        rows.append(_plain_row("Cost p50, all stored rows", metrics, "cost_p50", money=True))
-        rows.append(_plain_row("Cost p95, all stored rows", metrics, "cost_p95", money=True))
     else:
         rows.append(_plain_row("Latency p50", metrics, "latency_p50", seconds=True))
         rows.append(_plain_row("Latency p95", metrics, "latency_p95", seconds=True))
@@ -625,14 +630,14 @@ def _plots_section(points: list[ParetoPoint]) -> str:
         [
             "## Plots",
             "",
-            "The Pareto y-axis is the code composite. The x-axis is the mean recorded "
-            "cost per request. Error rows are stored as $0 because the provider returned "
-            "no usage, so a failing arm looks cheaper than the turns that succeeded.",
+            "The Pareto y-axis is the code composite. The x-axis is the cost per usable reply: "
+            f"{_USABLE_COST_DEFINITION}. "
+            "Mistral's $0.0218 is high because 70 billed replies were rejected.",
             "",
             f"Non-dominated points, cheapest first: {front}. "
             "The recommended point is Haiku.",
             "",
-            "![Code composite against mean cost per request](report_pareto.png)",
+            "![Code composite against cost per usable reply](report_pareto.png)",
             "",
             "Latency below is p50 and p95 on turns that returned a reply. "
             "The dashed line is the 5s p95 target. Error rows are left out, "
@@ -744,7 +749,15 @@ def _stability_table(runs: dict[str, dict[str, Any]]) -> str:
     rows.append(_plain_row("Latency p50", runs, "latency_p50", seconds=True, columns=columns))
     rows.append(_plain_row("Latency p95", runs, "latency_p95", seconds=True, columns=columns))
     rows.append(_plain_row("Cost p50", runs, "cost_p50", money=True, columns=columns))
-    rows.append(_plain_row("Mean cost per request", runs, "mean_cost", money=True, columns=columns))
+    rows.append(
+        _plain_row(
+            "Cost per usable reply",
+            runs,
+            "cost_per_completed",
+            money=True,
+            columns=columns,
+        )
+    )
     return "\n".join(rows)
 
 
@@ -772,13 +785,13 @@ def _pair(
 
 def _plot_pareto(plt: Any, path: Path, points: list[ParetoPoint]) -> None:
     figure, axis = plt.subplots(figsize=(7.2, 4.6))
-    xs = [point.mean_cost for point in points]
+    xs = [point.cost_per_completed for point in points]
     ys = [point.composite for point in points]
     colors = ["#1f4e79" if point.arm == "haiku" else "#7a8ea3" for point in points]
     axis.scatter(xs, ys, s=70, c=colors, zorder=3)
     for point, x, y in zip(points, xs, ys, strict=True):
         axis.annotate(point.label, (x, y), textcoords="offset points", xytext=(7, 6), fontsize=9)
-    axis.set_xlabel("Mean cost per request (USD)")
+    axis.set_xlabel("Cost per usable reply (USD)")
     axis.ticklabel_format(axis="x", style="sci", scilimits=(0, 0), useOffset=False)
     axis.set_ylabel("Code composite")
     axis.set_title("Code composite against cost")

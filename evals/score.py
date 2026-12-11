@@ -287,6 +287,7 @@ def view_metrics(
                 len(record.get("not_retrieved_numbers") or []) for record in records
             ),
             "mean_cost": _mean_cost(records),
+            "cost_per_completed": _cost_per_completed(records, clean),
         }
     )
     return metrics
@@ -479,4 +480,22 @@ def _numbers(record: dict[str, Any]) -> list[str]:
 def _mean_cost(records: list[dict[str, Any]]) -> float | None:
     if not records:
         return None
-    return sum(float(record.get("cost_usd") or 0) for record in records) / len(records)
+    return _total_cost(records) / len(records)
+
+
+def _cost_per_completed(
+    records: list[dict[str, Any]],
+    completed: list[dict[str, Any]],
+) -> float | None:
+    """Cost per usable reply.
+
+    Total recorded cost, including spend on rejected replies, divided by
+    turns that produced a usable reply.
+    """
+    if not completed:
+        return None
+    return _total_cost(records) / len(completed)
+
+
+def _total_cost(records: list[dict[str, Any]]) -> float:
+    return sum(float(record.get("cost_usd") or 0) for record in records)

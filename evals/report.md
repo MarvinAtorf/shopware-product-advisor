@@ -29,7 +29,7 @@ These rows are the stored result. This report does not re-run them.
 
 ## Headline metrics
 
-Primary rates count a provider error or a model error as a failure. The denominator is every turn the metric applies to, including those errors. A successful turn that recommends nothing stays out of the constraint denominator and counts against the recommendation rate. Malformed leaks count leaked tool markup. HTTP 503 rows are in the provider-error table. Latency and cost in this table include the stored zeros on error rows (the provider returned no usage). Response time is in the secondary table.
+Primary rates count a provider error or a model error as a failure. The denominator is every turn the metric applies to, including those errors. A successful turn that recommends nothing stays out of the constraint denominator and counts against the recommendation rate. Malformed leaks count leaked tool markup. HTTP 503 rows are in the provider-error table. Cost per usable reply is the total recorded cost, including spend on rejected replies, divided by turns that produced a usable reply. Mistral's $0.0218 is high because 70 billed replies were rejected. Response time is in the secondary table.
 
 | Metric | Haiku | Gemma | DeepSeek | Mistral |
 |---|---:|---:|---:|---:|
@@ -44,14 +44,9 @@ Primary rates count a provider error or a model error as a failure. The denomina
 | Clarify | 1.000 (12/12) | 0.167 (2/12) | 0.167 (2/12) | 0.000 (0/12) |
 | Out of stock | 1.000 (12/12) | 0.500 (6/12) | 0.667 (8/12) | 0.000 (0/12) |
 | MRR | 0.924 | 0.691 | 0.737 | 0.037 |
-| Latency p50, all stored rows | 4.066s | 0.000s | 6.989s | 6.603s |
-| Latency p95, all stored rows | 6.971s | 73.318s | 18.779s | 13.802s |
-| Cost p50, all stored rows | $0.000807 | $0.000000 | $0.000517 | $0.001537 |
-| Cost p95, all stored rows | $0.001225 | $0.000935 | $0.000770 | $0.001997 |
+| Cost per usable reply | $0.000772 | $0.000704 | $0.000616 | $0.021771 |
 
 Invented product numbers: Haiku 0, Gemma 0, DeepSeek 0, Mistral 0. Not retrieved: Haiku 0, Gemma 0, DeepSeek 0, Mistral 0.
-
-Mean cost per request, with error rows stored as $0: Haiku $0.000772, Gemma $0.000323, DeepSeek $0.000356, Mistral $0.000968.
 
 ## Secondary metrics
 
@@ -113,7 +108,7 @@ These three runs have no provider errors and no model errors, so the primary and
 | Latency p50 | 3.856s | 4.130s | 4.066s |
 | Latency p95 | 6.949s | 7.527s | 6.971s |
 | Cost p50 | $0.000739 | $0.000815 | $0.000807 |
-| Mean cost per request | $0.000710 | $0.000785 | $0.000772 |
+| Cost per usable reply | $0.000710 | $0.000785 | $0.000772 |
 
 McNemar for the two kept-pipeline runs:
 
@@ -189,11 +184,11 @@ Each cell is the primary rate for that category. Errors count as failures. A 1.0
 
 ## Plots
 
-The Pareto y-axis is the code composite. The x-axis is the mean recorded cost per request. Error rows are stored as $0 because the provider returned no usage, so a failing arm looks cheaper than the turns that succeeded.
+The Pareto y-axis is the code composite. The x-axis is the cost per usable reply: total recorded cost, including spend on rejected replies, divided by turns that produced a usable reply. Mistral's $0.0218 is high because 70 billed replies were rejected.
 
-Non-dominated points, cheapest first: Gemma, DeepSeek, Haiku. The recommended point is Haiku.
+Non-dominated points, cheapest first: DeepSeek, Haiku. The recommended point is Haiku.
 
-![Code composite against mean cost per request](report_pareto.png)
+![Code composite against cost per usable reply](report_pareto.png)
 
 Latency below is p50 and p95 on turns that returned a reply. The dashed line is the 5s p95 target. Error rows are left out, because they are stored as 0 seconds.
 
