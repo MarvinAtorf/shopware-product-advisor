@@ -14,6 +14,19 @@
       "quantize": 4,
       "mflux_version": "0.24.0"
     },
+    "KB-1002": {
+      "file": "20261211-163113-433485-s1518056547.png",
+      "sha256": "a342ffe0fc8091193afc562f394509ce46da46734a6eb1a22b9b488a6c14be5d",
+      "prompt": "a modern fully automatic bean-to-cup espresso machine with a bean hopper on top, a coffee spout above a drip tray and no carafe, black housing, with a conical burr grinder, with an integrated automatic milk frother, with a blank touch display. Clean studio product photo for an online shop catalog. One single product, centered, fully visible, three-quarter front view, plain light-grey seamless background, soft diffused studio light, gentle shadow under the product, sharp focus, realistic materials. No text, no letters, no labels, no logos, no brand marks, no people, no hands.",
+      "seed": 1518056547,
+      "steps": 4,
+      "width": 768,
+      "height": 768,
+      "model": "flux2-klein-4b",
+      "model_path": "mlx-community/flux2-klein-4b-4bit",
+      "quantize": 4,
+      "mflux_version": "0.24.0"
+    },
     "KB-1065": {
       "file": "20261211-162146-741604-s1535242410.png",
       "sha256": "af71dfb0e4e9c0a2451f982e625518a105e72a489e0657051bb1607ac62bbd30",

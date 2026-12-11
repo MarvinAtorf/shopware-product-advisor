@@ -73,7 +73,13 @@ def load_flux2_klein(settings: ModelSettings) -> Any:
     )
     if config is None:
         raise SystemExit(f"{settings.name!r} is not a FLUX.2 model name known to mflux.")
-    return Flux2Klein(model_config=config, quantize=settings.quantize, model_path=settings.path)
+    model = Flux2Klein(model_config=config, quantize=settings.quantize, model_path=settings.path)
+    # Weights load lazily. Evaluate them now, on the loading thread, so no lazy
+    # array is left that only this thread's MLX streams could evaluate.
+    import mlx.core as mx
+
+    mx.eval(model.parameters())
+    return model
 
 
 def clear_mlx_cache() -> None:

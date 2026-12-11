@@ -2,12 +2,17 @@
 
 One worker per UI process owns the Generator, so the model is loaded once
 and only one image is rendered at a time. The UI polls status().
+
+All MLX work (load, generate, unload) runs on one long-lived thread. MLX
+streams are per thread: a lazy array created on one thread cannot be
+evaluated on another ("There is no Stream(cpu, 0) in current thread").
 """
 
 from __future__ import annotations
 
 import threading
 from collections.abc import Callable
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
@@ -47,7 +52,8 @@ class Worker:
         self._lock = threading.Lock()
         self._stop = threading.Event()
         self._status = WorkerStatus()
-        self._thread: threading.Thread | None = None
+        self._mlx = ThreadPoolExecutor(max_workers=1, thread_name_prefix="mlx-worker")
+        self._run_future: Future | None = None
 
     def status(self) -> WorkerStatus:
         with self._lock:
@@ -60,18 +66,15 @@ class Worker:
                 return False
             self._stop.clear()
             self._status = WorkerStatus(running=True, total=len(jobs), message="Starting")
-        self._thread = threading.Thread(
-            target=self._loop, args=(jobs, approve), name="image-worker", daemon=True
-        )
-        self._thread.start()
+        self._run_future = self._mlx.submit(self._loop, jobs, approve)
         return True
 
     def run_now(self, jobs: list[Job], *, approve: bool = False) -> None:
         """Run synchronously (tests and scripts)."""
         if not self.start(jobs, approve=approve):
             raise RuntimeError("Worker is busy.")
-        assert self._thread is not None
-        self._thread.join()
+        assert self._run_future is not None
+        self._run_future.result()
 
     def stop(self) -> None:
         self._stop.set()
@@ -80,7 +83,7 @@ class Worker:
     def unload(self) -> bool:
         if self.status().running:
             return False
-        self.generator.unload()
+        self._mlx.submit(self.generator.unload).result()
         return True
 
     def _update(self, **changes) -> None:

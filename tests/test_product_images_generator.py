@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import threading
+
 import pytest
 from PIL import Image
 
@@ -177,3 +179,41 @@ def test_check_size_enforces_max_and_step():
     for width, height in ((1088, 768), (770, 768), (128, 128)):
         with pytest.raises(SystemExit):
             check_size(width, height, 1024)
+
+
+class ThreadBoundModel(FakeModel):
+    """Like MLX: lazy state made on one thread cannot be evaluated on another."""
+
+    def __init__(self, settings: ModelSettings) -> None:
+        super().__init__(settings)
+        # Thread objects, not get_ident(): Python reuses idents of finished threads.
+        self.thread = threading.current_thread()
+
+    def generate_image(self, **kwargs):
+        if threading.current_thread() is not self.thread:
+            raise RuntimeError("There is no Stream(cpu, 0) in current thread.")
+        return super().generate_image(**kwargs)
+
+
+def test_worker_keeps_every_run_and_unload_on_one_thread(tmp_path):
+    unload_threads = []
+    generator = Generator(
+        loader=ThreadBoundModel,
+        lock_path=tmp_path / ".lock",
+        clear_cache=lambda: unload_threads.append(threading.current_thread()),
+    )
+    worker = Worker(generator, images_dir=tmp_path, manifest_path=tmp_path / "m.json")
+
+    worker.run_now([Job("KB-1", params(seed=1))])  # loads the model
+    worker.run_now([Job("KB-2", params(seed=2)), Job("KB-3", params(seed=3))])  # a new run
+    assert worker.unload()
+
+    assert worker.status().errors == ()
+    assert worker.status().done == 2
+    assert generator.loaded is None
+    model_thread = generator_thread(worker)
+    assert unload_threads and all(thread is model_thread for thread in unload_threads)
+
+
+def generator_thread(worker: Worker) -> threading.Thread:
+    return worker._mlx.submit(threading.current_thread).result()

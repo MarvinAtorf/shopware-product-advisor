@@ -111,6 +111,16 @@ def init_inputs(product: Product, config: ImageConfig, manifest: Manifest) -> st
     return prefix
 
 
+# Widget values may only be changed before the widgets are drawn, so the
+# buttons that change them use on_click callbacks (they run before the rerun).
+def set_value(key: str, value: object) -> None:
+    st.session_state[key] = value
+
+
+def new_seed(key: str) -> None:
+    st.session_state[key] = random_seed()
+
+
 def use_settings(prefix: str, generation: Generation) -> None:
     params = generation.params
     st.session_state[prefix + "prompt"] = params.prompt
@@ -153,9 +163,9 @@ def product_tab(product: Product, config: ImageConfig, worker: Worker) -> None:
     c1.number_input("Seed", min_value=0, max_value=MAX_SEED, step=1, key=prefix + "seed")
     c2.write("")
     c2.write("")
-    if c2.button("🎲", help="Random seed", key=prefix + "dice"):
-        st.session_state[prefix + "seed"] = random_seed()
-        st.rerun()
+    c2.button(
+        "🎲", help="Random seed", key=prefix + "dice", on_click=new_seed, args=(prefix + "seed",)
+    )
     c3.number_input("Steps", min_value=1, max_value=50, step=1, key=prefix + "steps")
     c4.selectbox("Width", sizes(config), key=prefix + "width")
     c5.selectbox("Height", sizes(config), key=prefix + "height")
@@ -174,9 +184,12 @@ def product_tab(product: Product, config: ImageConfig, worker: Worker) -> None:
         )
         worker.start([Job(number, params)])
         st.rerun()
-    if b2.button("Reset prompt", key=prefix + "reset"):
-        st.session_state[prefix + "prompt"] = build_prompt(product, config)
-        st.rerun()
+    b2.button(
+        "Reset prompt",
+        key=prefix + "reset",
+        on_click=set_value,
+        args=(prefix + "prompt", build_prompt(product, config)),
+    )
 
     progress(worker)
 
@@ -200,9 +213,12 @@ def product_tab(product: Product, config: ImageConfig, worker: Worker) -> None:
             manifest.approve(generation)
             save_manifest(manifest)
             st.rerun()
-        if column.button("Use settings", key=f"use:{number}:{generation.file}"):
-            use_settings(prefix, generation)
-            st.rerun()
+        column.button(
+            "Use settings",
+            key=f"use:{number}:{generation.file}",
+            on_click=use_settings,
+            args=(prefix, generation),
+        )
         if params.prompt != st.session_state[prefix + "prompt"]:
             column.caption("Prompt differs from the current one.")
 
